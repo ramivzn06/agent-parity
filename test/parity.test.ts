@@ -280,6 +280,36 @@ describe("cli", () => {
     }
   });
 
+  it("prints SARIF with a help link and a start line", async () => {
+    const root = repo();
+    skill(root, ".agents/skills", "add-op");
+    const chunks: string[] = [];
+    const writeOut = process.stdout.write.bind(process.stdout);
+    process.stdout.write = ((chunk: string | Uint8Array) => {
+      chunks.push(String(chunk));
+      return true;
+    }) as typeof process.stdout.write;
+    try {
+      const code = await main([root, "--sarif", "--fail-on", "none"]);
+      expect(code).toBe(0);
+      const sarif = JSON.parse(chunks.join("")) as {
+        version: string;
+        runs: {
+          tool: { driver: { name: string; rules: { id: string; helpUri: string }[] } };
+          results: { ruleId: string; locations: { physicalLocation: { region: { startLine: number } } }[] }[];
+        }[];
+      };
+      expect(sarif.version).toBe("2.1.0");
+      expect(sarif.runs[0]?.tool.driver.name).toBe("agent-parity");
+      const rule = sarif.runs[0]?.tool.driver.rules.find((item) => item.id === "SKL01");
+      expect(rule?.helpUri).toBe("https://github.com/ramivzn06/agent-parity/blob/main/docs/checks/SKL01.md");
+      const result = sarif.runs[0]?.results.find((item) => item.ruleId === "SKL01");
+      expect(result?.locations[0]?.physicalLocation.region.startLine).toBeGreaterThan(0);
+    } finally {
+      process.stdout.write = writeOut;
+    }
+  });
+
   it("shows a dry-run symlink diff without writing", async () => {
     const root = repo();
     skill(root, ".agents/skills", "add-op");

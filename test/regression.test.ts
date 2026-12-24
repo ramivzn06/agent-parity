@@ -154,7 +154,7 @@ describe("missed real problems", () => {
   it("does not treat a Codex config with no mcp_servers as MCP drift (posthog)", () => {
     const root = repo();
     write(root, ".mcp.json", JSON.stringify({ mcpServers: { trunk: { url: "https://mcp.example/mcp" } } }));
-    write(root, ".codex/config.toml", "developer_instructions = \"Run from the repo root.\"\n");
+    write(root, ".codex/config.toml", 'developer_instructions = "Run from the repo root."\n');
     expect(ids(root)).not.toContain("MCP01");
   });
 
@@ -226,7 +226,7 @@ describe("cursor, copilot, windsurf, and claude rules", () => {
     write(
       root,
       ".github/instructions/tests.instructions.md",
-      "---\napplyTo: \"**/*.ts\"\n---\n\nCover the public API.\n",
+      '---\napplyTo: "**/*.ts"\n---\n\nCover the public API.\n',
     );
     expect(ids(root)).toContain("COP02");
     expect(ids(root)).not.toContain("COP01");
