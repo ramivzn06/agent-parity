@@ -2,8 +2,16 @@
 
 Severity: warn
 
-Codex loads .agents/skills. Gemini CLI loads .gemini/skills or .agents/skills. A skill that exists only under .claude/skills is invisible to both.
+## Rationale
 
-Official doc: https://learn.chatgpt.com/docs/build-skills
+Codex loads .agents/skills. Gemini CLI loads .gemini/skills or .agents/skills. A skill that exists only under .claude/skills is invisible to both. Cursor, Copilot, and OpenCode also read .claude/skills.
 
-The default command is read-only. `--fix` applies a change only when the check marks the fix as safe. Otherwise the finding is manual.
+## Fix
+
+Add the skill under .agents/skills, or symlink .agents/skills to ../.claude/skills when .agents/skills does not already exist. --fix can create that symlink when the skill is not plugin-only.
+
+The default command is read-only. `--fix --dry-run` prints a safe change when one exists.
+
+## Official doc
+
+https://learn.chatgpt.com/docs/build-skills

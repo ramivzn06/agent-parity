@@ -4,7 +4,7 @@
 
 2. On 2026-12-24 it was run on 60 public repositories that ship agent config. 44 of those 60 had at least one finding. 16 had none.
 
-3. The scan reported 112 findings: 16 errors, 92 warnings, and 4 info findings. Each finding was reviewed against the checkout. 112 were true positives. 0 were false positives.
+3. The scan reported 112 findings: 16 errors, 92 warnings, and 4 info findings. In a self-review against the checkout, 112 were kept as true positives and 0 were marked false positives. That review was not independent.
 
 4. Every one of those 60 scans finished in under 1 second. The median was 132 ms. The slowest was 879 ms, on oven-sh/bun.
 

@@ -2,8 +2,16 @@
 
 Severity: warn
 
+## Rationale
+
 Windsurf and Devin load .windsurfrules, .windsurf/rules, and .devin/rules. The other agents in this report do not.
 
-Official doc: https://docs.devin.ai/cli/extensibility/rules
+## Fix
 
-The default command is read-only. `--fix` applies a change only when the check marks the fix as safe. Otherwise the finding is manual.
+Put shared instructions in AGENTS.md. Keep Windsurf-only rules in .devin/rules. --fix does not rewrite rule files.
+
+The default command is read-only. `--fix --dry-run` prints a safe change when one exists.
+
+## Official doc
+
+https://docs.devin.ai/cli/extensibility/rules

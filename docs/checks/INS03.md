@@ -2,8 +2,16 @@
 
 Severity: warn
 
-Near-copies drift as soon as one file is edited. Link them with @AGENTS.md or a symlink.
+## Rationale
 
-Official doc: https://code.claude.com/docs/en/memory
+Two files that started as copies drift as soon as one of them is edited. Agents then disagree even though the files look almost the same.
 
-The default command is read-only. `--fix` applies a change only when the check marks the fix as safe. Otherwise the finding is manual.
+## Fix
+
+Link the files with @AGENTS.md or a symlink so later edits stay shared. --fix can add the import.
+
+The default command is read-only. `--fix --dry-run` prints a safe change when one exists.
+
+## Official doc
+
+https://code.claude.com/docs/en/memory

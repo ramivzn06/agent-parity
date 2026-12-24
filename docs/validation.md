@@ -4,27 +4,27 @@ Repository: [github.com/ramivzn06/agent-parity](https://github.com/ramivzn06/age
 
 Date: 2026-12-24. Tool: agent-parity 1.0.0.
 
-These 60 public repositories were cloned shallowly and scanned. They were not part of the earlier 20-repository check. Each finding was reviewed against the checkout.
+These 60 public repositories were cloned shallowly and scanned. They were not part of the earlier 20-repository check. Each finding was reviewed against the checkout by the author of the checker. This is a self-review, not an independent audit.
 
 ## Result
 
-| Measure | Value |
-| --- | --- |
-| Repositories scanned | 60 |
-| Repositories with at least one finding | 44 |
-| Repositories with no finding | 16 |
-| Findings | 112 |
-| Errors | 16 |
-| Warnings | 92 |
-| Info | 4 |
-| True positives | 112 |
-| False positives | 0 |
-| Precision | 112 / 112 |
-| Median scan time | 132 ms |
-| Slowest scan | 879 ms (oven-sh/bun) |
-| Scans at or over 1 second | 0 |
+| Measure                                | Value                |
+| -------------------------------------- | -------------------- |
+| Repositories scanned                   | 60                   |
+| Repositories with at least one finding | 44                   |
+| Repositories with no finding           | 16                   |
+| Findings                               | 112                  |
+| Errors                                 | 16                   |
+| Warnings                               | 92                   |
+| Info                                   | 4                    |
+| True positives                         | 112                  |
+| False positives                        | 0                    |
+| Precision                              | 112 / 112            |
+| Median scan time                       | 132 ms               |
+| Slowest scan                           | 879 ms (oven-sh/bun) |
+| Scans at or over 1 second              | 0                    |
 
-Precision is true positives divided by reported findings, after manual review.
+Precision is true positives divided by reported findings, after that self-review.
 
 ## Repositories
 
@@ -39,28 +39,28 @@ Quiet cases that were checked by hand include SvelteKit (`CLAUDE.md` is a symlin
 ## Findings by check
 
 | Check | Count |
-| --- | --- |
-| INS01 | 1 |
-| INS02 | 1 |
-| INS03 | 1 |
-| INS04 | 31 |
-| INS05 | 13 |
-| INS06 | 1 |
-| INS07 | 10 |
-| INS08 | 4 |
-| INS09 | 1 |
-| INS10 | 2 |
-| SKL01 | 13 |
-| SKL02 | 14 |
-| SKL04 | 2 |
-| SKL05 | 8 |
-| MCP01 | 1 |
-| LOC01 | 2 |
-| RUL01 | 3 |
-| RUL02 | 1 |
-| COP01 | 1 |
-| COP02 | 1 |
-| CLR01 | 1 |
+| ----- | ----- |
+| INS01 | 1     |
+| INS02 | 1     |
+| INS03 | 1     |
+| INS04 | 31    |
+| INS05 | 13    |
+| INS06 | 1     |
+| INS07 | 10    |
+| INS08 | 4     |
+| INS09 | 1     |
+| INS10 | 2     |
+| SKL01 | 13    |
+| SKL02 | 14    |
+| SKL04 | 2     |
+| SKL05 | 8     |
+| MCP01 | 1     |
+| LOC01 | 2     |
+| RUL01 | 3     |
+| RUL02 | 1     |
+| COP01 | 1     |
+| COP02 | 1     |
+| CLR01 | 1     |
 
 SKL03, RUL03, and WIN01 did not fire on this set. They have regression fixtures.
 

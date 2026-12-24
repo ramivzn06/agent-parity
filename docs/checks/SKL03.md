@@ -2,8 +2,16 @@
 
 Severity: warn
 
+## Rationale
+
 Skills outside the directories an agent scans are not loaded unless the instruction files point at them.
 
-Official doc: https://code.claude.com/docs/en/skills
+## Fix
 
-The default command is read-only. `--fix` applies a change only when the check marks the fix as safe. Otherwise the finding is manual.
+Move the skill into a directory the agents scan, or cite the skill path in the instruction files. --fix does not move skill folders.
+
+The default command is read-only. `--fix --dry-run` prints a safe change when one exists.
+
+## Official doc
+
+https://code.claude.com/docs/en/skills

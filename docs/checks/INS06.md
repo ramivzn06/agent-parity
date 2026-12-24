@@ -2,8 +2,16 @@
 
 Severity: error
 
-Claude Code and Gemini CLI expand @path imports. A missing target means those agents never receive the imported instructions.
+## Rationale
 
-Official doc: https://code.claude.com/docs/en/memory
+Claude Code and Gemini CLI expand @path imports. A missing target, or a symlink whose target is gone, means those agents never receive the imported instructions.
 
-The default command is read-only. `--fix` applies a change only when the check marks the fix as safe. Otherwise the finding is manual.
+## Fix
+
+Restore the target file, or remove the broken import or symlink. --fix does not invent the missing file.
+
+The default command is read-only. `--fix --dry-run` prints a safe change when one exists.
+
+## Official doc
+
+https://code.claude.com/docs/en/memory
