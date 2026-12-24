@@ -9,6 +9,8 @@ export declare function analyze(root: string, options?: AnalyzeOptions): {
     scan: ScanResult;
 };
 export declare function formatText(report: Report): string;
+export declare function badgeColor(score: number): "brightgreen" | "yellow" | "red";
+export declare function formatBadge(report: Report): string;
 export declare function formatJson(report: Report): string;
 export declare function formatSarif(report: Report): string;
 export declare function shouldFail(findings: Finding[], failOn: "error" | "warn" | "none"): boolean;

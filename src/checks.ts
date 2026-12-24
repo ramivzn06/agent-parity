@@ -12,6 +12,7 @@ import {
   sameTarget,
 } from "./instructions.js";
 import type { InstructionFile } from "./types.js";
+import { detailsByName, endpointKey } from "./mcp.js";
 import type { AgentId, Finding, ScanResult, SkillRecord } from "./types.js";
 import { AGENT_IDS } from "./types.js";
 
@@ -651,18 +652,40 @@ export function checkMcp(scan: ScanResult): Finding[] {
 
   const signatures = present.map((source) => source.servers.join(","));
   const unique = new Set(signatures);
-  if (unique.size <= 1) return findings;
-
   const union = new Set(present.flatMap((source) => source.servers));
-  const details = present.map((source) => `${source.file}: ${source.servers.join(", ") || "(none)"}`).join("; ");
-  findings.push({
-    id: "MCP01",
-    severity: "warn",
-    file: present[0]?.file ?? ".mcp.json",
-    agents_affected: [...new Set(present.flatMap((source) => source.agents))],
-    message: `MCP server lists differ across client configs (${union.size} distinct names). ${details}`,
-    fix: { kind: "manual", diff: "" },
-  });
+  if (unique.size > 1) {
+    const details = present.map((source) => `${source.file}: ${source.servers.join(", ") || "(none)"}`).join("; ");
+    findings.push({
+      id: "MCP01",
+      severity: "warn",
+      file: present[0]?.file ?? ".mcp.json",
+      agents_affected: [...new Set(present.flatMap((source) => source.agents))],
+      message: `MCP server lists differ across client configs (${union.size} distinct names). ${details}`,
+      fix: { kind: "manual", diff: "" },
+    });
+  }
+
+  const drifted: string[] = [];
+  for (const name of union) {
+    const keys = new Set<string>();
+    for (const source of present) {
+      const detail = detailsByName(source).get(name);
+      if (!detail) continue;
+      const key = endpointKey(detail);
+      if (key !== "cmd:" && key !== "cmd: ") keys.add(key);
+    }
+    if (keys.size > 1) drifted.push(name);
+  }
+  if (drifted.length > 0) {
+    findings.push({
+      id: "MCP02",
+      severity: "warn",
+      file: present[0]?.file ?? ".mcp.json",
+      agents_affected: [...new Set(present.flatMap((source) => source.agents))],
+      message: `MCP server${drifted.length === 1 ? "" : "s"} ${drifted.slice(0, 8).join(", ")}${drifted.length > 8 ? ", …" : ""} use a different command or URL across client configs.`,
+      fix: { kind: "manual", diff: "" },
+    });
+  }
   return findings;
 }
 

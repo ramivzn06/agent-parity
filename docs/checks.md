@@ -20,6 +20,7 @@ Each finding prints the detail and the doc link from this page. Each check page 
 - [SKL04](checks/SKL04.md): The same skill name has different contents
 - [SKL05](checks/SKL05.md): Skills sit in a directory only some agents scan
 - [MCP01](checks/MCP01.md): MCP server lists differ
+- [MCP02](checks/MCP02.md): MCP server command or URL differs
 - [LOC01](checks/LOC01.md): A local override file is committed
 - [RUL01](checks/RUL01.md): Legacy .cursorrules
 - [RUL02](checks/RUL02.md): Plain markdown in .cursor/rules

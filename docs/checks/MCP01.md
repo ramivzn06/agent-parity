@@ -8,7 +8,7 @@ Each agent reads its own project MCP file. A server listed in only one of those 
 
 ## Fix
 
-Add the missing server to each client config the team uses, or remove the server that should not be shared. --fix does not edit MCP configs.
+Add the missing server to each client config the team uses, or remove the server that should not be shared. `--fix` does not edit MCP configs. `sync --mcp --from <agent>` can add missing servers from one client config. It copies command, args, and URL only.
 
 The default command is read-only. `--fix --dry-run` prints a safe change when one exists.
 

@@ -119,15 +119,135 @@ export function looksIntentional(text) {
  * https://learn.chatgpt.com/docs/config-file/config-reference
  */
 export function tomlMcpServers(text) {
-    const names = new Set();
-    const header = /^\s*\[mcp_servers\.(?:"([^"]+)"|'([^']+)'|([A-Za-z0-9_-]+))\]/gm;
+    return tomlMcpDetails(text).map((server) => server.name);
+}
+const SECRET_MCP_KEYS = new Set([
+    "env",
+    "environment",
+    "headers",
+    "http_headers",
+    "env_http_headers",
+    "auth",
+    "oauth",
+    "oauthClientId",
+    "oauthClientSecret",
+    "oauth_client_id",
+    "oauth_client_secret",
+    "bearer_token",
+    "bearer_token_env_var",
+    "apiKey",
+    "api_key",
+    "token",
+    "password",
+    "secret",
+]);
+export function isSecretMcpKey(key) {
+    return SECRET_MCP_KEYS.has(key) || /secret|token|password|api[_-]?key/i.test(key);
+}
+function stringField(record, keys) {
+    for (const key of keys) {
+        const value = record[key];
+        if (typeof value === "string" && value.trim())
+            return value;
+    }
+    return null;
+}
+function stringList(value) {
+    if (typeof value === "string" && value.trim())
+        return [value];
+    if (!Array.isArray(value))
+        return [];
+    return value.filter((item) => typeof item === "string");
+}
+/** Public MCP fields only. env, headers, and credential keys are dropped. */
+export function publicMcpServer(name, value) {
+    const record = asRecord(value) ?? {};
+    const commandValue = record.command;
+    let command = null;
+    let args = stringList(record.args);
+    if (typeof commandValue === "string" && commandValue.trim())
+        command = commandValue;
+    else if (Array.isArray(commandValue)) {
+        const parts = stringList(commandValue);
+        command = parts[0] ?? null;
+        args = parts.slice(1);
+    }
+    return {
+        name,
+        command,
+        args,
+        url: stringField(record, ["url", "httpUrl", "http_url"]),
+        type: stringField(record, ["type", "transport"]),
+    };
+}
+function serverMap(value, keys) {
+    const root = asRecord(value);
+    if (!root)
+        return null;
+    for (const key of keys) {
+        const block = asRecord(root[key]);
+        if (block)
+            return block;
+    }
+    return null;
+}
+export function jsonMcpDetails(value, keys) {
+    const block = serverMap(value, keys);
+    if (block) {
+        return Object.keys(block)
+            .sort()
+            .map((name) => publicMcpServer(name, block[name]));
+    }
+    const root = asRecord(value);
+    if (!root)
+        return [];
+    return Object.keys(root)
+        .filter((key) => key !== "$schema" && !isSecretMcpKey(key))
+        .sort()
+        .filter((key) => asRecord(root[key]))
+        .map((name) => publicMcpServer(name, root[name]));
+}
+export function openCodeMcpDetails(value) {
+    const root = asRecord(value);
+    if (!root)
+        return [];
+    const mcp = asRecord(root.mcp);
+    if (!mcp)
+        return [];
+    const nested = asRecord(mcp.servers);
+    const block = nested ?? mcp;
+    return Object.keys(block)
+        .filter((key) => key !== "timeout" && key !== "servers")
+        .sort()
+        .map((name) => publicMcpServer(name, block[name]));
+}
+export function tomlMcpDetails(text) {
+    const header = /^\s*\[mcp_servers\.(?:"([^"]+)"|'([^']+)'|([A-Za-z0-9_-]+))\]\s*$/gm;
+    const matches = [];
     let match;
     while ((match = header.exec(text))) {
         const name = match[1] ?? match[2] ?? match[3];
-        if (name)
-            names.add(name);
+        if (!name)
+            continue;
+        matches.push({ name, index: match.index, end: match.index + match[0].length });
     }
-    return [...names].sort();
+    return matches
+        .map((item, idx) => {
+        const body = text.slice(item.end, matches[idx + 1]?.index ?? text.length);
+        const command = /^\s*command\s*=\s*"([^"]*)"/m.exec(body)?.[1] ?? /^\s*command\s*=\s*'([^']*)'/m.exec(body)?.[1] ?? null;
+        const url = /^\s*url\s*=\s*"([^"]*)"/m.exec(body)?.[1] ?? /^\s*url\s*=\s*'([^']*)'/m.exec(body)?.[1] ?? null;
+        const type = /^\s*type\s*=\s*"([^"]*)"/m.exec(body)?.[1] ?? null;
+        const argsMatch = /^\s*args\s*=\s*\[([^\]]*)\]/m.exec(body);
+        const args = [];
+        if (argsMatch?.[1]) {
+            const itemRe = /"([^"]*)"|'([^']*)'/g;
+            let arg;
+            while ((arg = itemRe.exec(argsMatch[1])))
+                args.push(arg[1] ?? arg[2] ?? "");
+        }
+        return { name: item.name, command, args, url, type };
+    })
+        .sort((a, b) => a.name.localeCompare(b.name));
 }
 export function tomlInteger(text, key) {
     const re = new RegExp(`^\\s*${key}\\s*=\\s*(\\d+)\\s*$`, "m");

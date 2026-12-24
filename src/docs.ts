@@ -78,6 +78,11 @@ export const CHECK_DOCS: Record<string, { detail: string; docs: string }> = {
       "Each agent reads its own project MCP file. A server listed in only one of those files is available to only that agent.",
     docs: "https://code.claude.com/docs/en/mcp",
   },
+  MCP02: {
+    detail:
+      "The same MCP server name can point at a different command or URL in each client file. Agents then talk to different servers.",
+    docs: "https://code.claude.com/docs/en/mcp",
+  },
   LOC01: {
     detail:
       "Local override files are meant to stay on one machine. A committed copy applies one person's settings to everyone who clones the repository.",

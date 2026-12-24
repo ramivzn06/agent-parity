@@ -66,10 +66,19 @@ export interface InstructionFile {
     text: string;
     bytes: number;
 }
+/** Public MCP fields used for parity. Secret-bearing keys are never stored. */
+export interface McpServerPublic {
+    name: string;
+    command: string | null;
+    args: string[];
+    url: string | null;
+    type: string | null;
+}
 export interface McpSource {
     file: string;
     agents: AgentId[];
     servers: string[];
+    details: McpServerPublic[];
     parseError: string | null;
 }
 export type RuleKind = "cursor-mdc" | "cursor-md" | "cursorrules" | "claude-rule" | "copilot-path" | "windsurf-rule" | "devin-rule" | "windsurfrules";

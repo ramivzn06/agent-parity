@@ -28,6 +28,8 @@ describe("pre-commit and action metadata", () => {
       /^branding:\n\s+icon: [a-z-]+\n\s+color: (white|black|yellow|blue|green|orange|red|purple|gray-dark)$/m,
     );
     expect(action).toMatch(/^\s+using: composite$/m);
+    expect(action).toMatch(/comment-pr:/);
+    expect(action).toContain("<!-- agent-parity -->");
   });
 
   it("pins the documented action usage to @v1", () => {
