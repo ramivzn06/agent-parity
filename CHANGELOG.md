@@ -2,6 +2,14 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Document each check with a rationale and a fix, and add one loading-rule page per agent.
+- Point SARIF rules at those check pages and give every result a start line for code scanning.
+- Add a README demo of a real run, Action docs, and community templates.
+- Keep `dist/cli.js` executable after `npm run build`.
+- Describe the 60-repository review as a self-review.
+
 ## 1.0.0 - 2026-12-24
 
 - Add Windsurf to the agent matrix.

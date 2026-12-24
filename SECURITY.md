@@ -11,6 +11,6 @@ Include the version, the command, and a repository layout that reproduces the pr
 ## Supported versions
 
 | Version | Supported |
-| --- | --- |
-| 1.0.x | yes |
-| 0.1.x | no |
+| ------- | --------- |
+| 1.0.x   | yes       |
+| 0.1.x   | no        |

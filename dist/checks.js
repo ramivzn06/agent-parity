@@ -1,7 +1,7 @@
 import path from "node:path";
-import { jaccard, looksIntentional, normalizedLines, rulesOnlyIn, } from "./parse.js";
+import { jaccard, looksIntentional, normalizedLines, rulesOnlyIn } from "./parse.js";
 import { skillVisibleTo } from "./profiles.js";
-import { brokenImports, claudeFile, importsAgents, loadDir, prosePointsAtAgents, sameTarget, } from "./instructions.js";
+import { brokenImports, claudeFile, importsAgents, loadDir, prosePointsAtAgents, sameTarget } from "./instructions.js";
 import { AGENT_IDS } from "./types.js";
 function ancestorHasClaude(scan, dir) {
     let current = dir;
@@ -169,9 +169,7 @@ export function checkInstructions(scan) {
     }
     // Codex concatenates AGENTS.md from the repository root down to the working directory.
     // https://learn.chatgpt.com/docs/agent-configuration/agents-md
-    const agentFiles = scan.instructionDirs
-        .map((dir) => loadDir(scan.root, dir).agents)
-        .filter((file) => file.exists);
+    const agentFiles = scan.instructionDirs.map((dir) => loadDir(scan.root, dir).agents).filter((file) => file.exists);
     const rootAgents = loadDir(scan.root, ".").agents;
     const budget = scan.codexDocMaxBytes;
     if (rootAgents.exists && rootAgents.bytes > budget) {
@@ -424,7 +422,10 @@ export function checkSkills(scan) {
             severity: "warn",
             file: root.rel,
             agents_affected: [...AGENT_IDS],
-            message: `${uncited.length} skill${uncited.length === 1 ? "" : "s"} in nonstandard ${root.rel} ${uncited.length === 1 ? "is" : "are"} not loaded by default and not cited in the instruction files: ${uncited.map((s) => s.name).slice(0, 8).join(", ")}.`,
+            message: `${uncited.length} skill${uncited.length === 1 ? "" : "s"} in nonstandard ${root.rel} ${uncited.length === 1 ? "is" : "are"} not loaded by default and not cited in the instruction files: ${uncited
+                .map((s) => s.name)
+                .slice(0, 8)
+                .join(", ")}.`,
             fix: { kind: "manual", diff: "" },
         });
     }
@@ -605,9 +606,7 @@ export function checkMcp(scan) {
     if (unique.size <= 1)
         return findings;
     const union = new Set(present.flatMap((source) => source.servers));
-    const details = present
-        .map((source) => `${source.file}: ${source.servers.join(", ") || "(none)"}`)
-        .join("; ");
+    const details = present.map((source) => `${source.file}: ${source.servers.join(", ") || "(none)"}`).join("; ");
     findings.push({
         id: "MCP01",
         severity: "warn",

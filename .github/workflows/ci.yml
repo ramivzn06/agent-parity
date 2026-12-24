@@ -14,9 +14,12 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
       - run: npm test
       - run: npm run test:coverage
       - run: npm run build
+      - run: test -x dist/cli.js
       - run: node dist/cli.js --help
       - name: Fixture diagnosis stays read-only
         run: |
@@ -24,3 +27,5 @@ jobs:
           printf '%s\n' '---' 'name: demo' 'description: demo' '---' > /tmp/parity-fixture/.agents/skills/demo/SKILL.md
           node dist/cli.js /tmp/parity-fixture --fail-on none
           test ! -e /tmp/parity-fixture/.claude/skills
+          node dist/cli.js /tmp/parity-fixture --sarif --fail-on none > /tmp/parity.sarif
+          node -e 'const s=JSON.parse(require("fs").readFileSync("/tmp/parity.sarif","utf8")); if (s.version!=="2.1.0" || !s.runs[0].results.length) process.exit(1)'

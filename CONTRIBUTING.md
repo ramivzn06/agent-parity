@@ -7,6 +7,8 @@ Repository: [github.com/ramivzn06/agent-parity](https://github.com/ramivzn06/age
 ```bash
 npm install
 npm test
+npm run lint
+npm run format:check
 npm run build
 npm run test:coverage
 ```
@@ -36,4 +38,5 @@ Agent file discovery changes. Before changing `src/profiles.ts`, read the offici
 
 - Keep the default command read-only.
 - `--fix` may create symlinks or add an `@AGENTS.md` import. It must not rewrite instruction prose. A second run must be a no-op.
-- Run `npm test` and `npm run build` before opening the pull request.
+- Run `npm test`, `npm run lint`, `npm run format:check`, and `npm run build` before opening the pull request.
+- A new agent needs a page under `docs/agents/` and a link to the official vendor docs.
