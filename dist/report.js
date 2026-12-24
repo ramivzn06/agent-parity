@@ -245,7 +245,7 @@ export function formatJson(report) {
     const warnings = report.findings.filter((finding) => finding.severity === "warn").length;
     const infos = report.findings.filter((finding) => finding.severity === "info").length;
     return `${JSON.stringify({
-        version: "1.1.1",
+        version: "1.2.0",
         root: report.root,
         label: report.label,
         score: report.score,
@@ -350,7 +350,7 @@ export function formatSarif(report) {
                 tool: {
                     driver: {
                         name: "agent-parity",
-                        version: "1.1.1",
+                        version: "1.2.0",
                         informationUri: "https://github.com/ramivzn06/agent-parity",
                         rules,
                     },

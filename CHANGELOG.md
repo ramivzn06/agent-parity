@@ -4,6 +4,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 1.2.0 - 2026-12-24
+
 - Stop crashing on invalid `agent-parity.config.json`; exit 2 with a parse error.
 - Treat an unreadable instruction file as unreadable, not as a broken symlink.
 - Flag identical unlinked `CLAUDE.md` and `AGENTS.md` copies as INS03.
@@ -12,7 +14,6 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Discover skills nested under grouping directories, matching Codex, Cursor, and OpenCode.
 - Flag broken `GEMINI.md` symlinks. Accept mixed Windows and POSIX path separators.
 - Reject unknown `--agents` values. Include JSON summary fields and actionable manual fix text.
-- Keep the package version at 1.1.1.
 
 ## 1.1.1 - 2026-12-24
 

@@ -290,7 +290,7 @@ describe("fix, paths, and help", () => {
     }) as typeof process.stdout.write;
     try {
       expect(await main(["--version"])).toBe(0);
-      expect(chunks.join("")).toContain("1.1.1");
+      expect(chunks.join("")).toContain("1.2.0");
     } finally {
       process.stdout.write = writeOut;
     }

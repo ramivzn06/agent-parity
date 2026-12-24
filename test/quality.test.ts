@@ -166,7 +166,7 @@ describe("quality pass: CLI robustness and output", () => {
       summary: { errors: number };
       findings: { id: string; fix?: { hint?: string; path?: string; target?: string } }[];
     };
-    expect(parsed.version).toBe("1.1.1");
+    expect(parsed.version).toBe("1.2.0");
     expect(parsed.root).toBe(root);
     expect(parsed.summary.errors).toBeGreaterThan(0);
     const finding = parsed.findings.find((item) => item.id === "SKL01");
