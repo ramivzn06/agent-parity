@@ -2,8 +2,16 @@
 
 Severity: error
 
-A sentence that mentions AGENTS.md is not an import. Claude Code expands @AGENTS.md, and a symlink makes both names the same file.
+## Rationale
 
-Official doc: https://code.claude.com/docs/en/memory
+A sentence such as "see AGENTS.md" is not an import. Claude Code expands @AGENTS.md. It does not load AGENTS.md because the prose mentions the filename.
 
-The default command is read-only. `--fix` applies a change only when the check marks the fix as safe. Otherwise the finding is manual.
+## Fix
+
+Add a line that is exactly @AGENTS.md, or replace CLAUDE.md with a symlink to AGENTS.md. --fix can add the import when CLAUDE.md is a regular file.
+
+The default command is read-only. `--fix --dry-run` prints a safe change when one exists.
+
+## Official doc
+
+https://code.claude.com/docs/en/memory

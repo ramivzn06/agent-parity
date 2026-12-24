@@ -2,8 +2,16 @@
 
 Severity: error
 
-Claude Code reads CLAUDE.md and does not also read AGENTS.md when a CLAUDE.md exists above, unless CLAUDE.md imports or links to it.
+## Rationale
 
-Official doc: https://code.claude.com/docs/en/memory
+Claude Code reads CLAUDE.md. Codex and Cursor read AGENTS.md. When the two files differ and are not linked, those agents follow different instructions.
 
-The default command is read-only. `--fix` applies a change only when the check marks the fix as safe. Otherwise the finding is manual.
+## Fix
+
+Keep one source of truth. Put the shared instructions in AGENTS.md and add @AGENTS.md to CLAUDE.md, or make CLAUDE.md a symlink to AGENTS.md. --fix does not rewrite diverging prose.
+
+The default command is read-only. `--fix --dry-run` prints a safe change when one exists.
+
+## Official doc
+
+https://code.claude.com/docs/en/memory

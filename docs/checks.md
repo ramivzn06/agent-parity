@@ -2,7 +2,7 @@
 
 Project: [github.com/ramivzn06/agent-parity](https://github.com/ramivzn06/agent-parity)
 
-Each finding prints the detail and the doc link from this page.
+Each finding prints the detail and the doc link from this page. Each check page has the rationale and the fix. Agent loading rules are in [agents.md](agents.md).
 
 - [INS01](checks/INS01.md): CLAUDE.md and AGENTS.md diverge
 - [INS02](checks/INS02.md): CLAUDE.md points at AGENTS.md in prose

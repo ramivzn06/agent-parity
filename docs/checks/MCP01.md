@@ -2,8 +2,16 @@
 
 Severity: warn
 
-Each agent reads its own project MCP file. A server listed in only one of those files is available to only that agent.
+## Rationale
 
-Official doc: https://code.claude.com/docs/en/mcp
+Each agent reads its own project MCP file. A server listed in only one of those files is available to only that agent. The check runs only when at least two client configs exist.
 
-The default command is read-only. `--fix` applies a change only when the check marks the fix as safe. Otherwise the finding is manual.
+## Fix
+
+Add the missing server to each client config the team uses, or remove the server that should not be shared. --fix does not edit MCP configs.
+
+The default command is read-only. `--fix --dry-run` prints a safe change when one exists.
+
+## Official doc
+
+https://code.claude.com/docs/en/mcp

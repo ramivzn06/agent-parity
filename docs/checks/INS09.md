@@ -2,8 +2,16 @@
 
 Severity: warn
 
+## Rationale
+
 Gemini CLI reads GEMINI.md by default. Claude Code, Codex, Cursor, OpenCode, and Windsurf do not. Copilot can read a root GEMINI.md on agent surfaces.
 
-Official doc: https://geminicli.com/docs/cli/gemini-md/
+## Fix
 
-The default command is read-only. `--fix` applies a change only when the check marks the fix as safe. Otherwise the finding is manual.
+Add AGENTS.md, or symlink AGENTS.md to GEMINI.md. Gemini CLI still needs GEMINI.md, or context.fileName must list AGENTS.md. --fix can create the AGENTS.md symlink.
+
+The default command is read-only. `--fix --dry-run` prints a safe change when one exists.
+
+## Official doc
+
+https://geminicli.com/docs/cli/gemini-md/

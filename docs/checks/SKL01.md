@@ -2,8 +2,16 @@
 
 Severity: error
 
+## Rationale
+
 Claude Code loads project skills from .claude/skills. A skill that exists only under .agents/skills is invisible to Claude Code.
 
-Official doc: https://code.claude.com/docs/en/skills
+## Fix
 
-The default command is read-only. `--fix` applies a change only when the check marks the fix as safe. Otherwise the finding is manual.
+Add the same skill under .claude/skills, or symlink .claude/skills to ../.agents/skills when .claude/skills does not already exist. --fix can create that symlink for root skills.
+
+The default command is read-only. `--fix --dry-run` prints a safe change when one exists.
+
+## Official doc
+
+https://code.claude.com/docs/en/skills

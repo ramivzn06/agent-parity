@@ -2,8 +2,16 @@
 
 Severity: warn
 
+## Rationale
+
 .cursorrules is the legacy Cursor rules file. Current Cursor project rules live in .cursor/rules as .mdc files. Other agents do not load .cursorrules.
 
-Official doc: https://cursor.com/docs/rules
+## Fix
 
-The default command is read-only. `--fix` applies a change only when the check marks the fix as safe. Otherwise the finding is manual.
+Move shared instructions to AGENTS.md and Cursor-specific rules to .cursor/rules/\*.mdc. --fix does not rewrite rule files.
+
+The default command is read-only. `--fix --dry-run` prints a safe change when one exists.
+
+## Official doc
+
+https://cursor.com/docs/rules
