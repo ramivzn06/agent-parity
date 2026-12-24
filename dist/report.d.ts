@@ -3,6 +3,9 @@ export interface AnalyzeOptions {
     agents?: AgentId[];
     ignore?: string[];
     instructionTokenBudget?: number;
+    severity?: Record<string, "error" | "warn" | "info" | "off">;
+    baseline?: boolean;
+    changed?: Set<string>;
 }
 export declare function scoreOf(findings: Finding[]): number;
 export declare function analyze(root: string, options?: AnalyzeOptions): {

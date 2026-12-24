@@ -21,6 +21,11 @@ Each finding prints the detail and the doc link from this page. Each check page 
 - [SKL03](checks/SKL03.md): Skills sit in a nonstandard directory
 - [SKL04](checks/SKL04.md): The same skill name has different contents
 - [SKL05](checks/SKL05.md): Skills sit in a directory only some agents scan
+- [SKL06](checks/SKL06.md): Skill name is missing or invalid
+- [SKL07](checks/SKL07.md): Skill description is missing or too long
+- [SKL08](checks/SKL08.md): Skill name does not match its folder
+- [SKL09](checks/SKL09.md): Skill uses fields outside the Agent Skills spec
+- [EXT01](checks/EXT01.md): A command, subagent, hook, or prompt is loaded by one agent
 - [MCP01](checks/MCP01.md): MCP server lists differ
 - [MCP02](checks/MCP02.md): MCP server command or URL differs
 - [MCP03](checks/MCP03.md): Hardcoded MCP secret

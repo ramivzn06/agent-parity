@@ -7,13 +7,23 @@
   "bin": {
     "agent-parity": "./dist/cli.js"
   },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema.json": "./schema/report.schema.json"
+  },
   "files": [
     "dist",
     "action.yml",
     "README.md",
     "LICENSE",
     "CHANGELOG.md",
-    "docs"
+    "docs",
+    "schema"
   ],
   "engines": {
     "node": ">=20"

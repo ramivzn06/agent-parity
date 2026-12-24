@@ -302,7 +302,7 @@ describe("cli", () => {
       expect(sarif.version).toBe("2.1.0");
       expect(sarif.runs[0]?.tool.driver.name).toBe("agent-parity");
       const rule = sarif.runs[0]?.tool.driver.rules.find((item) => item.id === "SKL01");
-      expect(rule?.helpUri).toBe("https://github.com/ramivzn06/agent-parity/blob/main/docs/checks/SKL01.md");
+      expect(rule?.helpUri).toBe("https://github.com/ramivzn06/agent-parity/blob/main/docs/rules/SKL01.md");
       const result = sarif.runs[0]?.results.find((item) => item.ruleId === "SKL01");
       expect(result?.locations[0]?.physicalLocation.region.startLine).toBeGreaterThan(0);
     } finally {

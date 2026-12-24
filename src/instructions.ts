@@ -172,6 +172,45 @@ export function loadedInstructionFiles(
       if (claude?.exists) files.push(claude.rel);
       break;
     }
+    case "cline": {
+      // https://docs.cline.bot/customization/cline-rules
+      if (info.agents.exists) files.push(info.agents.rel);
+      break;
+    }
+    case "roo": {
+      // Root AGENTS.md, or AGENT.md when AGENTS.md is absent.
+      // https://roocodeinc.github.io/Roo-Code/features/custom-instructions/
+      if (info.dir === "." && info.agents.exists) files.push(info.agents.rel);
+      else if (info.dir === "." && info.agentMd.exists) files.push(info.agentMd.rel);
+      break;
+    }
+    case "kiro": {
+      // https://kiro.dev/docs/steering/
+      if (info.agents.exists) files.push(info.agents.rel);
+      break;
+    }
+    case "zed": {
+      // Zed uses the first matching project instruction file. Extra files are listed by why/explain.
+      // https://zed.dev/docs/ai/instructions
+      break;
+    }
+    case "junie": {
+      // .junie/AGENTS.md wins. Otherwise root AGENTS.md. https://junie.jetbrains.com/docs/guidelines-and-memory.html
+      if (info.dir === "." && info.agents.exists) files.push(info.agents.rel);
+      break;
+    }
+    case "amp": {
+      // https://ampcode.com/docs/customize/agents-md
+      if (info.agents.exists) files.push(info.agents.rel);
+      else if (info.agentMd.exists) files.push(info.agentMd.rel);
+      else if (claude?.exists) files.push(claude.rel);
+      break;
+    }
+    case "jules": {
+      // Root AGENTS.md only. https://jules.google/docs/
+      if (info.dir === "." && info.agents.exists) files.push(info.agents.rel);
+      break;
+    }
     default: {
       const exhaustive: never = agent;
       return exhaustive;

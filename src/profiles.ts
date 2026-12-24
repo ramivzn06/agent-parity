@@ -94,6 +94,45 @@ export const PROFILES: Record<AgentId, AgentProfile> = {
       "https://opencode.ai/docs/mcp-servers/",
     ],
   },
+  cline: {
+    id: "cline",
+    label: "Cline",
+    docs: ["https://docs.cline.bot/customization/cline-rules", "https://docs.cline.bot/customization/skills"],
+  },
+  roo: {
+    id: "roo",
+    label: "Roo Code",
+    docs: ["https://roocodeinc.github.io/Roo-Code/features/custom-instructions/"],
+  },
+  kiro: {
+    id: "kiro",
+    label: "Kiro",
+    docs: [
+      "https://kiro.dev/docs/steering/",
+      "https://kiro.dev/docs/skills/",
+      "https://kiro.dev/docs/mcp/configuration/",
+    ],
+  },
+  zed: {
+    id: "zed",
+    label: "Zed",
+    docs: ["https://zed.dev/docs/ai/instructions", "https://zed.dev/docs/ai/skills"],
+  },
+  junie: {
+    id: "junie",
+    label: "Junie",
+    docs: ["https://junie.jetbrains.com/docs/guidelines-and-memory.html"],
+  },
+  amp: {
+    id: "amp",
+    label: "Amp",
+    docs: ["https://ampcode.com/docs/customize/agents-md"],
+  },
+  jules: {
+    id: "jules",
+    label: "Jules",
+    docs: ["https://jules.google/docs/"],
+  },
   windsurf: {
     id: "windsurf",
     label: "Windsurf",
@@ -137,6 +176,24 @@ export function skillVisibleTo(agent: AgentId, kind: SkillRootKind): boolean {
         kind === "github" ||
         kind === "codex"
       );
+    case "cline":
+      // https://docs.cline.bot/customization/skills
+      return kind === "cline" || kind === "cline-legacy" || kind === "claude" || kind === "agents";
+    case "kiro":
+      // .kiro/skills always. .agents/skills on Kiro CLI 3.7.1+.
+      // https://kiro.dev/docs/skills/
+      return kind === "kiro" || kind === "agents";
+    case "zed":
+      // https://zed.dev/docs/ai/skills
+      return kind === "agents";
+    case "amp":
+      // Amp orbs doc names .agents/skills. https://ampcode.com/docs/orbs/optimizing
+      return kind === "agents";
+    case "roo":
+    case "junie":
+    case "jules":
+      // No project skill directory confirmed in the official docs checked for this change.
+      return false;
     default: {
       const exhaustive: never = agent;
       return exhaustive;

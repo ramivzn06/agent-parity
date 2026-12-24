@@ -1,0 +1,103 @@
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { isFile, readText } from "./fsutil.js";
+export const BASELINE_FILE = ".agent-parity-baseline.json";
+export function fingerprint(finding) {
+    return `${finding.id}\0${finding.file}\0${finding.message}`;
+}
+export function loadBaseline(root) {
+    const abs = path.join(root, BASELINE_FILE);
+    if (!isFile(abs))
+        return new Set();
+    try {
+        const parsed = JSON.parse(readText(abs) ?? "{}");
+        if (!Array.isArray(parsed.findings))
+            return new Set();
+        return new Set(parsed.findings.map((item) => fingerprint(item)));
+    }
+    catch {
+        throw new Error(`Could not parse ${BASELINE_FILE}`);
+    }
+}
+export function writeBaseline(root, findings) {
+    const body = {
+        schemaVersion: 1,
+        findings: findings.map((finding) => ({ id: finding.id, file: finding.file, message: finding.message })),
+    };
+    fs.writeFileSync(path.join(root, BASELINE_FILE), `${JSON.stringify(body, null, 2)}\n`);
+}
+export function applyBaseline(findings, baseline) {
+    if (baseline.size === 0)
+        return { kept: findings, hidden: 0 };
+    const kept = findings.filter((finding) => !baseline.has(fingerprint(finding)));
+    return { kept, hidden: findings.length - kept.length };
+}
+const DISABLE_FILE = /agent-parity-disable(?:-file)?\s+([A-Z]{3}\d{2}(?:\s*,\s*[A-Z]{3}\d{2})*)/g;
+const DISABLE_NEXT = /agent-parity-disable-next-line\s+([A-Z]{3}\d{2}(?:\s*,\s*[A-Z]{3}\d{2})*)/;
+function codes(list) {
+    return list.split(",").map((item) => item.trim());
+}
+export function suppressed(root, finding) {
+    const abs = path.join(root, finding.file);
+    const text = readText(abs);
+    if (!text)
+        return false;
+    const lines = text.split(/\r?\n/);
+    for (const line of lines) {
+        DISABLE_FILE.lastIndex = 0;
+        let match;
+        while ((match = DISABLE_FILE.exec(line))) {
+            if (codes(match[1] ?? "").includes(finding.id) && !line.includes("disable-next-line"))
+                return true;
+        }
+    }
+    if (finding.line && finding.line > 1) {
+        const prev = lines[finding.line - 2] ?? "";
+        const match = DISABLE_NEXT.exec(prev);
+        if (match && codes(match[1] ?? "").includes(finding.id))
+            return true;
+    }
+    return false;
+}
+export function applySeverity(findings, overrides) {
+    const out = [];
+    for (const finding of findings) {
+        const next = overrides[finding.id];
+        if (next === "off")
+            continue;
+        out.push(next ? { ...finding, severity: next } : finding);
+    }
+    return out;
+}
+export function changedFiles(root, ref) {
+    try {
+        const text = execFileSync("git", ["-C", root, "diff", "--name-only", ref], {
+            encoding: "utf8",
+            stdio: ["ignore", "pipe", "ignore"],
+        });
+        const untracked = execFileSync("git", ["-C", root, "ls-files", "--others", "--exclude-standard"], {
+            encoding: "utf8",
+            stdio: ["ignore", "pipe", "ignore"],
+        });
+        return new Set(`${text}\n${untracked}`
+            .split(/\r?\n/)
+            .map((line) => line.trim().replace(/\\/g, "/"))
+            .filter(Boolean));
+    }
+    catch {
+        return null;
+    }
+}
+export function filterChanged(findings, changed) {
+    return findings.filter((finding) => {
+        if (changed.has(finding.file))
+            return true;
+        for (const file of changed) {
+            if (finding.file.startsWith(`${file}/`) || file.startsWith(`${finding.file}/`))
+                return true;
+        }
+        return false;
+    });
+}
+//# sourceMappingURL=adopt.js.map

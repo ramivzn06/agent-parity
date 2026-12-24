@@ -144,8 +144,21 @@ Each check has a page with the rationale and the fix. See [docs/checks.md](docs/
 | COP02 | Copilot path instructions, which only Copilot loads                         | info     |
 | WIN01 | Windsurf or Devin rule files                                                | warn     |
 | CLR01 | Always-on `.claude/rules`                                                   | info     |
+| SKL06 | Skill `name` is missing or invalid                                          | warn     |
+| SKL07 | Skill `description` is missing or longer than 1024 characters               | warn     |
+| SKL08 | Skill `name` does not match its folder                                      | warn     |
+| SKL09 | Skill frontmatter uses a field outside the Agent Skills spec                | info     |
+| EXT01 | A command, subagent, hook, or prompt file is loaded by only one agent       | info     |
 
 A stated decision to keep agent files different (`agent-specific`, `preserve … difference`) leaves the split alone. Symlinks, `@AGENTS.md` imports, and explicit path citations count as linked.
+
+## Why teams use it
+
+- `agent-parity why CLAUDE.md --agent claude` answers whether that agent loads the file, with the rule, the official doc, and the fix.
+- Every finding code has a provenance page under `docs/rules/`, and JSON plus SARIF include `helpUri`.
+- A baseline file lets CI fail only on new findings. `--changed` limits the report to files changed versus a git ref.
+- The default command stays read-only, has no runtime dependencies, and accepts Windows or POSIX paths.
+- `import { check, explain } from "agent-parity"` returns the same report the CLI prints.
 
 ## Why this exists
 
@@ -216,6 +229,8 @@ agent-parity explain <dir>
 agent-parity init [path] [--write]
 agent-parity sync [path] [--write] [--mcp --from <agent>]
 agent-parity mcp [path]
+agent-parity why <path> [--agent <id>]
+agent-parity rules [CODE]
 ```
 
 | Option                                                          | Meaning                                                                          |
@@ -232,9 +247,14 @@ agent-parity mcp [path]
 | `--agents claude,codex,cursor,copilot,gemini,opencode,windsurf` | Limit the matrix and findings                                                    |
 | `--fail-on error\|warn\|none`                                   | Exit code threshold. Default `error`                                             |
 | `--ignore <glob>`                                               | Drop findings whose file matches. Repeatable                                     |
+| `--changed [ref]`                                               | Keep findings for files changed versus a git ref                                 |
+| `--update-baseline`                                             | Write `.agent-parity-baseline.json`. Later runs hide those findings              |
+| `--github` / `--junit` / `--markdown`                           | Extra reporters                                                                  |
 | `--no-color`                                                    | Disable colour. Colour is also off when stdout is not a TTY or `NO_COLOR` is set |
 
-Score starts at 100, minus 20 per error, 5 per warning (warning penalty capped at 40), and 1 per info finding (capped at 5). `--json` includes `version`, `root`, `label`, `summary`, and each finding's fix path.
+Score starts at 100, minus 20 per error, 5 per warning (warning penalty capped at 40), and 1 per info finding (capped at 5). `--json` includes `schemaVersion`, `version`, `root`, `label`, `summary`, `helpUri`, and each finding's fix path. The schema is `schema/report.schema.json`.
+
+Config lives in `agent-parity.config.json` or the `agent-parity` key in `package.json`: `agents`, `failOn`, `ignore`, `severity`, and `instructionTokenBudget`. An inline comment `agent-parity-disable INS02` suppresses that code in the file.
 
 An invalid `agent-parity.config.json` exits 2. Unknown `--agents` values also exit 2.
 

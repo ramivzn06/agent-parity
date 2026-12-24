@@ -1,5 +1,18 @@
 export { analyze, formatBadge, formatJson, formatSarif, formatText, scoreOf, shouldFail } from "./report.js";
 export { explainDir, explainReport } from "./explain.js";
+export { explainPath } from "./why.js";
+export { formatGithub, formatJunit, formatMarkdown } from "./reporters.js";
+export { formatRules, helpUri, readRuleDoc } from "./rules.js";
 export { planInit } from "./init.js";
 export { scanRepo } from "./scan.js";
+import { analyze } from "./report.js";
+import { explainPath } from "./why.js";
+/** Read-only repository check. Same result as the default CLI command. */
+export function check(root, options = {}) {
+    return analyze(root, options).report;
+}
+/** Explain whether each selected agent loads one path, and why. */
+export function explain(root, filePath, agents) {
+    return explainPath(root, filePath, agents);
+}
 //# sourceMappingURL=index.js.map

@@ -15,6 +15,9 @@ describe("docs", () => {
       expect(text).toContain("## Rationale");
       expect(text).toContain("## Fix");
       expect(text).toContain(CHECK_DOCS[id]?.docs ?? "");
+      const rule = fs.readFileSync(path.join(root, "docs/rules", `${id}.md`), "utf8");
+      expect(rule).toContain("Date verified");
+      expect(rule).toContain(CHECK_DOCS[id]?.docs ?? "");
     }
   });
 

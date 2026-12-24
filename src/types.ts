@@ -1,6 +1,13 @@
 export const AGENT_IDS = ["claude", "codex", "cursor", "copilot", "gemini", "opencode", "windsurf"] as const;
 
-export type AgentId = (typeof AGENT_IDS)[number];
+/** Agents included only when their project files are present, or when --agents all is set. */
+export const EXTENDED_AGENT_IDS = ["cline", "roo", "kiro", "zed", "junie", "amp", "jules"] as const;
+
+export const ALL_AGENT_IDS = [...AGENT_IDS, ...EXTENDED_AGENT_IDS] as const;
+
+export type CoreAgentId = (typeof AGENT_IDS)[number];
+export type ExtendedAgentId = (typeof EXTENDED_AGENT_IDS)[number];
+export type AgentId = (typeof ALL_AGENT_IDS)[number];
 
 export type Severity = "error" | "warn" | "info";
 
@@ -29,6 +36,8 @@ export interface Finding {
   detail?: string;
   /** Official documentation for the loading rule behind the finding. */
   docs?: string;
+  /** Rule page for this finding code. */
+  helpUri?: string;
   fix?: FixPlan;
 }
 
@@ -44,6 +53,8 @@ export interface Report {
   findings: Finding[];
   root: string;
   label: string;
+  /** Findings hidden by a baseline file. Not counted toward the score. */
+  baselineHidden?: number;
 }
 
 export interface SkillRecord {
@@ -75,6 +86,9 @@ export type SkillRootKind =
   | "opencode"
   | "windsurf"
   | "devin"
+  | "cline"
+  | "cline-legacy"
+  | "kiro"
   | "product"
   | "nonstandard";
 

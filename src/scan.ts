@@ -42,6 +42,9 @@ function skillKind(rel: string): SkillRootKind | null {
   if (posix === ".opencode/skills" || posix.endsWith("/.opencode/skills")) return "opencode";
   if (posix === ".windsurf/skills" || posix.endsWith("/.windsurf/skills")) return "windsurf";
   if (posix === ".devin/skills" || posix.endsWith("/.devin/skills")) return "devin";
+  if (posix === ".cline/skills" || posix.endsWith("/.cline/skills")) return "cline";
+  if (posix === ".clinerules/skills" || posix.endsWith("/.clinerules/skills")) return "cline-legacy";
+  if (posix === ".kiro/skills" || posix.endsWith("/.kiro/skills")) return "kiro";
   if (
     posix === ".agent/skills" ||
     posix === ".ai/skills" ||
@@ -110,7 +113,9 @@ function listSkills(root: string, skillsDir: string, recursive: boolean): SkillR
 function skillRootIsRecursive(kind: SkillRootKind): boolean {
   // Claude Code documents `.claude/skills/<skill-name>/SKILL.md`.
   // Codex, Cursor, and OpenCode walk grouping directories.
-  return kind !== "claude" && kind !== "claude-plugin";
+  return (
+    kind !== "claude" && kind !== "claude-plugin" && kind !== "cline" && kind !== "cline-legacy" && kind !== "kiro"
+  );
 }
 
 function frontmatter(text: string): string {
@@ -310,6 +315,9 @@ export function scanRepo(root: string): ScanResult {
     ".opencode/skills",
     ".windsurf/skills",
     ".devin/skills",
+    ".cline/skills",
+    ".clinerules/skills",
+    ".kiro/skills",
     ".agent/skills",
     ".ai/skills",
     ".fabro/skills",
@@ -386,6 +394,8 @@ export function scanRepo(root: string): ScanResult {
   push(readMcpFile(root, ".devin/mcp_config.json", ["windsurf"], "json"));
   // Legacy Windsurf project MCP. Not an official Devin CLI path; still seen in older Windsurf repos.
   push(readMcpFile(root, ".windsurf/mcp_config.json", ["windsurf"], "json"));
+  // Kiro workspace MCP. https://kiro.dev/docs/mcp/configuration/
+  push(readMcpFile(root, ".kiro/settings/mcp.json", ["kiro"], "json"));
 
   let geminiContextFiles: string[] | null = null;
   const geminiSettings = path.join(root, ".gemini", "settings.json");

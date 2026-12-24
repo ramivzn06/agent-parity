@@ -1,6 +1,18 @@
 export { analyze, formatBadge, formatJson, formatSarif, formatText, scoreOf, shouldFail } from "./report.js";
 export { explainDir, explainReport } from "./explain.js";
+export { explainPath } from "./why.js";
+export { formatGithub, formatJunit, formatMarkdown } from "./reporters.js";
+export { formatRules, helpUri, readRuleDoc } from "./rules.js";
 export { planInit } from "./init.js";
 export { scanRepo } from "./scan.js";
 export type { AgentId, Finding, Report, Severity } from "./types.js";
+export type { WhyAnswer } from "./why.js";
+export type { AnalyzeOptions } from "./report.js";
+import { type AnalyzeOptions } from "./report.js";
+import type { AgentId, Report } from "./types.js";
+import type { WhyAnswer } from "./why.js";
+/** Read-only repository check. Same result as the default CLI command. */
+export declare function check(root: string, options?: AnalyzeOptions): Report;
+/** Explain whether each selected agent loads one path, and why. */
+export declare function explain(root: string, filePath: string, agents?: AgentId[]): WhyAnswer[];
 //# sourceMappingURL=index.d.ts.map

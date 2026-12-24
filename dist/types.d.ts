@@ -1,5 +1,10 @@
 export declare const AGENT_IDS: readonly ["claude", "codex", "cursor", "copilot", "gemini", "opencode", "windsurf"];
-export type AgentId = (typeof AGENT_IDS)[number];
+/** Agents included only when their project files are present, or when --agents all is set. */
+export declare const EXTENDED_AGENT_IDS: readonly ["cline", "roo", "kiro", "zed", "junie", "amp", "jules"];
+export declare const ALL_AGENT_IDS: readonly ["claude", "codex", "cursor", "copilot", "gemini", "opencode", "windsurf", "cline", "roo", "kiro", "zed", "junie", "amp", "jules"];
+export type CoreAgentId = (typeof AGENT_IDS)[number];
+export type ExtendedAgentId = (typeof EXTENDED_AGENT_IDS)[number];
+export type AgentId = (typeof ALL_AGENT_IDS)[number];
 export type Severity = "error" | "warn" | "info";
 export type FailOn = "error" | "warn" | "none";
 export interface FixPlan {
@@ -24,6 +29,8 @@ export interface Finding {
     detail?: string;
     /** Official documentation for the loading rule behind the finding. */
     docs?: string;
+    /** Rule page for this finding code. */
+    helpUri?: string;
     fix?: FixPlan;
 }
 export interface AgentColumn {
@@ -37,6 +44,8 @@ export interface Report {
     findings: Finding[];
     root: string;
     label: string;
+    /** Findings hidden by a baseline file. Not counted toward the score. */
+    baselineHidden?: number;
 }
 export interface SkillRecord {
     name: string;
@@ -54,7 +63,7 @@ export interface SkillRoot {
     dirSymlink: string | null;
     skills: SkillRecord[];
 }
-export type SkillRootKind = "claude" | "claude-plugin" | "agents" | "cursor" | "codex" | "github" | "gemini" | "opencode" | "windsurf" | "devin" | "product" | "nonstandard";
+export type SkillRootKind = "claude" | "claude-plugin" | "agents" | "cursor" | "codex" | "github" | "gemini" | "opencode" | "windsurf" | "devin" | "cline" | "cline-legacy" | "kiro" | "product" | "nonstandard";
 export interface InstructionFile {
     rel: string;
     abs: string;

@@ -11,6 +11,7 @@ export const MCP_DEST = {
     opencode: { file: "opencode.json", kind: "opencode" },
     windsurf: { file: ".devin/mcp_config.json", kind: "mcpServers" },
     codex: { file: ".codex/config.toml", kind: "toml" },
+    kiro: { file: ".kiro/settings/mcp.json", kind: "mcpServers" },
 };
 export function endpointKey(server) {
     if (server.url)
@@ -114,6 +115,8 @@ export function planMcpSync(root, scan, from, agents) {
         if (agent === from)
             continue;
         const dest = MCP_DEST[agent];
+        if (!dest)
+            continue;
         if (seenFiles.has(dest.file))
             continue;
         seenFiles.add(dest.file);
@@ -219,6 +222,9 @@ export function parseFromAgent(value) {
     throw new Error(`Unknown --from ${value}. Use: ${AGENT_IDS.join(",")}`);
 }
 export function destExists(root, agent) {
-    return lexists(path.join(root, MCP_DEST[agent].file));
+    const dest = MCP_DEST[agent];
+    if (!dest)
+        return false;
+    return lexists(path.join(root, dest.file));
 }
 //# sourceMappingURL=mcp.js.map

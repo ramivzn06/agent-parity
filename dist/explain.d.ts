@@ -20,6 +20,7 @@ export interface ExplainAgent {
     bytes: number;
     tokens: number;
     docs: string;
+    extensions: string[];
 }
 export interface ExplainReport {
     dir: string;

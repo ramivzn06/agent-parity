@@ -5,9 +5,8 @@ import { parseJsonc } from "./parse.js";
 import type { AgentId, McpServerPublic, McpSource, ScanResult } from "./types.js";
 import { AGENT_IDS } from "./types.js";
 
-export const MCP_DEST: Record<
-  AgentId,
-  { file: string; kind: "mcpServers" | "vscode" | "opencode" | "toml" | "gemini" }
+export const MCP_DEST: Partial<
+  Record<AgentId, { file: string; kind: "mcpServers" | "vscode" | "opencode" | "toml" | "gemini" }>
 > = {
   claude: { file: ".mcp.json", kind: "mcpServers" },
   copilot: { file: ".mcp.json", kind: "mcpServers" },
@@ -16,6 +15,7 @@ export const MCP_DEST: Record<
   opencode: { file: "opencode.json", kind: "opencode" },
   windsurf: { file: ".devin/mcp_config.json", kind: "mcpServers" },
   codex: { file: ".codex/config.toml", kind: "toml" },
+  kiro: { file: ".kiro/settings/mcp.json", kind: "mcpServers" },
 };
 
 export function endpointKey(server: McpServerPublic): string {
@@ -124,6 +124,7 @@ export function planMcpSync(root: string, scan: ScanResult, from: AgentId, agent
   for (const agent of agents) {
     if (agent === from) continue;
     const dest = MCP_DEST[agent];
+    if (!dest) continue;
     if (seenFiles.has(dest.file)) continue;
     seenFiles.add(dest.file);
     const abs = path.join(root, dest.file);
@@ -149,7 +150,7 @@ export function planMcpSync(root: string, scan: ScanResult, from: AgentId, agent
 }
 
 function renderDest(
-  kind: (typeof MCP_DEST)[AgentId]["kind"],
+  kind: "mcpServers" | "vscode" | "opencode" | "toml" | "gemini",
   file: string,
   previousText: string | null,
   missing: McpServerPublic[],
@@ -246,5 +247,7 @@ export function parseFromAgent(value: string): AgentId {
 }
 
 export function destExists(root: string, agent: AgentId): boolean {
-  return lexists(path.join(root, MCP_DEST[agent].file));
+  const dest = MCP_DEST[agent];
+  if (!dest) return false;
+  return lexists(path.join(root, dest.file));
 }
