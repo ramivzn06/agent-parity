@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { checkInstructions, checkLocal, checkMcp, checkRules, checkSkills } from "./checks.js";
-import { decorateFinding } from "./docs.js";
+import { CHECK_DOCS, decorateFinding } from "./docs.js";
 import { ignored } from "./fsutil.js";
 import { claudeFile, importsAgents, loadDir, loadedInstructionFiles, sameTarget } from "./instructions.js";
 import { PROFILES, skillVisibleTo } from "./profiles.js";
@@ -252,26 +252,30 @@ export function formatJson(report) {
             message: finding.message,
             detail: finding.detail,
             docs: finding.docs,
-            fix: finding.fix
-                ? { kind: finding.fix.kind, diff: finding.fix.diff }
-                : undefined,
+            fix: finding.fix ? { kind: finding.fix.kind, diff: finding.fix.diff } : undefined,
         })),
     }, null, 2)}\n`;
 }
+const DOCS_BASE = "https://github.com/ramivzn06/agent-parity/blob/main/docs/checks";
 export function formatSarif(report) {
-    const rules = [...new Set(report.findings.map((finding) => finding.id))].map((id) => ({
+    const rules = Object.entries(CHECK_DOCS).map(([id, meta]) => ({
         id,
-        shortDescription: { text: id },
+        name: id,
+        shortDescription: { text: meta.detail },
+        fullDescription: { text: meta.detail },
+        helpUri: `${DOCS_BASE}/${id}.md`,
+        help: { text: meta.detail },
+        defaultConfiguration: { level: "warning" },
     }));
     const results = report.findings.map((finding) => ({
         ruleId: finding.id,
         level: finding.severity === "error" ? "error" : finding.severity === "warn" ? "warning" : "note",
-        message: { text: finding.message },
+        message: { text: finding.detail ? `${finding.message} ${finding.detail}` : finding.message },
         locations: [
             {
                 physicalLocation: {
-                    artifactLocation: { uri: finding.file },
-                    region: finding.line ? { startLine: finding.line } : undefined,
+                    artifactLocation: { uri: finding.file.replaceAll("\\", "/") },
+                    region: { startLine: finding.line && finding.line > 0 ? finding.line : 1 },
                 },
             },
         ],
@@ -281,7 +285,14 @@ export function formatSarif(report) {
         version: "2.1.0",
         runs: [
             {
-                tool: { driver: { name: "agent-parity", version: "1.0.0", rules } },
+                tool: {
+                    driver: {
+                        name: "agent-parity",
+                        version: "1.0.0",
+                        informationUri: "https://github.com/ramivzn06/agent-parity",
+                        rules,
+                    },
+                },
                 results,
             },
         ],

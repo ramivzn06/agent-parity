@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { geminiContextFileNames, jsonMcpServers, openCodeMcpServers, parseJsonc, sha1Short, tomlInteger, tomlMcpServers, tomlStringArray, } from "./parse.js";
-import { isDir, isFile, lexists, readlinkOrNull, readText, realpathOrNull, relPosix, SKIP_DIRS, } from "./fsutil.js";
+import { isDir, isFile, lexists, readlinkOrNull, readText, realpathOrNull, relPosix, SKIP_DIRS } from "./fsutil.js";
 import { CODEX_DOC_BUDGET } from "./profiles.js";
 const INSTRUCTION_NAMES = new Set([
     "AGENTS.md",
@@ -318,13 +318,7 @@ export function scanRepo(root) {
             localFiles.push(rel);
         considerRule(abs, rel);
     });
-    for (const rel of [
-        "AGENTS.md",
-        "CLAUDE.md",
-        ".claude/CLAUDE.md",
-        "GEMINI.md",
-        ".github/copilot-instructions.md",
-    ]) {
+    for (const rel of ["AGENTS.md", "CLAUDE.md", ".claude/CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md"]) {
         if (lexists(path.join(root, rel)))
             instructionDirs.add(".");
     }
