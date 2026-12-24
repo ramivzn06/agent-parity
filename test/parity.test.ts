@@ -1,0 +1,301 @@
+import fs from "node:fs";
+import path from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { main } from "../src/cli.js";
+import { analyze } from "../src/report.js";
+import { skill, symlink, tempRepo, write } from "./helpers.js";
+
+const dirs: string[] = [];
+
+function repo(): string {
+  const dir = tempRepo();
+  dirs.push(dir);
+  return dir;
+}
+
+afterEach(() => {
+  for (const dir of dirs.splice(0)) fs.rmSync(dir, { recursive: true, force: true });
+});
+
+function ids(root: string): string[] {
+  return analyze(root).report.findings.map((finding) => finding.id);
+}
+
+describe("instruction links", () => {
+  it("treats @AGENTS.md imports as parity", () => {
+    const root = repo();
+    write(root, "AGENTS.md", "# Rules\n\n- Always run tests.\n");
+    write(root, "CLAUDE.md", "@AGENTS.md\n");
+    expect(ids(root)).not.toContain("INS01");
+    expect(ids(root)).not.toContain("INS02");
+  });
+
+  it("treats a CLAUDE.md symlink to AGENTS.md as parity", () => {
+    const root = repo();
+    write(root, "AGENTS.md", "# Rules\n\n- Always run tests.\n");
+    symlink(root, "CLAUDE.md", "AGENTS.md");
+    expect(ids(root).filter((id) => id.startsWith("INS"))).toEqual([]);
+  });
+
+  it("flags a prose pointer without @ (MUI / PowerToys)", () => {
+    const root = repo();
+    write(root, "AGENTS.md", "# Codebase\n\n- Always use the public API.\n- Never commit secrets.\n");
+    write(root, "CLAUDE.md", "See AGENTS.md for codebase documentation.\n");
+    expect(ids(root)).toContain("INS02");
+  });
+
+  it("does not call a CLAUDE.md symlink a link to AGENTS.md when it points elsewhere (PowerToys)", () => {
+    const root = repo();
+    write(root, "AGENTS.md", "# Full rules\n\n- Always run the fuzzer.\n");
+    write(root, ".github/copilot-instructions.md", "For complete details, see AGENTS.md.\n");
+    fs.mkdirSync(path.join(root, ".claude"), { recursive: true });
+    symlink(root, ".claude/CLAUDE.md", "../.github/copilot-instructions.md");
+    const report = analyze(root).report;
+    expect(report.findings.some((finding) => finding.id === "INS02")).toBe(true);
+    expect(report.agents.claude?.instructions).not.toBe("✓ (link)");
+  });
+
+  it("flags divergent instruction files and lists one-sided rules", () => {
+    const root = repo();
+    write(root, "CLAUDE.md", "# Claude\n\n- Always use pnpm.\n");
+    write(root, "AGENTS.md", "# Agents\n\n- Never skip the linter.\n- Must run unit tests.\n");
+    const finding = analyze(root).report.findings.find((item) => item.id === "INS01");
+    expect(finding?.severity).toBe("error");
+    expect(finding?.message).toMatch(/never skip the linter|must run unit tests|always use pnpm/);
+  });
+
+  it("warns on near-copies that are not linked (firecrawl)", () => {
+    const root = repo();
+    const shared = Array.from({ length: 20 }, (_, i) => `- Always keep rule ${i} in sync.`).join("\n");
+    write(root, "AGENTS.md", `# Guide\n\n${shared}\n`);
+    write(root, "CLAUDE.md", `# Guide\n\n${shared}\n- Never bypass knip failures.\n`);
+    expect(ids(root)).toContain("INS03");
+    expect(ids(root)).not.toContain("INS01");
+  });
+
+  it("does not flag intentional agent-specific differences (AI-Rig)", () => {
+    const root = repo();
+    write(root, "CLAUDE.md", "Preserve intentional agent-specific differences.\n\n- Always use the Claude plugin.\n");
+    write(root, "AGENTS.md", "Shared notes.\n\n- Never edit generated clients.\n");
+    expect(ids(root)).not.toContain("INS01");
+  });
+
+  it("flags a broken @ import", () => {
+    const root = repo();
+    write(root, "CLAUDE.md", "@docs/missing.md\n");
+    const finding = analyze(root).report.findings.find((item) => item.id === "INS06");
+    expect(finding?.line).toBe(1);
+  });
+
+  it("does not treat a scoped package name as a broken import", () => {
+    const root = repo();
+    write(root, "AGENTS.md", "# @n8n/design-system\n\n- Must add stories.\n");
+    expect(ids(root)).not.toContain("INS06");
+  });
+});
+
+describe("nested instructions", () => {
+  it("warns when a nested AGENTS.md is hidden by a CLAUDE.md above (n8n)", () => {
+    const root = repo();
+    write(root, "AGENTS.md", "# Root\n");
+    write(root, "CLAUDE.md", "@AGENTS.md\n");
+    write(root, "packages/cli/AGENTS.md", "# CLI package rules\n\n- Always run package tests.\n");
+    expect(ids(root)).toContain("INS04");
+  });
+
+  it("warns when a nested CLAUDE.md has no AGENTS.md (n8n)", () => {
+    const root = repo();
+    write(root, "AGENTS.md", "# Root\n");
+    write(root, "CLAUDE.md", "@AGENTS.md\n");
+    write(root, "packages/cli/CLAUDE.md", "# Claude-only package notes\n");
+    const finding = analyze(root).report.findings.find((item) => item.id === "INS05");
+    expect(finding?.agents_affected).toEqual(["codex", "cursor"]);
+  });
+
+  it("does not warn about nested AGENTS.md when nothing above is a CLAUDE.md", () => {
+    const root = repo();
+    write(root, "AGENTS.md", "# Root\n");
+    write(root, "packages/cli/AGENTS.md", "# CLI\n");
+    expect(ids(root)).not.toContain("INS04");
+  });
+
+  it("still warns for a source directory named skills (n8n)", () => {
+    const root = repo();
+    write(root, "AGENTS.md", "# Root\n");
+    write(root, "CLAUDE.md", "@AGENTS.md\n");
+    write(root, "packages/cli/src/modules/skills/AGENTS.md", "# Module rules\n");
+    expect(ids(root)).toContain("INS04");
+  });
+
+  it("does not treat .agents/skills/AGENTS.md as a project instruction file", () => {
+    const root = repo();
+    write(root, "AGENTS.md", "# Root\n");
+    write(root, "CLAUDE.md", "@AGENTS.md\n");
+    write(root, ".agents/skills/AGENTS.md", "# Not a Claude instruction file\n");
+    expect(ids(root)).not.toContain("INS04");
+  });
+});
+
+describe("skills", () => {
+  it("flags .agents/skills with no Claude bridge (OrangeHRM, onnx)", () => {
+    const root = repo();
+    write(root, "AGENTS.md", "# Root\n");
+    write(root, "CLAUDE.md", "@AGENTS.md\n");
+    skill(root, ".agents/skills", "add-op");
+    skill(root, ".agents/skills", "onnxtxt");
+    const finding = analyze(root).report.findings.find((item) => item.id === "SKL01");
+    expect(finding?.severity).toBe("error");
+    expect(analyze(root).report.agents.claude?.skills).toBe("0/2");
+    expect(analyze(root).report.agents.codex?.skills).toBe("2/2");
+  });
+
+  it("accepts a .claude/skills symlink to .agents/skills", () => {
+    const root = repo();
+    skill(root, ".agents/skills", "deploy");
+    fs.mkdirSync(path.join(root, ".claude"), { recursive: true });
+    symlink(root, ".claude/skills", "../.agents/skills");
+    expect(ids(root)).not.toContain("SKL01");
+    expect(analyze(root).report.agents.claude?.skills).toBe("1/1");
+  });
+
+  it("counts Claude plugin skills as visible to Claude (n8n)", () => {
+    const root = repo();
+    skill(root, ".agents/skills", "workflow");
+    skill(root, ".claude/plugins/n8n/skills", "workflow");
+    // Same name, different directories and content still count as visible by realpath only
+    // when the plugin copy is a separate tree. Bridge by matching realpath via symlink instead.
+    fs.rmSync(path.join(root, ".claude/plugins/n8n/skills/workflow"), { recursive: true });
+    symlink(root, ".claude/plugins/n8n/skills/workflow", "../../../../.agents/skills/workflow");
+    expect(ids(root)).not.toContain("SKL01");
+  });
+
+  it("warns when skills exist only under .claude/skills (fabro)", () => {
+    const root = repo();
+    skill(root, ".claude/skills", "release");
+    const finding = analyze(root).report.findings.find((item) => item.id === "SKL02");
+    expect(finding?.agents_affected).toContain("codex");
+    expect(finding?.agents_affected).not.toContain("cursor");
+    expect(finding?.fix?.kind).toBe("symlink");
+  });
+
+  it("does not propose hiding .agents/skills behind a plugin-only Claude skill (n8n)", () => {
+    const root = repo();
+    skill(root, ".agents/skills", "workflow");
+    skill(root, ".claude/plugins/n8n/skills", "setup-mcps");
+    fs.mkdirSync(path.join(root, ".claude"), { recursive: true });
+    symlink(root, ".claude/skills", "../.agents/skills");
+    const finding = analyze(root).report.findings.find((item) => item.id === "SKL02");
+    expect(finding?.message).toContain("setup-mcps");
+    expect(finding?.fix?.kind).toBe("manual");
+  });
+
+  it("warns on uncited nonstandard skill dirs and stays quiet when instructions cite them", () => {
+    const hidden = repo();
+    skill(hidden, ".agent/skills", "planner");
+    expect(ids(hidden)).toContain("SKL03");
+
+    const cited = repo();
+    skill(cited, ".ai/skills", "review");
+    write(cited, "AGENTS.md", "Load skills from .ai/skills/review when reviewing.\n");
+    expect(ids(cited)).not.toContain("SKL03");
+  });
+
+  it("ignores published product skills in the repository root skills/ directory", () => {
+    const root = repo();
+    skill(root, "skills", "firecrawl-scrape");
+    expect(ids(root)).toEqual([]);
+  });
+
+  it("reports the same skill name with different content", () => {
+    const root = repo();
+    skill(root, ".claude/skills", "review", "Claude entrypoint\n");
+    skill(root, ".agents/skills", "review", "Shared review skill\n");
+    expect(ids(root)).toContain("SKL04");
+  });
+});
+
+describe("mcp, size, local files", () => {
+  it("warns when two client MCP configs list different servers", () => {
+    const root = repo();
+    write(root, ".mcp.json", JSON.stringify({ mcpServers: { openspace: { command: "openspace" } } }));
+    write(root, ".codex/config.toml", '[mcp_servers.openaiDeveloperDocs]\ncommand = "docs"\n');
+    write(
+      root,
+      "opencode.jsonc",
+      '{\n  // v1 flat map\n  "mcp": {\n    "openspace": { "type": "local", "command": ["openspace"] },\n  },\n}\n',
+    );
+    expect(ids(root)).toContain("MCP01");
+  });
+
+  it("does not flag a repository that only configures one MCP client", () => {
+    const root = repo();
+    write(root, ".mcp.json", JSON.stringify({ mcpServers: { supabase: { command: "supabase" } } }));
+    expect(ids(root)).not.toContain("MCP01");
+  });
+
+  it("reads OpenCode v2 mcp.servers", () => {
+    const root = repo();
+    write(
+      root,
+      "opencode.json",
+      JSON.stringify({ mcp: { servers: { docs: { type: "remote", url: "https://example.com/mcp" } } } }),
+    );
+    write(root, ".mcp.json", JSON.stringify({ mcpServers: { docs: { command: "docs" } } }));
+    expect(ids(root)).not.toContain("MCP01");
+  });
+
+  it("warns when AGENTS.md exceeds Codex's 32 KiB budget", () => {
+    const root = repo();
+    write(root, "AGENTS.md", `${"rule\n".repeat(8000)}`);
+    expect(Buffer.byteLength(fs.readFileSync(path.join(root, "AGENTS.md")))).toBeGreaterThan(32 * 1024);
+    expect(ids(root)).toContain("INS07");
+  });
+
+  it("warns on committed local override files", () => {
+    const root = repo();
+    write(root, "CLAUDE.local.md", "my machine\n");
+    write(root, ".claude/settings.local.json", "{}\n");
+    expect(ids(root).filter((id) => id === "LOC01")).toHaveLength(2);
+  });
+});
+
+describe("cli", () => {
+  it("prints JSON and exits 1 on error", async () => {
+    const root = repo();
+    skill(root, ".agents/skills", "add-op");
+    const chunks: string[] = [];
+    const writeOut = process.stdout.write.bind(process.stdout);
+    process.stdout.write = ((chunk: string | Uint8Array) => {
+      chunks.push(String(chunk));
+      return true;
+    }) as typeof process.stdout.write;
+    try {
+      const code = await main([root, "--json"]);
+      expect(code).toBe(1);
+      const parsed = JSON.parse(chunks.join("")) as { score: number; findings: { id: string }[] };
+      expect(parsed.findings.some((finding) => finding.id === "SKL01")).toBe(true);
+      expect(parsed.score).toBeLessThan(100);
+    } finally {
+      process.stdout.write = writeOut;
+    }
+  });
+
+  it("shows a dry-run symlink diff without writing", async () => {
+    const root = repo();
+    skill(root, ".agents/skills", "add-op");
+    const chunks: string[] = [];
+    const writeOut = process.stdout.write.bind(process.stdout);
+    process.stdout.write = ((chunk: string | Uint8Array) => {
+      chunks.push(String(chunk));
+      return true;
+    }) as typeof process.stdout.write;
+    try {
+      const code = await main([root, "--fix", "--dry-run"]);
+      expect(code).toBe(0);
+      expect(chunks.join("")).toContain(".claude/skills");
+      expect(fs.existsSync(path.join(root, ".claude/skills"))).toBe(false);
+    } finally {
+      process.stdout.write = writeOut;
+    }
+  });
+});
