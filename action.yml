@@ -1,0 +1,66 @@
+name: agent-parity
+description: Diagnose whether Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode, and Windsurf see the same instructions, skills, rules, and MCP servers.
+author: agent-parity contributors
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  path:
+    description: Repository path to diagnose
+    required: false
+    default: "."
+  fail-on:
+    description: Exit non-zero on error, warn, or none
+    required: false
+    default: error
+  agents:
+    description: Comma-separated agent ids. Empty means every supported agent.
+    required: false
+    default: ""
+  sarif-file:
+    description: If set, write a SARIF report to this path
+    required: false
+    default: ""
+  upload-sarif:
+    description: Upload the SARIF file with github/codeql-action/upload-sarif
+    required: false
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - name: Run agent-parity
+      shell: bash
+      env:
+        AP_PATH: ${{ inputs.path }}
+        AP_FAIL_ON: ${{ inputs.fail-on }}
+        AP_AGENTS: ${{ inputs.agents }}
+        AP_SARIF: ${{ inputs.sarif-file }}
+      run: |
+        set +e
+        ARGS=( "$AP_PATH" --fail-on "$AP_FAIL_ON" )
+        if [ -n "$AP_AGENTS" ]; then
+          ARGS+=( --agents "$AP_AGENTS" )
+        fi
+        node "$GITHUB_ACTION_PATH/dist/cli.js" "${ARGS[@]}" | tee agent-parity.txt
+        STATUS=${PIPESTATUS[0]}
+        if [ -n "$AP_SARIF" ]; then
+          node "$GITHUB_ACTION_PATH/dist/cli.js" "$AP_PATH" --sarif --fail-on none > "$AP_SARIF"
+        fi
+        node "$GITHUB_ACTION_PATH/dist/cli.js" "$AP_PATH" --json --fail-on none > agent-parity.json
+        node --input-type=module -e '
+          import fs from "node:fs";
+          const report = JSON.parse(fs.readFileSync("agent-parity.json", "utf8"));
+          for (const finding of report.findings) {
+            const level = finding.severity === "error" ? "error" : finding.severity === "warn" ? "warning" : "notice";
+            const file = finding.file ? ` file=${finding.file}` : "";
+            const line = finding.line ? `,line=${finding.line}` : "";
+            const message = `${finding.id}: ${finding.message}`.replace(/\n/g, " ");
+            console.log(`::${level}${file}${line}::${message}`);
+          }
+        '
+        exit "$STATUS"
+    - name: Upload SARIF
+      if: ${{ inputs.upload-sarif == 'true' && inputs.sarif-file != '' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
