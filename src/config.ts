@@ -18,8 +18,8 @@ export function loadConfig(root: string): FileConfig {
   const raw = parsed as Record<string, unknown>;
   const config: FileConfig = {};
   if (Array.isArray(raw.agents)) {
-    config.agents = raw.agents.filter((item): item is AgentId =>
-      typeof item === "string" && (AGENT_IDS as readonly string[]).includes(item),
+    config.agents = raw.agents.filter(
+      (item): item is AgentId => typeof item === "string" && (AGENT_IDS as readonly string[]).includes(item),
     );
   }
   if (raw.failOn === "error" || raw.failOn === "warn" || raw.failOn === "none") {

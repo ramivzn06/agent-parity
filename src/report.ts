@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { checkInstructions, checkLocal, checkMcp, checkRules, checkSkills } from "./checks.js";
-import { decorateFinding } from "./docs.js";
+import { CHECK_DOCS, decorateFinding } from "./docs.js";
 import { ignored } from "./fsutil.js";
 import { claudeFile, importsAgents, loadDir, loadedInstructionFiles, sameTarget } from "./instructions.js";
 import { PROFILES, skillVisibleTo } from "./profiles.js";
@@ -208,19 +208,14 @@ export function formatText(report: Report): string {
   const lines: string[] = [];
   lines.push(paint("1", `agent-parity · ${path.basename(report.root)} @ ${report.label}`));
   lines.push("");
-  const instrWidth = Math.max(
-    12,
-    ...agents.map((agent) => report.agents[agent]?.instructions.length ?? 0),
-  );
+  const instrWidth = Math.max(12, ...agents.map((agent) => report.agents[agent]?.instructions.length ?? 0));
   const header = `${"".padEnd(16)} ${"Instructions".padEnd(instrWidth)} ${"Skills".padEnd(8)} MCP`;
   lines.push(header);
   for (const agent of agents) {
     const col = report.agents[agent];
     if (!col) continue;
     const label = PROFILES[agent].label;
-    lines.push(
-      `${label.padEnd(16)} ${col.instructions.padEnd(instrWidth)} ${col.skills.padEnd(8)} ${col.mcp}`,
-    );
+    lines.push(`${label.padEnd(16)} ${col.instructions.padEnd(instrWidth)} ${col.skills.padEnd(8)} ${col.mcp}`);
   }
   lines.push("");
   if (report.findings.length === 0) {
@@ -245,7 +240,12 @@ export function formatText(report: Report): string {
   const warns = report.findings.filter((finding) => finding.severity === "warn").length;
   lines.push("");
   const scoreColor = report.score >= 90 ? "32" : report.score >= 70 ? "33" : "31";
-  lines.push(paint(scoreColor, `Score ${report.score}/100 · ${errors} error${errors === 1 ? "" : "s"} · ${warns} warning${warns === 1 ? "" : "s"}`));
+  lines.push(
+    paint(
+      scoreColor,
+      `Score ${report.score}/100 · ${errors} error${errors === 1 ? "" : "s"} · ${warns} warning${warns === 1 ? "" : "s"}`,
+    ),
+  );
   return `${lines.join("\n")}\n`;
 }
 
@@ -263,9 +263,7 @@ export function formatJson(report: Report): string {
         message: finding.message,
         detail: finding.detail,
         docs: finding.docs,
-        fix: finding.fix
-          ? { kind: finding.fix.kind, diff: finding.fix.diff }
-          : undefined,
+        fix: finding.fix ? { kind: finding.fix.kind, diff: finding.fix.diff } : undefined,
       })),
     },
     null,
@@ -273,20 +271,27 @@ export function formatJson(report: Report): string {
   )}\n`;
 }
 
+const DOCS_BASE = "https://github.com/ramivzn06/agent-parity/blob/main/docs/checks";
+
 export function formatSarif(report: Report): string {
-  const rules = [...new Set(report.findings.map((finding) => finding.id))].map((id) => ({
+  const rules = Object.entries(CHECK_DOCS).map(([id, meta]) => ({
     id,
-    shortDescription: { text: id },
+    name: id,
+    shortDescription: { text: meta.detail },
+    fullDescription: { text: meta.detail },
+    helpUri: `${DOCS_BASE}/${id}.md`,
+    help: { text: meta.detail },
+    defaultConfiguration: { level: "warning" },
   }));
   const results = report.findings.map((finding) => ({
     ruleId: finding.id,
     level: finding.severity === "error" ? "error" : finding.severity === "warn" ? "warning" : "note",
-    message: { text: finding.message },
+    message: { text: finding.detail ? `${finding.message} ${finding.detail}` : finding.message },
     locations: [
       {
         physicalLocation: {
-          artifactLocation: { uri: finding.file },
-          region: finding.line ? { startLine: finding.line } : undefined,
+          artifactLocation: { uri: finding.file.replaceAll("\\", "/") },
+          region: { startLine: finding.line && finding.line > 0 ? finding.line : 1 },
         },
       },
     ],
@@ -297,7 +302,14 @@ export function formatSarif(report: Report): string {
       version: "2.1.0",
       runs: [
         {
-          tool: { driver: { name: "agent-parity", version: "1.0.0", rules } },
+          tool: {
+            driver: {
+              name: "agent-parity",
+              version: "1.0.0",
+              informationUri: "https://github.com/ramivzn06/agent-parity",
+              rules,
+            },
+          },
           results,
         },
       ],

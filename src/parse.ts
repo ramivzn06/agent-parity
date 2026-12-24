@@ -80,8 +80,7 @@ export function mentionsPath(text: string, needle: string): boolean {
   return text.includes(needle);
 }
 
-const RULE_RE =
-  /\b(never|always|must|do not|don't|only|required|forbidden|jamais|toujours)\b/i;
+const RULE_RE = /\b(never|always|must|do not|don't|only|required|forbidden|jamais|toujours)\b/i;
 
 export function normalizedLines(text: string): Set<string> {
   const out = new Set<string>();
