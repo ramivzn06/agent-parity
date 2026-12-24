@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160">
+  <g transform="translate(20 20)">
+    <rect x="14" y="14" width="64" height="64" rx="14" fill="none" stroke="#3EF0A0" stroke-width="9"/>
+    <rect x="42" y="42" width="64" height="64" rx="14" fill="#3EF0A0"/>
+  </g>
+  <text x="160" y="102" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="56" font-weight="600" fill="#E8ECEF">agent-parity</text>
+</svg>

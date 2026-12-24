@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
+    <img src="docs/brand/logo-light.svg" alt="agent-parity" width="360">
+  </picture>
+</p>
+
 # agent-parity
 
 Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode, and Windsurf do not load the same files.

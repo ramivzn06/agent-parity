@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <rect width="1280" height="640" fill="#16181D"/>
+  <g transform="translate(110 200) scale(2)">
+    <rect x="14" y="14" width="64" height="64" rx="14" fill="none" stroke="#3EF0A0" stroke-width="9"/>
+    <rect x="42" y="42" width="64" height="64" rx="14" fill="#3EF0A0"/>
+  </g>
+  <text x="400" y="300" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="84" font-weight="700" fill="#E8ECEF">agent-parity</text>
+  <text x="402" y="370" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#9AA4AE">Do all your coding agents load the same rules?</text>
+  <text x="402" y="440" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#3EF0A0">Claude Code · Codex · Cursor · Copilot</text><text x="402" y="478" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#3EF0A0">Gemini CLI · OpenCode · Windsurf</text>
+</svg>
