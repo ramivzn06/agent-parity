@@ -61,9 +61,7 @@ export function brokenImports(root, file) {
             continue;
         if (!/\.[A-Za-z0-9]+$/.test(path.basename(imp.path)))
             continue;
-        const resolved = imp.path.startsWith("~")
-            ? null
-            : path.resolve(path.dirname(file.abs), imp.path);
+        const resolved = imp.path.startsWith("~") ? null : path.resolve(path.dirname(file.abs), imp.path);
         if (resolved === null)
             continue;
         if (!isFile(resolved) && !realpathOrNull(resolved))
