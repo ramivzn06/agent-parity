@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:coverage
+      - run: npm run build
+      - run: node dist/cli.js --help
+      - name: Fixture diagnosis stays read-only
+        run: |
+          mkdir -p /tmp/parity-fixture/.agents/skills/demo
+          printf '%s\n' '---' 'name: demo' 'description: demo' '---' > /tmp/parity-fixture/.agents/skills/demo/SKILL.md
+          node dist/cli.js /tmp/parity-fixture --fail-on none
+          test ! -e /tmp/parity-fixture/.claude/skills
