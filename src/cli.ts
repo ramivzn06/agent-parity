@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 import { loadConfig } from "./config.js";
@@ -209,8 +210,17 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
   return shouldFail(report.findings, failOn) ? 1 : 0;
 }
 
-const entry = process.argv[1] ?? "";
-if (entry.endsWith("cli.js") || entry.endsWith("cli.ts")) {
+// npm, npx, and pre-commit run the bin through a symlink named agent-parity, so compare real paths.
+function isMainModule(): boolean {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return fs.realpathSync(entry) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+if (isMainModule()) {
   main().then((code) => {
     process.exitCode = code;
   });

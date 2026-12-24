@@ -4,6 +4,8 @@ The action is defined in [`action.yml`](../action.yml). It runs the committed `d
 
 ## Example
 
+`@v1` follows the latest v1 release. Until the first release is published, pin a full commit sha of `main` instead.
+
 ```yaml
 name: agent-parity
 on:
@@ -16,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ramivzn06/agent-parity@main
+      - uses: ramivzn06/agent-parity@v1
         with:
           path: "."
           fail-on: error

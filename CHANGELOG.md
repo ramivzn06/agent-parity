@@ -4,6 +4,10 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Fix the CLI doing nothing and exiting 0 when started through its bin symlink, as npm, `npx`, and pre-commit do. Direct `node dist/cli.js` runs were not affected.
+- Add a pre-commit hook definition (`.pre-commit-hooks.yaml`) and document pre-commit, Lefthook, and Husky setups.
+- Pin the GitHub Action example to `@v1` and set the action badge colour to green.
+
 - Document each check with a rationale and a fix, and add one loading-rule page per agent.
 - Point SARIF rules at those check pages and give every result a start line for code scanning.
 - Add a README demo of a real run, Action docs, and community templates.

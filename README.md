@@ -169,11 +169,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ramivzn06/agent-parity@main
+      - uses: ramivzn06/agent-parity@v1
         with:
           fail-on: error
           sarif-file: agent-parity.sarif
           upload-sarif: "true"
+```
+
+`@v1` follows the latest v1 release. Until the first release is published, pin a full commit sha of `main` instead.
+
+## Pre-commit
+
+Run the check before each commit with [pre-commit](https://pre-commit.com/), Lefthook, or Husky. See [docs/pre-commit.md](docs/pre-commit.md).
+
+```yaml
+repos:
+  - repo: https://github.com/ramivzn06/agent-parity
+    rev: v1.1.0 # replace with a released tag or a full commit sha
+    hooks:
+      - id: agent-parity
 ```
 
 ## CLI

@@ -3,7 +3,7 @@ description: Diagnose whether Claude Code, Codex, Cursor, Copilot, Gemini CLI, O
 author: agent-parity contributors
 branding:
   icon: check-circle
-  color: blue
+  color: green
 inputs:
   path:
     description: Repository path to diagnose

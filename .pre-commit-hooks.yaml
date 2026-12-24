@@ -1,0 +1,7 @@
+- id: agent-parity
+  name: agent-parity
+  description: Check that Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode, and Windsurf load the same instructions, skills, rules, and MCP servers. Read-only.
+  entry: agent-parity
+  language: node
+  pass_filenames: false
+  always_run: true
