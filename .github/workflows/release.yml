@@ -1,0 +1,39 @@
+name: Release
+
+# Manual only. A tag push does not start this workflow and does not publish.
+# npm publish runs only when a maintainer starts this workflow and sets
+# confirm_publish to publish. This release does not publish to npm.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_publish:
+        description: Type publish to allow npm publish. Any other value stops before publish.
+        required: true
+        default: "do-not-publish"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Refuse publish unless explicitly confirmed
+        if: ${{ inputs.confirm_publish != 'publish' }}
+        run: |
+          echo "npm publish skipped. confirm_publish was not publish."
+          exit 1
+      - run: npm publish --provenance --access public
+        if: ${{ inputs.confirm_publish == 'publish' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
