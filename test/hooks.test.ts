@@ -46,12 +46,12 @@ describe("pre-commit and action metadata", () => {
       const target = fs.mkdtempSync(path.join(dir, "repo-"));
       fs.mkdirSync(path.join(target, ".agents/skills/demo"), { recursive: true });
       fs.writeFileSync(path.join(target, ".agents/skills/demo/SKILL.md"), "---\nname: demo\ndescription: demo\n---\n");
-      const failing = spawnSync(link, [target], { encoding: "utf8" });
+      const failing = spawnSync(process.execPath, [link, target], { encoding: "utf8" });
       expect(failing.stdout).toContain("SKL01");
       expect(failing.status).toBe(1);
       fs.rmSync(path.join(target, ".agents"), { recursive: true, force: true });
       fs.writeFileSync(path.join(target, "AGENTS.md"), "# hi\n");
-      const passing = spawnSync(link, [target], { encoding: "utf8" });
+      const passing = spawnSync(process.execPath, [link, target], { encoding: "utf8" });
       expect(passing.stdout).toContain("agent-parity");
       expect(passing.status).toBe(0);
     } finally {
