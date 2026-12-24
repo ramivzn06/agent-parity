@@ -8,6 +8,7 @@ import { explainDir, explainReport } from "./explain.js";
 import { applyFixes, renderFixDiffs } from "./fix.js";
 import { applyInit, planInit, renderInit } from "./init.js";
 import { applyMcpSync, parseFromAgent, planMcpSync, renderMcpSync } from "./mcp.js";
+import { runMcpServer } from "./mcp-server.js";
 import { analyze, formatBadge, formatJson, formatSarif, formatText, shouldFail } from "./report.js";
 import { scanRepo } from "./scan.js";
 import { AGENT_IDS } from "./types.js";
@@ -94,7 +95,7 @@ export function parseArgs(argv) {
             args.command = "explain";
             args.explainDir = argv[++i] ?? ".";
         }
-        else if (token === "init" || token === "sync") {
+        else if (token === "init" || token === "sync" || token === "mcp") {
             args.command = token;
         }
         else if (token.startsWith("-")) {
@@ -143,12 +144,14 @@ Usage:
   agent-parity explain <dir> [options]
   agent-parity init [path] [--write]
   agent-parity sync [path] [--write] [--mcp --from <agent>]
+  agent-parity mcp [path]
 
 The default command only reads the repository. It prints a matrix of what
 Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, and Windsurf
 load, then one finding per visibility gap.
 
 init and sync are dry-run by default. They write only with --write.
+mcp starts a read-only stdio MCP server.
 
 Options:
   --json              Machine-readable report, including detail and docs URL
@@ -257,6 +260,10 @@ export async function main(argv = process.argv.slice(2)) {
             return 2;
         }
     }
+    if (args.command === "mcp") {
+        await runMcpServer(root);
+        return 0;
+    }
     if (args.command === "init" || args.command === "sync") {
         try {
             const write = args.write && !args.dryRun;
@@ -288,6 +295,7 @@ export async function main(argv = process.argv.slice(2)) {
         ({ report } = analyze(root, {
             ...(agents ? { agents } : {}),
             ignore,
+            ...(config.instructionTokenBudget ? { instructionTokenBudget: config.instructionTokenBudget } : {}),
         }));
     }
     catch (err) {

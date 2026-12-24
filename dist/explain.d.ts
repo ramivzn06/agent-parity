@@ -16,6 +16,7 @@ export interface ExplainAgent {
         file: string;
         servers: string[];
     }[];
+    ignore: string;
     bytes: number;
     tokens: number;
     docs: string;

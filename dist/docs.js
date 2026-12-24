@@ -96,6 +96,30 @@ export const CHECK_DOCS = {
         detail: "Windsurf and Devin load .windsurfrules, .windsurf/rules, and .devin/rules. The other agents in this report do not.",
         docs: "https://docs.devin.ai/cli/extensibility/rules",
     },
+    MCP03: {
+        detail: "A committed MCP config can contain a literal API key, bearer token, or URL password. The finding masks the value and never prints the secret.",
+        docs: "https://code.claude.com/docs/en/mcp",
+    },
+    MCP04: {
+        detail: "Each client expands a different environment syntax. A reference the client does not document is left as literal text.",
+        docs: "https://code.claude.com/docs/en/mcp",
+    },
+    INS11: {
+        detail: "A backticked path or package script in an instruction file should still exist. A stale reference sends the agent to a missing file or command.",
+        docs: "https://code.claude.com/docs/en/memory",
+    },
+    INS12: {
+        detail: "Loaded instruction context is estimated in tokens. Codex also truncates the AGENTS.md chain at project_doc_max_bytes, 32 KiB by default.",
+        docs: "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+    },
+    IGN01: {
+        detail: "Ignore coverage is per agent. A file excluded for one agent can stay visible to another agent that has no matching ignore rule.",
+        docs: "https://code.claude.com/docs/en/permissions",
+    },
+    IGN02: {
+        detail: "A sensitive pattern excluded for one agent should be excluded for every agent that has ignore coverage.",
+        docs: "https://code.claude.com/docs/en/permissions",
+    },
     CLR01: {
         detail: "Claude Code loads .claude/rules. Windsurf imports Claude config by default. Codex, Cursor, Copilot, Gemini CLI, and OpenCode do not load those rule files.",
         docs: "https://code.claude.com/docs/en/memory",

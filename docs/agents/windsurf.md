@@ -12,7 +12,13 @@ Project skills load from `.devin/skills`, `.windsurf/skills`, and `.agents/skill
 
 ## MCP
 
-Project MCP servers load from `.devin/mcp_config.json`. The legacy Windsurf file is `.windsurf/mcp_config.json`.
+Project MCP servers load from `.devin/mcp_config.json`. The legacy Windsurf file is `.windsurf/mcp_config.json`. Secret references use `${env:VAR}`. See https://docs.devin.ai/cli/extensibility/mcp/configuration.
+
+## Ignore
+
+Standalone Devin CLI respects `.gitignore` only. It does not enforce `.devinignore`, `.codeiumignore`, or `.windsurfignore`. https://docs.devin.ai/cli/extensibility/configuration
+
+Devin Desktop reads `.devinignore`. https://docs.devin.ai/desktop/context-awareness/devin-ignore
 
 ## Official docs
 

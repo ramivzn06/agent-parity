@@ -27,6 +27,9 @@ export function loadConfig(root) {
     if (Array.isArray(raw.ignore)) {
         config.ignore = raw.ignore.filter((item) => typeof item === "string");
     }
+    if (typeof raw.instructionTokenBudget === "number" && Number.isFinite(raw.instructionTokenBudget)) {
+        config.instructionTokenBudget = Math.max(1, Math.floor(raw.instructionTokenBudget));
+    }
     return config;
 }
 //# sourceMappingURL=config.js.map

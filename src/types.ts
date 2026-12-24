@@ -125,6 +125,16 @@ export interface RuleRecord {
   applyTo: string | null;
 }
 
+export interface IgnoreCoverage {
+  agent: AgentId;
+  /** Ignore file or settings path, when the agent has a documented repository mechanism. */
+  file: string | null;
+  patterns: string[];
+  /** Official doc for the mechanism, or a note that none is documented. */
+  docs: string;
+  note: string;
+}
+
 export interface ScanResult {
   root: string;
   instructionDirs: string[];
@@ -135,4 +145,9 @@ export interface ScanResult {
   geminiContextFiles: string[] | null;
   codexFallbackFilenames: string[];
   codexDocMaxBytes: number;
+  /** Extra instruction paths from OpenCode `instructions` in opencode.json. */
+  openCodeInstructions: string[];
+  /** Root REVIEW.md, read by Copilot code review on GitHub.com. */
+  reviewMd: boolean;
+  ignore: IgnoreCoverage[];
 }

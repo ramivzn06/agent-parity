@@ -2,6 +2,7 @@ import type { AgentId, Finding, Report, ScanResult } from "./types.js";
 export interface AnalyzeOptions {
     agents?: AgentId[];
     ignore?: string[];
+    instructionTokenBudget?: number;
 }
 export declare function scoreOf(findings: Finding[]): number;
 export declare function analyze(root: string, options?: AnalyzeOptions): {
