@@ -1,19 +1,7 @@
 import path from "node:path";
-import {
-  jaccard,
-  looksIntentional,
-  normalizedLines,
-  rulesOnlyIn,
-} from "./parse.js";
+import { jaccard, looksIntentional, normalizedLines, rulesOnlyIn } from "./parse.js";
 import { skillVisibleTo } from "./profiles.js";
-import {
-  brokenImports,
-  claudeFile,
-  importsAgents,
-  loadDir,
-  prosePointsAtAgents,
-  sameTarget,
-} from "./instructions.js";
+import { brokenImports, claudeFile, importsAgents, loadDir, prosePointsAtAgents, sameTarget } from "./instructions.js";
 import type { AgentId, Finding, ScanResult, SkillRecord } from "./types.js";
 import { AGENT_IDS } from "./types.js";
 
@@ -182,9 +170,7 @@ export function checkInstructions(scan: ScanResult): Finding[] {
 
   // Codex concatenates AGENTS.md from the repository root down to the working directory.
   // https://learn.chatgpt.com/docs/agent-configuration/agents-md
-  const agentFiles = scan.instructionDirs
-    .map((dir) => loadDir(scan.root, dir).agents)
-    .filter((file) => file.exists);
+  const agentFiles = scan.instructionDirs.map((dir) => loadDir(scan.root, dir).agents).filter((file) => file.exists);
   const rootAgents = loadDir(scan.root, ".").agents;
   const budget = scan.codexDocMaxBytes;
   if (rootAgents.exists && rootAgents.bytes > budget) {
@@ -443,7 +429,10 @@ export function checkSkills(scan: ScanResult): Finding[] {
       severity: "warn",
       file: root.rel,
       agents_affected: [...AGENT_IDS],
-      message: `${uncited.length} skill${uncited.length === 1 ? "" : "s"} in nonstandard ${root.rel} ${uncited.length === 1 ? "is" : "are"} not loaded by default and not cited in the instruction files: ${uncited.map((s) => s.name).slice(0, 8).join(", ")}.`,
+      message: `${uncited.length} skill${uncited.length === 1 ? "" : "s"} in nonstandard ${root.rel} ${uncited.length === 1 ? "is" : "are"} not loaded by default and not cited in the instruction files: ${uncited
+        .map((s) => s.name)
+        .slice(0, 8)
+        .join(", ")}.`,
       fix: { kind: "manual", diff: "" },
     });
   }
@@ -491,9 +480,7 @@ export function checkSkills(scan: ScanResult): Finding[] {
   for (const root of scan.skillRoots) {
     if (covered.has(root.kind) || root.skills.length === 0) continue;
     const readers = AGENT_IDS.filter((agent) => skillVisibleTo(agent, root.kind));
-    const unseen = root.skills.filter((skill) =>
-      AGENT_IDS.some((agent) => !namesByAgent.get(agent)?.has(skill.name)),
-    );
+    const unseen = root.skills.filter((skill) => AGENT_IDS.some((agent) => !namesByAgent.get(agent)?.has(skill.name)));
     if (unseen.length === 0 || readers.length === 0) continue;
     const names = [...new Set(unseen.map((skill) => skill.name))];
     const missing = AGENT_IDS.filter((agent) => names.some((name) => !namesByAgent.get(agent)?.has(name)));
@@ -625,9 +612,7 @@ export function checkMcp(scan: ScanResult): Finding[] {
   if (unique.size <= 1) return findings;
 
   const union = new Set(present.flatMap((source) => source.servers));
-  const details = present
-    .map((source) => `${source.file}: ${source.servers.join(", ") || "(none)"}`)
-    .join("; ");
+  const details = present.map((source) => `${source.file}: ${source.servers.join(", ") || "(none)"}`).join("; ");
   findings.push({
     id: "MCP01",
     severity: "warn",

@@ -66,9 +66,7 @@ export function brokenImports(root: string, file: InstructionFile): { path: stri
     // https://code.claude.com/docs/en/memory
     if (!/\.[A-Za-z0-9]+$/.test(imp.path) && !imp.path.includes("/")) continue;
     if (!/\.[A-Za-z0-9]+$/.test(path.basename(imp.path))) continue;
-    const resolved = imp.path.startsWith("~")
-      ? null
-      : path.resolve(path.dirname(file.abs), imp.path);
+    const resolved = imp.path.startsWith("~") ? null : path.resolve(path.dirname(file.abs), imp.path);
     if (resolved === null) continue;
     if (!isFile(resolved) && !realpathOrNull(resolved)) broken.push(imp);
   }
