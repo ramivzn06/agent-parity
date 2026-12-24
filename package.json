@@ -1,0 +1,56 @@
+{
+  "name": "agent-parity",
+  "version": "1.0.0",
+  "description": "Read-only diagnosis of whether AI coding agents see the same instructions, skills, and MCP servers in a repository.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "agent-parity": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "action.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build && npm test",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "agents",
+    "claude-code",
+    "codex",
+    "cursor",
+    "copilot",
+    "gemini",
+    "opencode",
+    "windsurf",
+    "agents-md",
+    "skills",
+    "mcp"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ramivzn06/agent-parity.git"
+  },
+  "homepage": "https://github.com/ramivzn06/agent-parity#readme",
+  "bugs": {
+    "url": "https://github.com/ramivzn06/agent-parity/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@vitest/coverage-v8": "^2.1.8",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
