@@ -37,6 +37,9 @@ runs:
         AP_SARIF: ${{ inputs.sarif-file }}
       run: |
         set +e
+        if [ ! -x "$GITHUB_ACTION_PATH/dist/cli.js" ]; then
+          chmod +x "$GITHUB_ACTION_PATH/dist/cli.js" || true
+        fi
         ARGS=( "$AP_PATH" --fail-on "$AP_FAIL_ON" )
         if [ -n "$AP_AGENTS" ]; then
           ARGS+=( --agents "$AP_AGENTS" )

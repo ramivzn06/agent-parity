@@ -1,0 +1,23 @@
+# Example workflow. Copy this file into a repository that should be checked.
+# This repository has no agent instruction files, so the same workflow is safe to run here.
+name: agent-parity
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          fail-on: error
+          sarif-file: agent-parity.sarif
+          upload-sarif: "true"

@@ -1,45 +1,45 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
+    <img src="docs/brand/logo-light.svg" alt="agent-parity" width="360">
+  </picture>
+</p>
+
 # agent-parity
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
-![Node.js](https://img.shields.io/badge/node-%3E%3D20-blue.svg)
-![npm](https://img.shields.io/badge/npm-not%20published-lightgrey.svg)
-![version](https://img.shields.io/badge/version-1.0.0-blue.svg)
-![CI](https://github.com/ramivzn06/agent-parity/actions/workflows/ci.yml/badge.svg)
+Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode, and Windsurf do not load the same files.
+agent-parity prints which of those agents see which instructions, skills, rules, and MCP servers in a repository.
+The default command only reads the repository.
 
-Read-only diagnosis of whether AI coding agents see the same instructions, skills, and MCP servers in a repository.
+[![CI](https://github.com/ramivzn06/agent-parity/actions/workflows/ci.yml/badge.svg)](https://github.com/ramivzn06/agent-parity/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/ramivzn06/agent-parity)](https://github.com/ramivzn06/agent-parity/blob/main/LICENSE)
 
-Source: [github.com/ramivzn06/agent-parity](https://github.com/ramivzn06/agent-parity). The npm package is not published.
+Source: [github.com/ramivzn06/agent-parity](https://github.com/ramivzn06/agent-parity). The npm package is not published. `npx agent-parity` is coming soon.
 
-Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, and Windsurf do not load the same files. A repository can look consistent to the person who wrote `AGENTS.md` and still hide those instructions, or a skill folder, from one of the agents the team actually uses.
-
-## Validation
-
-On 2026-12-24, agent-parity 1.0.0 was run on 60 public repositories that ship agent config. None of these 60 were in the earlier 20-repository check. The set includes monorepos and mixed languages.
-
-- 44 of 60 repositories had at least one finding. 16 had none.
-- 112 findings: 16 errors, 92 warnings, 4 info.
-- Every finding was reviewed against the checkout. 112 were true positives. 0 were false positives.
-- Every scan finished in under 1 second. The median was 132 ms. The slowest was oven-sh/bun at 879 ms.
-
-The repository list and the review notes are in [docs/validation.md](https://github.com/ramivzn06/agent-parity/blob/main/docs/validation.md).
+![agent-parity run on ollama/ollama at 9ef7066](docs/demo.svg)
 
 ## Quick start
 
-Node.js 20 or newer. Nothing to configure. The package is not published to npm. From a checkout of [github.com/ramivzn06/agent-parity](https://github.com/ramivzn06/agent-parity):
+Node.js 20 or newer. Nothing to configure.
 
 ```bash
 git clone https://github.com/ramivzn06/agent-parity.git
 cd agent-parity
 npm install
 npm run build
-node dist/cli.js
 node dist/cli.js ./path/to/repo
+```
+
+`npx agent-parity` is coming soon, after the package is published to npm.
+
+```bash
 node dist/cli.js --json
+node dist/cli.js --sarif
 node dist/cli.js explain packages/cli
 node dist/cli.js --fix --dry-run
 ```
 
-The default command only reads the repository. `--fix` applies safe symlinks and `@AGENTS.md` imports after confirmation. A second `--fix` run makes no further change. `--fix --dry-run` prints the diffs and writes nothing.
+`--fix` applies safe symlinks and `@AGENTS.md` imports after confirmation. A second `--fix` run makes no further change. `--fix --dry-run` prints the diffs and writes nothing.
 
 Paths may use Windows or POSIX separators. Reported paths use `/`.
 
@@ -75,78 +75,87 @@ Windsurf         ✓ AGENTS.md, CLAUDE.md –        –
 Score 75/100 · 1 error · 1 warning
 ```
 
-`CLAUDE.md` says `See \`AGENTS.md\``. Claude Code does not treat that sentence as an import. Gemini CLI shows no instructions because its default context file is `GEMINI.md`.
+`CLAUDE.md` says to see `AGENTS.md`. Claude Code does not treat that sentence as an import. Gemini CLI shows no instructions because its default context file is `GEMINI.md`.
+
+## Supported agents
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/agent-logos/row-dark.svg">
+    <img src="docs/brand/agent-logos/row-light.svg" alt="Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Windsurf" width="700">
+  </picture>
+</p>
+
+Home-directory config is out of scope. Loading rules and official links are in [docs/agents.md](docs/agents.md). Rules were checked against the official docs on 2026-12-24.
+
+| Agent          | Instructions                                                                                                                                                      | Skills                                                                                                                     | Project MCP                                                  |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Claude Code    | `CLAUDE.md` or `.claude/CLAUDE.md`. By default, `AGENTS.md` loads only when no `CLAUDE.md` exists in the working directory or above. `.claude/rules`              | `.claude/skills`                                                                                                           | `.mcp.json`                                                  |
+| Codex          | `AGENTS.override.md`, then `AGENTS.md`, from the git root to the working directory. Default budget 32 KiB                                                         | `.agents/skills`                                                                                                           | `[mcp_servers]` in `.codex/config.toml`                      |
+| Cursor         | `AGENTS.md`. Project rules in `.cursor/rules/*.mdc`. Plain `.md` in that folder is ignored by the Agents Window. `.cursorrules` is legacy                         | `.agents/skills`, `.cursor/skills`, `.claude/skills`, `.codex/skills`                                                      | `.cursor/mcp.json`                                           |
+| GitHub Copilot | `.github/copilot-instructions.md`, `.github/instructions/**/*.instructions.md` with `applyTo`, `AGENTS.md`, and root `CLAUDE.md` or `GEMINI.md` on agent surfaces | `.github/skills`, `.claude/skills`, `.agents/skills`                                                                       | Copilot CLI: `.mcp.json` and `.github/mcp.json`              |
+| Gemini CLI     | `GEMINI.md` by default. `AGENTS.md` only when `context.fileName` lists it                                                                                         | `.gemini/skills` or `.agents/skills`                                                                                       | `mcpServers` in `.gemini/settings.json`                      |
+| OpenCode       | `AGENTS.md`. `CLAUDE.md` is the fallback in a directory with no `AGENTS.md`                                                                                       | `.opencode/skills`, `.claude/skills`, `.agents/skills`                                                                     | `opencode.json` / `opencode.jsonc`                           |
+| Windsurf       | `AGENTS.md`, `CLAUDE.md`, `.windsurfrules`, `.devin/rules`, legacy `.windsurf/rules`. Cursor and Claude config are imported by default                            | `.devin/skills`, `.windsurf/skills`, `.agents/skills`, plus `.claude/skills`, `.github/skills`, `.codex/skills` by default | `.devin/mcp_config.json`. Legacy `.windsurf/mcp_config.json` |
 
 ## Checks
 
-Each check has a docs page with the loading rule and the official link. See [docs/checks.md](https://github.com/ramivzn06/agent-parity/blob/main/docs/checks.md).
+Each check has a page with the rationale and the fix. See [docs/checks.md](docs/checks.md).
 
-| ID | What it looks for | Severity |
-| --- | --- | --- |
-| INS01 | `CLAUDE.md` and `AGENTS.md` diverge, with no symlink or `@AGENTS.md` import | error |
-| INS02 | A Claude instruction file points at `AGENTS.md` in prose only | error |
-| INS03 | Near-copies that are not linked | warn |
-| INS04 | Nested `AGENTS.md` hidden because a `CLAUDE.md` exists above | warn |
-| INS05 | Nested `CLAUDE.md` with no `AGENTS.md` beside it | warn |
-| INS06 | Broken `@` import or broken symlink | error |
-| INS07 | `AGENTS.md` chain over Codex's budget, 32 KiB by default | warn |
-| INS08 | Root `CLAUDE.md` and no `AGENTS.md` | warn |
-| INS09 | Root `GEMINI.md` and no `AGENTS.md` | warn |
-| INS10 | `.github/copilot-instructions.md` is the only root instruction file | warn |
-| SKL01 | A skill name in `.agents/skills` that Claude Code cannot load | error |
-| SKL02 | A skill name Claude Code can load that Codex cannot | warn |
-| SKL03 | Skills in a nonstandard folder and not cited in the instructions | warn |
-| SKL04 | The same skill name with different `SKILL.md` content | info |
-| SKL05 | Skills in a tool directory that some agents do not scan | warn |
-| MCP01 | Two or more client MCP configs whose server names differ | warn |
-| LOC01 | Committed local files (`CLAUDE.local.md`, `settings.local.json`) | warn |
-| RUL01 | Legacy `.cursorrules` | warn |
-| RUL02 | Plain `.md` files in `.cursor/rules` | warn |
-| RUL03 | Always-on Cursor rules and no `AGENTS.md` | warn |
-| COP01 | Copilot path instructions with no `applyTo` | warn |
-| COP02 | Copilot path instructions, which only Copilot loads | info |
-| WIN01 | Windsurf or Devin rule files | warn |
-| CLR01 | Always-on `.claude/rules` | info |
+| ID    | What it means                                                               | Severity |
+| ----- | --------------------------------------------------------------------------- | -------- |
+| INS01 | `CLAUDE.md` and `AGENTS.md` diverge, with no symlink or `@AGENTS.md` import | error    |
+| INS02 | A Claude instruction file points at `AGENTS.md` in prose only               | error    |
+| INS03 | Near-copies that are not linked                                             | warn     |
+| INS04 | Nested `AGENTS.md` hidden because a `CLAUDE.md` exists above                | warn     |
+| INS05 | Nested `CLAUDE.md` with no `AGENTS.md` beside it                            | warn     |
+| INS06 | Broken `@` import or broken symlink                                         | error    |
+| INS07 | `AGENTS.md` chain over Codex's budget, 32 KiB by default                    | warn     |
+| INS08 | Root `CLAUDE.md` and no `AGENTS.md`                                         | warn     |
+| INS09 | Root `GEMINI.md` and no `AGENTS.md`                                         | warn     |
+| INS10 | `.github/copilot-instructions.md` is the only root instruction file         | warn     |
+| SKL01 | A skill name in `.agents/skills` that Claude Code cannot load               | error    |
+| SKL02 | A skill name Claude Code can load that Codex cannot                         | warn     |
+| SKL03 | Skills in a nonstandard folder and not cited in the instructions            | warn     |
+| SKL04 | The same skill name with different `SKILL.md` content                       | info     |
+| SKL05 | Skills in a tool directory that some agents do not scan                     | warn     |
+| MCP01 | Two or more client MCP configs whose server names differ                    | warn     |
+| LOC01 | Committed local files (`CLAUDE.local.md`, `settings.local.json`)            | warn     |
+| RUL01 | Legacy `.cursorrules`                                                       | warn     |
+| RUL02 | Plain `.md` files in `.cursor/rules`                                        | warn     |
+| RUL03 | Always-on Cursor rules and no `AGENTS.md`                                   | warn     |
+| COP01 | Copilot path instructions with no `applyTo`                                 | warn     |
+| COP02 | Copilot path instructions, which only Copilot loads                         | info     |
+| WIN01 | Windsurf or Devin rule files                                                | warn     |
+| CLR01 | Always-on `.claude/rules`                                                   | info     |
 
-A stated decision to keep agent files different (`agent-specific`, `preserve … difference`) leaves the split alone. Symlinks, `@AGENTS.md` imports, and explicit path citations count as linked. A repository `skills/` directory is treated as published product skills. MCP drift is reported only when at least two client configs exist. A `.codex/config.toml` with no `mcp_servers` table is not treated as an MCP config.
+A stated decision to keep agent files different (`agent-specific`, `preserve … difference`) leaves the split alone. Symlinks, `@AGENTS.md` imports, and explicit path citations count as linked.
 
-## What each agent loads by default
+## Why this exists
 
-Home-directory config is out of scope. Doc links are cited next to the rules in `src/profiles.ts`. Rules were checked against the official docs on 2026-12-24.
+A repository can look consistent to the person who wrote `AGENTS.md` and still hide those instructions, or a skill folder, from one of the agents the team uses. agent-parity answers which agents load which files. It does not judge whether the instructions are true.
 
-| Agent | Instructions | Skills | Project MCP |
-| --- | --- | --- | --- |
-| Claude Code | `CLAUDE.md` or `.claude/CLAUDE.md`. By default, `AGENTS.md` loads only when no `CLAUDE.md` exists in the working directory or above. `.claude/rules` | `.claude/skills` | `.mcp.json` |
-| Codex | `AGENTS.override.md`, then `AGENTS.md`, from the git root to the working directory. Default budget 32 KiB | `.agents/skills` | `[mcp_servers]` in `.codex/config.toml` |
-| Cursor | `AGENTS.md`. Project rules in `.cursor/rules/*.mdc`. Plain `.md` in that folder is ignored by the Agents Window. `.cursorrules` is legacy | `.agents/skills`, `.cursor/skills`, `.claude/skills`, `.codex/skills` | `.cursor/mcp.json` |
-| GitHub Copilot | `.github/copilot-instructions.md`, `.github/instructions/**/*.instructions.md` with `applyTo`, `AGENTS.md`, and root `CLAUDE.md` or `GEMINI.md` on agent surfaces | `.github/skills`, `.claude/skills`, `.agents/skills` | Copilot CLI: `.mcp.json` and `.github/mcp.json` |
-| Gemini CLI | `GEMINI.md` by default. `AGENTS.md` only when `context.fileName` lists it | `.gemini/skills` or `.agents/skills` | `mcpServers` in `.gemini/settings.json` |
-| OpenCode | `AGENTS.md`. `CLAUDE.md` is the fallback in a directory with no `AGENTS.md` | `.opencode/skills`, `.claude/skills`, `.agents/skills` | `opencode.json` / `opencode.jsonc` |
-| Windsurf | `AGENTS.md`, `CLAUDE.md`, `.windsurfrules`, `.devin/rules`, legacy `.windsurf/rules`. Cursor and Claude config are imported by default | `.devin/skills`, `.windsurf/skills`, `.agents/skills`, plus `.claude/skills`, `.github/skills`, `.codex/skills` by default | `.devin/mcp_config.json`. Legacy `.windsurf/mcp_config.json` |
+| Approach                  | What it answers                                                                   | What it does not answer                                                                                              |
+| ------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Reading `AGENTS.md`       | What the shared file says                                                         | Whether Claude Code, Gemini CLI, or Codex actually load that file, the nested files, the skills, and the MCP servers |
+| A generator such as Ruler | How to write one config out to many agents                                        | Whether an existing repository, which never adopted the generator, is already consistent                             |
+| An instruction linter     | Whether a context file is well formed, or still matches the code                  | A per-agent map of instructions, skills, rules, and MCP servers                                                      |
+| agent-parity              | Which of the seven agents load which instructions, skills, rules, and MCP servers | Whether the instructions are true, or whether the code matches them                                                  |
 
-## CLI
+## Self-review
 
-```
-agent-parity [path]
-agent-parity explain <dir>
-```
+On 2026-12-24, agent-parity 1.0.0 was run on 60 public repositories that ship agent config. That review was done by the author of the checker. It is not an independent audit.
 
-| Option | Meaning |
-| --- | --- |
-| `--json` | Machine-readable report, including the explanation and docs URL |
-| `--sarif` | SARIF 2.1.0 |
-| `--fix --dry-run` | Print safe diffs |
-| `--fix` | Apply safe links and imports after confirmation (`--yes` skips the prompt) |
-| `--agents claude,codex,cursor,copilot,gemini,opencode,windsurf` | Limit the matrix and findings |
-| `--fail-on error\|warn\|none` | Exit code threshold. Default `error` |
-| `--ignore <glob>` | Drop findings whose file matches. Repeatable |
-| `--no-color` | Disable colour. Colour is also off when stdout is not a TTY or `NO_COLOR` is set |
+- 44 of 60 repositories had at least one finding. 16 had none.
+- 112 findings: 16 errors, 92 warnings, 4 info.
+- After that self-review, 112 findings were kept as true positives and 0 were marked false positives.
+- Every scan finished in under 1 second. The median was 132 ms. The slowest was oven-sh/bun at 879 ms.
 
-Score starts at 100, minus 20 per error, 5 per warning (warning penalty capped at 40), and 1 per info finding (capped at 5).
+The repository list and the review notes are in [docs/validation.md](docs/validation.md).
 
 ## GitHub Action
 
-The action lives in [ramivzn06/agent-parity](https://github.com/ramivzn06/agent-parity). `action.yml` has a name, description, branding, and inputs.
+The action lives in [ramivzn06/agent-parity](https://github.com/ramivzn06/agent-parity). Usage, SARIF upload, and permissions are in [docs/github-action.md](docs/github-action.md).
 
 ```yaml
 name: agent-parity
@@ -154,6 +163,7 @@ on:
   pull_request:
 permissions:
   contents: read
+  security-events: write
 jobs:
   parity:
     runs-on: ubuntu-latest
@@ -163,28 +173,59 @@ jobs:
         with:
           fail-on: error
           sarif-file: agent-parity.sarif
-          upload-sarif: "false"
+          upload-sarif: "true"
 ```
 
-The action prints a pull request annotation for each finding. Set `upload-sarif` to `"true"` and grant `security-events: write` to upload SARIF.
+## CLI
 
-## How this compares
+```
+agent-parity [path]
+agent-parity explain <dir>
+```
 
-| Approach | What it answers | What it does not answer |
-| --- | --- | --- |
-| Reading `AGENTS.md` | What the shared file says | Whether Claude Code, Gemini CLI, or Codex actually load that file, the nested files, the skills, and the MCP servers |
-| A generator such as Ruler | How to write one config out to many agents | Whether an existing repository, which never adopted the generator, is already consistent |
-| An instruction linter | Whether a context file is well formed, or still matches the code | A per-agent map of instructions, skills, rules, and MCP servers |
-| agent-parity | Which of the seven agents load which instructions, skills, rules, and MCP servers | Whether the instructions are true, or whether the code matches them |
+| Option                                                          | Meaning                                                                          |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `--json`                                                        | Machine-readable report, including the explanation and docs URL                  |
+| `--sarif`                                                       | SARIF 2.1.0 for GitHub code scanning                                             |
+| `--fix --dry-run`                                               | Print safe diffs                                                                 |
+| `--fix`                                                         | Apply safe links and imports after confirmation (`--yes` skips the prompt)       |
+| `--agents claude,codex,cursor,copilot,gemini,opencode,windsurf` | Limit the matrix and findings                                                    |
+| `--fail-on error\|warn\|none`                                   | Exit code threshold. Default `error`                                             |
+| `--ignore <glob>`                                               | Drop findings whose file matches. Repeatable                                     |
+| `--no-color`                                                    | Disable colour. Colour is also off when stdout is not a TTY or `NO_COLOR` is set |
 
-## Tests
+Score starts at 100, minus 20 per error, 5 per warning (warning penalty capped at 40), and 1 per info finding (capped at 5).
+
+## FAQ
+
+**Does the default command change my repository?**
+No. Only `--fix` writes, and only a symlink or an `@AGENTS.md` import.
+
+**Why does Gemini CLI show no instructions when the repo has `AGENTS.md`?**
+Gemini CLI reads `GEMINI.md` unless `context.fileName` lists another name. See [docs/agents/gemini-cli.md](docs/agents/gemini-cli.md).
+
+**Why does Claude Code ignore `AGENTS.md` when `CLAUDE.md` exists?**
+By default Claude Code reads `AGENTS.md` only when no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` exists in the working directory or above it. An `@AGENTS.md` import includes the file. See [docs/checks/INS02.md](docs/checks/INS02.md).
+
+**Can I keep agent files different on purpose?**
+Yes. A stated decision such as `agent-specific` leaves that split alone.
+
+**Is `npx agent-parity` available?**
+Not yet. Clone the repository and run `node dist/cli.js`. npm publication is coming soon.
+
+**Where do I report a false positive?**
+Open a false-positive issue and include the finding id, the file, and the loading rule that makes the finding wrong.
+
+## Development
 
 ```bash
 npm test
+npm run lint
+npm run format:check
 npm run test:coverage
 ```
 
-The 2026-12-24 coverage run: 64 tests, 84.3% statements, 79.54% branches, 87.23% functions, 84.3% lines. See [docs/coverage.md](https://github.com/ramivzn06/agent-parity/blob/main/docs/coverage.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/good-first-issues.md](docs/good-first-issues.md).
 
 ## License
 
