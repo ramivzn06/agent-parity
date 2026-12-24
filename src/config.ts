@@ -1,0 +1,32 @@
+import path from "node:path";
+import { isFile, readText } from "./fsutil.js";
+import { parseJsonc } from "./parse.js";
+import type { AgentId, FailOn } from "./types.js";
+import { AGENT_IDS } from "./types.js";
+
+export interface FileConfig {
+  agents?: AgentId[];
+  failOn?: FailOn;
+  ignore?: string[];
+}
+
+export function loadConfig(root: string): FileConfig {
+  const file = path.join(root, "agent-parity.config.json");
+  if (!isFile(file)) return {};
+  const parsed = parseJsonc(readText(file) ?? "{}");
+  if (!parsed || typeof parsed !== "object") return {};
+  const raw = parsed as Record<string, unknown>;
+  const config: FileConfig = {};
+  if (Array.isArray(raw.agents)) {
+    config.agents = raw.agents.filter((item): item is AgentId =>
+      typeof item === "string" && (AGENT_IDS as readonly string[]).includes(item),
+    );
+  }
+  if (raw.failOn === "error" || raw.failOn === "warn" || raw.failOn === "none") {
+    config.failOn = raw.failOn;
+  }
+  if (Array.isArray(raw.ignore)) {
+    config.ignore = raw.ignore.filter((item): item is string => typeof item === "string");
+  }
+  return config;
+}
