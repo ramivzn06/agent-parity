@@ -11,4 +11,4 @@ I ran the 1.0.0 checker on 60 public repositories on 2026-12-24. 44 had at least
 The default command does not write files. --fix only applies a symlink or an @AGENTS.md import, and it is safe to run twice.
 
 Source: https://github.com/ramivzn06/agent-parity
-The npm package is not published.
+Install: `npx agent-parity` (npm package agent-parity, v1.1.1).

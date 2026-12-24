@@ -10,4 +10,4 @@
 
 5. One example: ollama/ollama at 9ef7066. CLAUDE.md says to see AGENTS.md. Claude Code does not load AGENTS.md from that sentence. The nested file cmd/tui/chat/AGENTS.md is hidden from Claude Code because a CLAUDE.md exists above it.
 
-6. The default command only reads the repository. --fix can add a symlink or an @AGENTS.md import, and a second run does nothing further. Source: https://github.com/ramivzn06/agent-parity. The npm package is not published.
+6. The default command only reads the repository. --fix can add a symlink or an @AGENTS.md import, and a second run does nothing further. Run it with `npx agent-parity` (npm, v1.1.1). Source: https://github.com/ramivzn06/agent-parity

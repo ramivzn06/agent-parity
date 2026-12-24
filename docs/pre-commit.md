@@ -11,12 +11,14 @@ agent-parity checks the whole repository, not only the staged files. Every setup
 ```yaml
 repos:
   - repo: https://github.com/ramivzn06/agent-parity
-    rev: v1.1.0 # replace with a released tag or a full commit sha
+    rev: 1da4feebcabe78ac13f00d29f9a246d2fbe426f3 # commit on main; there is no release tag yet
     hooks:
       - id: agent-parity
 ```
 
 Then run `pre-commit install`.
+
+The repository has no release tag yet, so `rev` pins a full commit sha. To move to a newer commit, replace it with the sha from the [commit history](https://github.com/ramivzn06/agent-parity/commits/main). Avoid `rev: main`: a branch name does not pin a version.
 
 The hook is defined in [`.pre-commit-hooks.yaml`](../.pre-commit-hooks.yaml):
 
@@ -40,7 +42,7 @@ To change the threshold or limit the agents, pass arguments:
 
 ## Lefthook
 
-With [Lefthook](https://lefthook.dev/), add this to `lefthook.yml`. It uses the copy installed in the project (`npm install --save-dev github:ramivzn06/agent-parity` until the npm package is published).
+With [Lefthook](https://lefthook.dev/), add this to `lefthook.yml`. It uses the copy installed in the project (`npm install --save-dev agent-parity`).
 
 ```yaml
 pre-commit:

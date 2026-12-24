@@ -188,7 +188,7 @@ Run the check before each commit with [pre-commit](https://pre-commit.com/), Lef
 ```yaml
 repos:
   - repo: https://github.com/ramivzn06/agent-parity
-    rev: v1.1.0 # replace with a released tag or a full commit sha
+    rev: 1da4feebcabe78ac13f00d29f9a246d2fbe426f3 # commit on main; there is no release tag yet
     hooks:
       - id: agent-parity
 ```

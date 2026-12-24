@@ -19,4 +19,4 @@ A concrete case from that set: ollama/ollama at 9ef7066. CLAUDE.md tells the rea
 The tool does not edit the repo unless you pass --fix, and --fix only adds a symlink or an @AGENTS.md import.
 
 Source: https://github.com/ramivzn06/agent-parity
-The npm package is not published. Happy to hear about layouts the checker gets wrong.
+Try it with `npx agent-parity` (npm, v1.1.1). Happy to hear about layouts the checker gets wrong.
