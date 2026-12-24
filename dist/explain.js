@@ -1,6 +1,7 @@
 import path from "node:path";
 import { markdownImports } from "./parse.js";
 import { claudeBlocksAgents, claudeFile, loadDir, loadedInstructionFiles, sameTarget } from "./instructions.js";
+import { ignoreSummary } from "./ignore.js";
 import { PROFILES, skillVisibleTo } from "./profiles.js";
 import { scanRepo } from "./scan.js";
 import { AGENT_IDS } from "./types.js";
@@ -182,6 +183,19 @@ export function explainReport(root, target, agents = [...AGENT_IDS]) {
                 }
             }
         }
+        if (agent === "copilot" && scan.reviewMd && dir === ".") {
+            loaded.push(explainFile(root, "REVIEW.md", "loaded", "Copilot code review on GitHub.com"));
+        }
+        if (agent === "opencode") {
+            for (const rel of scan.openCodeInstructions) {
+                if (rel.startsWith("http://") || rel.startsWith("https://") || rel.includes("*"))
+                    continue;
+                if (!isFile(path.join(root, rel)) || seen.has(rel))
+                    continue;
+                seen.add(rel);
+                loaded.push(explainFile(root, rel, "loaded", "opencode.json instructions"));
+            }
+        }
         const loadedNames = new Set(loaded.filter((file) => file.role === "loaded" || file.role === "import").map((file) => file.path));
         const shadowed = ignoredFor(agent, root, dir, loadedNames, scan.geminiContextFiles ?? ["GEMINI.md"]);
         const rules = rulesFor(scan, agent, root);
@@ -201,6 +215,7 @@ export function explainReport(root, target, agents = [...AGENT_IDS]) {
             rules,
             skills,
             mcp,
+            ignore: ignoreSummary(scan, agent),
             bytes,
             tokens: estimateTokens(bytes),
             docs: PROFILES[agent].docs[0] ?? "",
@@ -245,6 +260,7 @@ export function formatExplain(report) {
                 lines.push(`  mcp: ${source.file} → ${source.servers.join(", ") || "(none)"}`);
             }
         }
+        lines.push(`  ignore: ${agent.ignore}`);
         lines.push(`  context: ${agent.bytes} B · ≈${agent.tokens} tokens`);
         lines.push(`  docs: ${agent.docs}`);
         lines.push("");

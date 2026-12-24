@@ -4,6 +4,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Detect hardcoded MCP secrets (MCP03) and unsupported environment interpolation (MCP04). Secret values are masked.
+- Warn when instruction files cite missing paths or package scripts (INS11), and when loaded instruction context exceeds a token budget (INS12). Codex truncation names the file and the overflow bytes.
+- Compare ignore coverage across agents (IGN01, IGN02) and show that coverage in `explain`.
+- Add a read-only stdio MCP server, `agent-parity mcp`, with `check_parity`, `explain_context`, and `preview_fix`.
+- Document verified loading-rule updates: Copilot CLI reads `.github/mcp.json` and not `.vscode/mcp.json`; Claude Code `AGENTS.md` caveats; Copilot `REVIEW.md`; OpenCode `instructions`; Gemini CLI just-in-time nested `GEMINI.md`.
 - Compare MCP command, args, and URL across client configs (MCP02). `sync --mcp --from <agent>` adds missing servers and never copies env values, headers, or other secrets.
 - Expand `explain` into a per-agent load order with byte size, a rough token estimate, imported files, and files that are shadowed or ignored.
 - Add `init` and `sync`. Both are dry-run by default. `--write` creates `AGENTS.md` when needed and wires Claude Code and Gemini CLI with `@AGENTS.md`.

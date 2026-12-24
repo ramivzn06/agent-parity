@@ -12,7 +12,11 @@ Repository skills load from `.agents/skills`, from the working directory up to t
 
 ## MCP
 
-Project MCP servers use `[mcp_servers]` in a trusted `.codex/config.toml`.
+Project MCP servers use `[mcp_servers]` in a trusted `.codex/config.toml`. Codex does not document `${}` interpolation. Forward variables with `env_vars`, `bearer_token_env_var`, or `env_http_headers`. See https://learn.chatgpt.com/docs/extend/mcp.
+
+## Ignore
+
+No repository ignore file is documented for Codex.
 
 ## Official docs
 

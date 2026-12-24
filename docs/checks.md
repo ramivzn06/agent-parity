@@ -14,6 +14,8 @@ Each finding prints the detail and the doc link from this page. Each check page 
 - [INS08](checks/INS08.md): Root CLAUDE.md and no AGENTS.md
 - [INS09](checks/INS09.md): Root GEMINI.md and no AGENTS.md
 - [INS10](checks/INS10.md): Copilot instructions are the only root instructions
+- [INS11](checks/INS11.md): Instruction file cites a missing path or script
+- [INS12](checks/INS12.md): Instruction context over budget
 - [SKL01](checks/SKL01.md): Claude Code cannot see .agents/skills
 - [SKL02](checks/SKL02.md): Codex and Gemini CLI cannot see .claude/skills
 - [SKL03](checks/SKL03.md): Skills sit in a nonstandard directory
@@ -21,6 +23,8 @@ Each finding prints the detail and the doc link from this page. Each check page 
 - [SKL05](checks/SKL05.md): Skills sit in a directory only some agents scan
 - [MCP01](checks/MCP01.md): MCP server lists differ
 - [MCP02](checks/MCP02.md): MCP server command or URL differs
+- [MCP03](checks/MCP03.md): Hardcoded MCP secret
+- [MCP04](checks/MCP04.md): Unsupported MCP interpolation
 - [LOC01](checks/LOC01.md): A local override file is committed
 - [RUL01](checks/RUL01.md): Legacy .cursorrules
 - [RUL02](checks/RUL02.md): Plain markdown in .cursor/rules
@@ -29,3 +33,5 @@ Each finding prints the detail and the doc link from this page. Each check page 
 - [COP02](checks/COP02.md): Copilot path instructions are Copilot-only
 - [WIN01](checks/WIN01.md): Windsurf rule files
 - [CLR01](checks/CLR01.md): Always-on Claude rules
+- [IGN01](checks/IGN01.md): Ignore coverage is missing for some agents
+- [IGN02](checks/IGN02.md): Sensitive ignore pattern is not shared

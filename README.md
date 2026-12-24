@@ -43,6 +43,7 @@ npx agent-parity explain packages/cli
 npx agent-parity --fix --dry-run
 npx agent-parity init
 npx agent-parity sync --mcp --from claude
+npx agent-parity mcp
 ```
 
 `--fix` applies safe symlinks and `@AGENTS.md` imports after confirmation. A second `--fix` run makes no further change. `--fix --dry-run` prints the diffs and writes nothing.
@@ -122,6 +123,8 @@ Each check has a page with the rationale and the fix. See [docs/checks.md](docs/
 | INS08 | Root `CLAUDE.md` and no `AGENTS.md`                                         | warn     |
 | INS09 | Root `GEMINI.md` and no `AGENTS.md`                                         | warn     |
 | INS10 | `.github/copilot-instructions.md` is the only root instruction file         | warn     |
+| INS11 | Instruction file cites a missing path or package script                     | warn     |
+| INS12 | Loaded instruction context is over the token budget                         | warn     |
 | SKL01 | A skill name in `.agents/skills` that Claude Code cannot load               | error    |
 | SKL02 | A skill name Claude Code can load that Codex cannot                         | warn     |
 | SKL03 | Skills in a nonstandard folder and not cited in the instructions            | warn     |
@@ -129,6 +132,10 @@ Each check has a page with the rationale and the fix. See [docs/checks.md](docs/
 | SKL05 | Skills in a tool directory that some agents do not scan                     | warn     |
 | MCP01 | Two or more client MCP configs whose server names differ                    | warn     |
 | MCP02 | The same MCP server name uses a different command or URL                    | warn     |
+| MCP03 | An MCP config contains a hardcoded secret                                   | error    |
+| MCP04 | An MCP config uses interpolation the client does not document               | warn     |
+| IGN01 | One agent excludes files and another has no ignore coverage                 | warn     |
+| IGN02 | A sensitive ignore pattern is missing for another agent                     | warn     |
 | LOC01 | Committed local files (`CLAUDE.local.md`, `settings.local.json`)            | warn     |
 | RUL01 | Legacy `.cursorrules`                                                       | warn     |
 | RUL02 | Plain `.md` files in `.cursor/rules`                                        | warn     |
@@ -208,6 +215,7 @@ agent-parity [path]
 agent-parity explain <dir>
 agent-parity init [path] [--write]
 agent-parity sync [path] [--write] [--mcp --from <agent>]
+agent-parity mcp [path]
 ```
 
 | Option                                                          | Meaning                                                                          |
@@ -218,6 +226,7 @@ agent-parity sync [path] [--write] [--mcp --from <agent>]
 | `--matrix`                                                      | Same as `explain .`                                                              |
 | `init` / `sync`                                                 | Plan an `AGENTS.md` source of truth. Dry-run unless `--write`                    |
 | `sync --mcp --from <agent>`                                     | Add missing MCP servers from one client. Never copies secrets                    |
+| `mcp`                                                           | Read-only stdio MCP server. See [docs/mcp-server.md](docs/mcp-server.md)         |
 | `--fix --dry-run`                                               | Print safe diffs                                                                 |
 | `--fix`                                                         | Apply safe links and imports after confirmation (`--yes` skips the prompt)       |
 | `--agents claude,codex,cursor,copilot,gemini,opencode,windsurf` | Limit the matrix and findings                                                    |

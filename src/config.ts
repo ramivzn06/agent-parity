@@ -8,6 +8,8 @@ export interface FileConfig {
   agents?: AgentId[];
   failOn?: FailOn;
   ignore?: string[];
+  /** INS12 budget. Default 8000 tokens, estimated as UTF-8 bytes / 4. */
+  instructionTokenBudget?: number;
 }
 
 export function loadConfig(root: string): FileConfig {
@@ -33,6 +35,9 @@ export function loadConfig(root: string): FileConfig {
   }
   if (Array.isArray(raw.ignore)) {
     config.ignore = raw.ignore.filter((item): item is string => typeof item === "string");
+  }
+  if (typeof raw.instructionTokenBudget === "number" && Number.isFinite(raw.instructionTokenBudget)) {
+    config.instructionTokenBudget = Math.max(1, Math.floor(raw.instructionTokenBudget));
   }
   return config;
 }

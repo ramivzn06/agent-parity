@@ -143,6 +143,8 @@ export function loadedInstructionFiles(
       if (info.agents.exists) files.push(info.agents.rel);
       else if (info.dir === "." && claude?.exists) files.push(claude.rel);
       else if (info.dir === "." && info.gemini.exists) files.push(info.gemini.rel);
+      // REVIEW.md is read by Copilot code review on GitHub.com.
+      // https://docs.github.com/en/copilot/reference/custom-instructions-support
       break;
     }
     case "gemini": {

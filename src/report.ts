@@ -1,6 +1,9 @@
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { checkInstructions, checkLocal, checkMcp, checkRules, checkSkills } from "./checks.js";
+import { checkIgnore } from "./ignore.js";
+import { checkRot } from "./rot.js";
+import { checkSecrets } from "./secrets.js";
 import { CHECK_DOCS, decorateFinding } from "./docs.js";
 import { ignored } from "./fsutil.js";
 import {
@@ -19,6 +22,7 @@ import { AGENT_IDS } from "./types.js";
 export interface AnalyzeOptions {
   agents?: AgentId[];
   ignore?: string[];
+  instructionTokenBudget?: number;
 }
 
 function gitLabel(root: string): string {
@@ -158,6 +162,9 @@ export function analyze(root: string, options: AnalyzeOptions = {}): { report: R
     ...checkMcp(scan),
     ...checkLocal(scan),
     ...checkRules(scan),
+    ...checkSecrets(scan),
+    ...checkRot(scan, options.instructionTokenBudget ?? 8000, agents),
+    ...checkIgnore(scan),
   ]
     .map((finding) => decorateFinding(finding))
     .filter((finding) => !ignored(finding.file, ignore));
@@ -167,7 +174,14 @@ export function analyze(root: string, options: AnalyzeOptions = {}): { report: R
       ...finding,
       agents_affected: finding.agents_affected.filter((agent) => agents.includes(agent)),
     }))
-    .filter((finding) => finding.agents_affected.length > 0 || finding.id === "LOC01" || finding.id === "SKL04")
+    .filter(
+      (finding) =>
+        finding.agents_affected.length > 0 ||
+        finding.id === "LOC01" ||
+        finding.id === "SKL04" ||
+        finding.id === "INS11" ||
+        finding.id === "MCP03",
+    )
     .sort((a, b) => severityRank(a.severity) - severityRank(b.severity) || a.id.localeCompare(b.id));
 
   const columns: Record<string, AgentColumn> = {};
@@ -335,6 +349,18 @@ function manualFixHint(id: string): string {
       return "align the server names across the client MCP configs";
     case "MCP02":
       return "point every client config at the same command or URL for that server name";
+    case "MCP03":
+      return "replace the literal secret with an environment-variable reference and rotate the leaked value";
+    case "MCP04":
+      return "use the interpolation syntax that this client documents";
+    case "INS11":
+      return "update the instruction file so cited paths and package scripts exist";
+    case "INS12":
+      return "shorten the loaded instructions, or raise instructionTokenBudget in agent-parity.config.json";
+    case "IGN01":
+      return "add the documented ignore mechanism for each agent that should hide the same files";
+    case "IGN02":
+      return "copy the sensitive ignore patterns to every agent that has a repository ignore mechanism";
     case "LOC01":
       return "remove the local file from git and add it to .gitignore";
     case "RUL01":

@@ -14,6 +14,7 @@ import {
   tomlStringArray,
 } from "./parse.js";
 import { isDir, isFile, lexists, readlinkOrNull, readText, realpathOrNull, relPosix, SKIP_DIRS } from "./fsutil.js";
+import { scanIgnore } from "./ignore.js";
 import { CODEX_DOC_BUDGET } from "./profiles.js";
 import type { McpSource, RuleKind, RuleRecord, ScanResult, SkillRecord, SkillRoot, SkillRootKind } from "./types.js";
 
@@ -372,7 +373,10 @@ export function scanRepo(root: string): ScanResult {
   push(readMcpFile(root, ".github/mcp.json", ["copilot"], "json"));
   // Cursor project MCP. https://cursor.com/docs/mcp
   push(readMcpFile(root, ".cursor/mcp.json", ["cursor"], "json"));
-  // VS Code Copilot MCP. CLI does not read this file; the matrix still attributes it to Copilot in VS Code.
+  // Copilot CLI does not read .vscode/mcp.json.
+  // https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers
+  // Current VS Code Copilot docs prefer workspace .mcp.json. .vscode/mcp.json is the deprecated Local harness file.
+  // https://code.visualstudio.com/docs/agents/reference/mcp-configuration
   push(readMcpFile(root, ".vscode/mcp.json", ["copilot"], "vscode"));
   push(readMcpFile(root, ".codex/config.toml", ["codex"], "toml"));
   push(readMcpFile(root, "opencode.json", ["opencode"], "opencode"));
@@ -412,7 +416,27 @@ export function scanRepo(root: string): ScanResult {
     geminiContextFiles,
     codexFallbackFilenames,
     codexDocMaxBytes,
+    openCodeInstructions: readOpenCodeInstructions(root),
+    reviewMd: isFile(path.join(root, "REVIEW.md")),
+    ignore: scanIgnore(root),
   };
+}
+
+function readOpenCodeInstructions(root: string): string[] {
+  for (const rel of ["opencode.json", "opencode.jsonc"]) {
+    const abs = path.join(root, rel);
+    if (!isFile(abs)) continue;
+    try {
+      const parsed = parseJsonc(readText(abs) ?? "{}");
+      if (!parsed || typeof parsed !== "object") continue;
+      const instructions = (parsed as { instructions?: unknown }).instructions;
+      if (!Array.isArray(instructions)) continue;
+      return instructions.filter((item): item is string => typeof item === "string" && item.trim().length > 0);
+    } catch {
+      continue;
+    }
+  }
+  return [];
 }
 
 export function readInstruction(root: string, rel: string) {

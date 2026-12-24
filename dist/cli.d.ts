@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import type { AgentId, FailOn } from "./types.js";
 interface Args {
-    command: "diagnose" | "explain" | "init" | "sync" | "help" | "version";
+    command: "diagnose" | "explain" | "init" | "sync" | "mcp" | "help" | "version";
     target: string;
     explainDir: string | null;
     json: boolean;
