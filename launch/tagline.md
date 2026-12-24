@@ -1,0 +1,1 @@
+agent-parity checks whether Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode, and Windsurf load the same instructions, skills, and MCP servers in a repository. https://github.com/ramivzn06/agent-parity
