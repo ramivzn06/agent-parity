@@ -3,7 +3,14 @@ import path from "node:path";
 import { checkInstructions, checkLocal, checkMcp, checkRules, checkSkills } from "./checks.js";
 import { CHECK_DOCS, decorateFinding } from "./docs.js";
 import { ignored } from "./fsutil.js";
-import { claudeFile, importsAgents, loadDir, loadedInstructionFiles, sameTarget } from "./instructions.js";
+import {
+  claudeBlocksAgents,
+  claudeFile,
+  importsAgents,
+  loadDir,
+  loadedInstructionFiles,
+  sameTarget,
+} from "./instructions.js";
 import { PROFILES, skillVisibleTo } from "./profiles.js";
 import { scanRepo } from "./scan.js";
 import type { AgentColumn, AgentId, Finding, Report, ScanResult, Severity } from "./types.js";
@@ -93,7 +100,7 @@ function instructionLabel(scan: ScanResult, agent: AgentId): string {
   const info = loadDir(scan.root, ".");
   const geminiNames = scan.geminiContextFiles ?? ["GEMINI.md"];
   const files = loadedInstructionFiles(agent, info, {
-    claudeAncestor: Boolean(claudeFile(info)?.exists),
+    claudeAncestor: claudeBlocksAgents(info),
     geminiNames,
     codexFallbacks: scan.codexFallbackFilenames,
   });
@@ -106,7 +113,7 @@ function instructionLabel(scan: ScanResult, agent: AgentId): string {
     if (sameTarget(claude, info.agents)) return "✓ (link)";
     if (importsAgents(scan.root, claude)) return "✓ (import)";
   }
-  if (agent !== "claude" && info.agents.symlink) return "✓ (link)";
+  if (agent !== "claude" && (info.agents.symlink || info.agentsOverride.symlink)) return "✓ (link)";
   const extra = ruleNote(scan, agent);
   return `✓ ${files.join(", ")}${extra}`;
 }
@@ -233,26 +240,34 @@ export function formatText(report: Report): string {
     } else if (finding.fix && finding.fix.kind === "import" && finding.fix.path) {
       lines.push(`         fix: add @AGENTS.md to ${finding.fix.path}   (--fix --dry-run to preview)`);
     } else if (finding.fix?.kind === "manual") {
-      lines.push("         fix: manual");
+      lines.push(`         fix: ${manualFixHint(finding.id)}`);
     }
   }
   const errors = report.findings.filter((finding) => finding.severity === "error").length;
   const warns = report.findings.filter((finding) => finding.severity === "warn").length;
+  const infos = report.findings.filter((finding) => finding.severity === "info").length;
   lines.push("");
   const scoreColor = report.score >= 90 ? "32" : report.score >= 70 ? "33" : "31";
   lines.push(
     paint(
       scoreColor,
-      `Score ${report.score}/100 · ${errors} error${errors === 1 ? "" : "s"} · ${warns} warning${warns === 1 ? "" : "s"}`,
+      `Score ${report.score}/100 · ${errors} error${errors === 1 ? "" : "s"} · ${warns} warning${warns === 1 ? "" : "s"} · ${infos} info`,
     ),
   );
   return `${lines.join("\n")}\n`;
 }
 
 export function formatJson(report: Report): string {
+  const errors = report.findings.filter((finding) => finding.severity === "error").length;
+  const warnings = report.findings.filter((finding) => finding.severity === "warn").length;
+  const infos = report.findings.filter((finding) => finding.severity === "info").length;
   return `${JSON.stringify(
     {
+      version: "1.1.1",
+      root: report.root,
+      label: report.label,
       score: report.score,
+      summary: { errors, warnings, infos },
       agents: report.agents,
       findings: report.findings.map((finding) => ({
         id: finding.id,
@@ -263,12 +278,67 @@ export function formatJson(report: Report): string {
         message: finding.message,
         detail: finding.detail,
         docs: finding.docs,
-        fix: finding.fix ? { kind: finding.fix.kind, diff: finding.fix.diff } : undefined,
+        fix: finding.fix
+          ? {
+              kind: finding.fix.kind,
+              path: finding.fix.path,
+              target: finding.fix.target,
+              diff: finding.fix.diff,
+              hint: finding.fix.kind === "manual" ? manualFixHint(finding.id) : undefined,
+            }
+          : undefined,
       })),
     },
     null,
     2,
   )}\n`;
+}
+
+function manualFixHint(id: string): string {
+  switch (id) {
+    case "INS01":
+      return "link CLAUDE.md to AGENTS.md with a symlink or an @AGENTS.md import, or state that the files are agent-specific";
+    case "INS02":
+      return "replace the prose pointer with @AGENTS.md, or symlink CLAUDE.md to AGENTS.md";
+    case "INS05":
+      return "add AGENTS.md beside the nested CLAUDE.md, or symlink AGENTS.md to CLAUDE.md";
+    case "INS06":
+      return "restore the missing import or symlink target, or remove the broken reference";
+    case "INS07":
+      return "shorten the AGENTS.md chain, split guidance into nested files, or raise project_doc_max_bytes";
+    case "INS10":
+      return "add AGENTS.md with the shared instructions, or symlink AGENTS.md to the Copilot file";
+    case "SKL01":
+      return "copy or symlink the skills into .claude/skills";
+    case "SKL02":
+      return "copy or symlink the skills into .agents/skills";
+    case "SKL03":
+      return "move the skills into a directory the agents scan, or cite the skill path in the instruction files";
+    case "SKL04":
+      return "make the SKILL.md copies identical, or keep one copy and symlink the others";
+    case "SKL05":
+      return "copy the skills into a directory the missing agents scan";
+    case "MCP01":
+      return "align the server names across the client MCP configs";
+    case "LOC01":
+      return "remove the local file from git and add it to .gitignore";
+    case "RUL01":
+      return "move the rules into .cursor/rules/*.mdc or AGENTS.md";
+    case "RUL02":
+      return "rename the files to .mdc with frontmatter, or move the shared text into AGENTS.md";
+    case "RUL03":
+      return "put the shared instructions in AGENTS.md so the other agents load them";
+    case "COP01":
+      return "add applyTo frontmatter naming the paths the instruction applies to";
+    case "COP02":
+      return "keep Copilot path rules here, and put shared instructions in AGENTS.md";
+    case "WIN01":
+      return "put shared instructions in AGENTS.md; keep Windsurf-only rules in .devin/rules";
+    case "CLR01":
+      return "keep Claude-only rules here, and put shared instructions in AGENTS.md or CLAUDE.md";
+    default:
+      return "see the check page for the exact change";
+  }
 }
 
 const DOCS_BASE = "https://github.com/ramivzn06/agent-parity/blob/main/docs/checks";

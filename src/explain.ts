@@ -1,5 +1,5 @@
 import path from "node:path";
-import { claudeFile, loadDir, loadedInstructionFiles } from "./instructions.js";
+import { claudeBlocksAgents, loadDir, loadedInstructionFiles } from "./instructions.js";
 import { PROFILES, skillVisibleTo } from "./profiles.js";
 import { scanRepo } from "./scan.js";
 import type { AgentId } from "./types.js";
@@ -19,7 +19,7 @@ export function explainDir(root: string, target: string, agents: AgentId[] = [..
   let claudeAncestor = false;
   let current = dir;
   while (true) {
-    if (claudeFile(loadDir(root, current))?.exists) {
+    if (claudeBlocksAgents(loadDir(root, current))) {
       claudeAncestor = true;
       break;
     }

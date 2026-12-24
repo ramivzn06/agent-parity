@@ -1,7 +1,17 @@
 import path from "node:path";
 import { jaccard, looksIntentional, normalizedLines, rulesOnlyIn } from "./parse.js";
 import { skillVisibleTo } from "./profiles.js";
-import { brokenImports, claudeFile, importsAgents, loadDir, prosePointsAtAgents, sameTarget } from "./instructions.js";
+import {
+  brokenImports,
+  claudeBlocksAgents,
+  claudeFile,
+  importsAgents,
+  instructionNonEmpty,
+  loadDir,
+  prosePointsAtAgents,
+  sameTarget,
+} from "./instructions.js";
+import type { InstructionFile } from "./types.js";
 import type { AgentId, Finding, ScanResult, SkillRecord } from "./types.js";
 import { AGENT_IDS } from "./types.js";
 
@@ -9,7 +19,7 @@ function ancestorHasClaude(scan: ScanResult, dir: string): boolean {
   let current = dir;
   while (true) {
     const info = loadDir(scan.root, current);
-    if (claudeFile(info)?.exists) return true;
+    if (claudeBlocksAgents(info)) return true;
     if (current === ".") return false;
     const parent = path.posix.dirname(current);
     current = parent === "." ? "." : parent;
@@ -62,29 +72,43 @@ export function checkInstructions(scan: ScanResult): Finding[] {
     const claude = claudeFile(info);
     const agents = info.agents;
 
-    if (claude?.brokenSymlink) {
-      findings.push({
-        id: "INS06",
-        severity: "error",
-        file: claude.rel,
-        agents_affected: ["claude"],
-        message: `${claude.rel} is a broken symlink${claude.symlink ? ` (${claude.symlink})` : ""}.`,
-        fix: { kind: "manual", diff: "" },
-      });
-    }
-    if (agents.brokenSymlink) {
-      findings.push({
-        id: "INS06",
-        severity: "error",
-        file: agents.rel,
-        agents_affected: ["codex", "cursor", "copilot", "opencode"],
-        message: `${agents.rel} is a broken symlink${agents.symlink ? ` (${agents.symlink})` : ""}.`,
-        fix: { kind: "manual", diff: "" },
-      });
+    const brokenFiles: { file: InstructionFile | null; agents: Finding["agents_affected"] }[] = [
+      { file: claude, agents: ["claude"] },
+      { file: info.claudeLocal, agents: ["claude"] },
+      { file: agents, agents: ["codex", "cursor", "copilot", "opencode", "windsurf"] },
+      { file: info.agentsOverride, agents: ["codex"] },
+      { file: info.agentsDot, agents: ["claude"] },
+      { file: info.gemini, agents: ["gemini"] },
+      { file: info.copilot, agents: ["copilot"] },
+      { file: info.agentMd, agents: ["windsurf"] },
+    ];
+    for (const item of brokenFiles) {
+      const file = item.file;
+      if (!file) continue;
+      if (file.brokenSymlink) {
+        findings.push({
+          id: "INS06",
+          severity: "error",
+          file: file.rel,
+          agents_affected: item.agents,
+          message: `${file.rel} is a broken symlink${file.symlink ? ` (${file.symlink})` : ""}. Restore the target or replace the link with a real file.`,
+          fix: { kind: "manual", diff: "" },
+        });
+      } else if (file.unreadable) {
+        findings.push({
+          id: "INS06",
+          severity: "error",
+          file: file.rel,
+          agents_affected: item.agents,
+          message: `${file.rel} exists but could not be read. Check file permissions so agents can load it.`,
+          detail: "An instruction file that cannot be read is invisible to every agent that would otherwise load it.",
+          fix: { kind: "manual", diff: "" },
+        });
+      }
     }
 
     const seenBroken = new Set<string>();
-    for (const file of [claude, agents, info.gemini, info.copilot]) {
+    for (const file of [claude, agents, info.agentsOverride, info.agentsDot, info.gemini, info.copilot, info.agentMd]) {
       if (!file?.exists) continue;
       for (const broken of brokenImports(scan.root, file)) {
         const key = `${file.rel}\0${broken.path}`;
@@ -119,7 +143,7 @@ export function checkInstructions(scan: ScanResult): Finding[] {
             message: `${claude.rel} points at AGENTS.md in prose. Claude Code does not load AGENTS.md from a plain reference; use @AGENTS.md or a symlink.`,
             fix: claude.symlink ? { kind: "manual", diff: "" } : importFix(claude.rel, claude.text),
           });
-        } else if (!identical && overlap >= 0.85) {
+        } else if (identical || overlap >= 0.85) {
           const onlyClaude = rulesOnlyIn(left, right);
           const onlyAgents = rulesOnlyIn(right, left);
           findings.push({
@@ -127,10 +151,12 @@ export function checkInstructions(scan: ScanResult): Finding[] {
             severity: "warn",
             file: claude.rel,
             agents_affected: ["claude", "codex", "cursor"],
-            message: `${claude.rel} and ${agents.rel} are near-copies (overlap ${overlap.toFixed(2)}) but not linked.${formatRules(onlyClaude, onlyAgents)}`,
+            message: identical
+              ? `${claude.rel} and ${agents.rel} are identical copies but not linked. Later edits will drift unless the files share one source.`
+              : `${claude.rel} and ${agents.rel} are near-copies (overlap ${overlap.toFixed(2)}) but not linked.${formatRules(onlyClaude, onlyAgents)}`,
             fix: importFix(claude.rel, claude.text),
           });
-        } else if (!identical && overlap < 0.85) {
+        } else if (overlap < 0.85) {
           const onlyClaude = rulesOnlyIn(left, right);
           const onlyAgents = rulesOnlyIn(right, left);
           findings.push({
@@ -145,7 +171,12 @@ export function checkInstructions(scan: ScanResult): Finding[] {
       }
     }
 
-    if (isNestedProjectDir(dir) && agents.exists && !claude?.exists && ancestorHasClaude(scan, parentDir(dir))) {
+    if (
+      isNestedProjectDir(dir) &&
+      agents.exists &&
+      !claudeBlocksAgents(info) &&
+      ancestorHasClaude(scan, parentDir(dir))
+    ) {
       findings.push({
         id: "INS04",
         severity: "warn",
@@ -170,10 +201,13 @@ export function checkInstructions(scan: ScanResult): Finding[] {
 
   // Codex concatenates AGENTS.md from the repository root down to the working directory.
   // https://learn.chatgpt.com/docs/agent-configuration/agents-md
-  const agentFiles = scan.instructionDirs.map((dir) => loadDir(scan.root, dir).agents).filter((file) => file.exists);
-  const rootAgents = loadDir(scan.root, ".").agents;
+  const agentFiles = scan.instructionDirs
+    .map((dir) => codexDirFile(loadDir(scan.root, dir)))
+    .filter((file): file is NonNullable<typeof file> => Boolean(file?.exists));
+  const rootInfo = loadDir(scan.root, ".");
+  const rootAgents = codexDirFile(rootInfo) ?? rootInfo.agents;
   const budget = scan.codexDocMaxBytes;
-  if (rootAgents.exists && rootAgents.bytes > budget) {
+  if (instructionNonEmpty(rootAgents) && rootAgents.bytes > budget) {
     findings.push({
       id: "INS07",
       severity: "warn",
@@ -182,8 +216,8 @@ export function checkInstructions(scan: ScanResult): Finding[] {
       message: `${rootAgents.rel} is ${rootAgents.bytes} bytes, over Codex's ${budget} byte budget (project_doc_max_bytes). Codex truncates the rest.`,
       fix: { kind: "manual", diff: "" },
     });
-  } else if (rootAgents.exists) {
-    let worst = rootAgents.bytes;
+  } else if (instructionNonEmpty(rootAgents) || agentFiles.length > 0) {
+    let worst = instructionNonEmpty(rootAgents) ? rootAgents.bytes : 0;
     let worstFile = rootAgents.rel;
     for (const file of agentFiles) {
       const dir = path.posix.dirname(file.rel);
@@ -206,7 +240,6 @@ export function checkInstructions(scan: ScanResult): Finding[] {
     }
   }
 
-  const rootInfo = loadDir(scan.root, ".");
   const rootClaude = claudeFile(rootInfo);
   const rootGemini = rootInfo.gemini;
   if (rootClaude?.exists && !rootInfo.agents.exists && !looksIntentional(rootClaude.text)) {
@@ -286,17 +319,23 @@ function isNestedProjectDir(dir: string): boolean {
   return true;
 }
 
+function codexDirFile(info: ReturnType<typeof loadDir>) {
+  if (instructionNonEmpty(info.agentsOverride)) return info.agentsOverride;
+  if (instructionNonEmpty(info.agents)) return info.agents;
+  return null;
+}
+
 function chainBytes(scan: ScanResult, rel: string): number {
   const dir = path.posix.dirname(rel);
-  const parts = dir === "." ? [] : dir.split("/");
+  const parts = dir === "." || dir === "" ? [] : dir.split("/");
   let total = 0;
   let current = ".";
-  const rootFile = loadDir(scan.root, ".").agents;
-  if (rootFile.exists) total += rootFile.bytes;
+  const rootFile = codexDirFile(loadDir(scan.root, "."));
+  if (rootFile) total += rootFile.bytes;
   for (const part of parts) {
     current = current === "." ? part : `${current}/${part}`;
-    const file = loadDir(scan.root, current).agents;
-    if (file.exists) total += file.bytes;
+    const file = codexDirFile(loadDir(scan.root, current));
+    if (file) total += file.bytes;
   }
   return total;
 }
@@ -366,7 +405,10 @@ export function checkSkills(scan: ScanResult): Finding[] {
     const rootAgentsSkills = scan.skillRoots.some((root) => root.rel === ".agents/skills" && root.skills.length > 0);
     const claudeSkillsExists = scan.skillRoots.some((root) => root.rel === ".claude/skills");
     const hasNested = missingForClaude.some((skill) => !skill.dir.startsWith(".agents/skills/"));
-    const canLink = rootAgentsSkills && !claudeSkillsExists && !hasNested;
+    // Claude Code documents one skill folder directly under .claude/skills. A directory
+    // symlink would not make a grouped skill such as .agents/skills/group/deploy visible.
+    const grouped = missingForClaude.some((skill) => skill.dir.split("/").length > 3);
+    const canLink = rootAgentsSkills && !claudeSkillsExists && !hasNested && !grouped;
     findings.push({
       id: "SKL01",
       severity: "error",

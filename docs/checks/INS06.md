@@ -4,7 +4,7 @@ Severity: error
 
 ## Rationale
 
-Claude Code and Gemini CLI expand @path imports. A missing target, or a symlink whose target is gone, means those agents never receive the imported instructions.
+Claude Code and Gemini CLI expand @path imports. A missing target, a symlink whose target is gone, or an instruction file that cannot be read means those agents never receive the instructions.
 
 ## Fix
 

@@ -26,7 +26,7 @@ export const CHECK_DOCS: Record<string, { detail: string; docs: string }> = {
   },
   INS06: {
     detail:
-      "Claude Code and Gemini CLI expand @path imports. A missing target means those agents never receive the imported instructions.",
+      "Claude Code and Gemini CLI expand @path imports. A missing target, a broken symlink, or an unreadable instruction file means those agents never receive the instructions.",
     docs: "https://code.claude.com/docs/en/memory",
   },
   INS07: {

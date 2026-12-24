@@ -3,10 +3,11 @@ export const PROFILES = {
         id: "claude",
         label: "Claude Code",
         docs: [
-            // CLAUDE.md / .claude/CLAUDE.md. AGENTS.md loads by default only when no CLAUDE.md,
-            // .claude/CLAUDE.md, or CLAUDE.local.md exists in the working directory or above.
-            // A nested AGENTS.md is read on demand only in that same case, and Claude does not
-            // read AGENTS.md under .agents/. https://code.claude.com/docs/en/memory
+            // CLAUDE.md / .claude/CLAUDE.md / CLAUDE.local.md. AGENTS.md and .claude/AGENTS.md
+            // load by default only when none of those Claude files exist in the working
+            // directory or above. A nested AGENTS.md is read on demand only in that same case,
+            // and Claude does not read AGENTS.md under .agents/.
+            // https://code.claude.com/docs/en/memory
             "https://code.claude.com/docs/en/memory",
             // Project skills: .claude/skills, including nested and plugin skills.
             "https://code.claude.com/docs/en/skills",
@@ -18,7 +19,8 @@ export const PROFILES = {
         id: "codex",
         label: "Codex",
         docs: [
-            // AGENTS.md from git root to cwd, 32 KiB default budget. CLAUDE.md only via fallback config.
+            // AGENTS.override.md then AGENTS.md from git root to cwd. Empty files are skipped.
+            // 32 KiB default budget. CLAUDE.md only via fallback config.
             "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
             // Repo skills: .agents/skills from the current directory up to the repository root.
             // https://learn.chatgpt.com/docs/build-skills

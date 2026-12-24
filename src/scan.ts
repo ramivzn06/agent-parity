@@ -50,33 +50,63 @@ function skillKind(rel: string): SkillRootKind | null {
   return null;
 }
 
-function listSkills(root: string, skillsDir: string): SkillRecord[] {
+const SKILL_SCAN_DEPTH = 6;
+
+function listSkills(root: string, skillsDir: string, recursive: boolean): SkillRecord[] {
   const real = realpathOrNull(skillsDir);
   if (!real || !isDir(real)) return [];
   const out: SkillRecord[] = [];
-  let entries: fs.Dirent[] = [];
-  try {
-    entries = fs.readdirSync(real, { withFileTypes: true });
-  } catch {
-    return [];
-  }
-  for (const entry of entries) {
-    const skillAbs = path.join(skillsDir, entry.name);
-    const skillReal = realpathOrNull(skillAbs);
-    if (!skillReal || !isDir(skillReal)) continue;
-    const skillFileAbs = path.join(skillAbs, "SKILL.md");
-    if (!isFile(skillFileAbs)) continue;
-    const text = readText(skillFileAbs) ?? "";
-    out.push({
-      name: entry.name,
-      dir: relPosix(root, skillAbs),
-      skillFile: relPosix(root, skillFileAbs),
-      realpath: skillReal,
-      sha: sha1Short(text),
-      symlink: readlinkOrNull(skillAbs),
-    });
-  }
-  return out.sort((a, b) => a.name.localeCompare(b.name));
+  const seen = new Set<string>();
+
+  const visit = (dirAbs: string, depth: number) => {
+    if (depth > SKILL_SCAN_DEPTH) return;
+    const dirReal = realpathOrNull(dirAbs);
+    if (!dirReal || seen.has(dirReal) || !isDir(dirReal)) return;
+    seen.add(dirReal);
+    let entries: fs.Dirent[] = [];
+    try {
+      entries = fs.readdirSync(dirAbs, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    const skillFileAbs = path.join(dirAbs, "SKILL.md");
+    if (dirAbs !== skillsDir && isFile(skillFileAbs)) {
+      const skillReal = realpathOrNull(dirAbs) ?? dirAbs;
+      const text = readText(skillFileAbs) ?? "";
+      out.push({
+        name: path.basename(dirAbs),
+        dir: relPosix(root, dirAbs),
+        skillFile: relPosix(root, skillFileAbs),
+        realpath: skillReal,
+        sha: sha1Short(text),
+        symlink: readlinkOrNull(dirAbs),
+      });
+      // A directory with SKILL.md is one skill. Grouping folders are walked;
+      // nested skills inside a skill folder are not a documented layout.
+      return;
+    }
+    if (!recursive && dirAbs !== skillsDir) return;
+    for (const entry of entries) {
+      if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
+      const child = path.join(dirAbs, entry.name);
+      const directory = entry.isDirectory() || (entry.isSymbolicLink() && isDir(child));
+      if (!directory) continue;
+      if (!recursive && dirAbs === skillsDir) {
+        const childSkill = path.join(child, "SKILL.md");
+        if (!isFile(childSkill)) continue;
+      }
+      visit(child, depth + 1);
+    }
+  };
+
+  visit(skillsDir, 0);
+  return out.sort((a, b) => a.name.localeCompare(b.name) || a.dir.localeCompare(b.dir));
+}
+
+function skillRootIsRecursive(kind: SkillRootKind): boolean {
+  // Claude Code documents `.claude/skills/<skill-name>/SKILL.md`.
+  // Codex, Cursor, and OpenCode walk grouping directories.
+  return kind !== "claude" && kind !== "claude-plugin";
 }
 
 function frontmatter(text: string): string {
@@ -236,7 +266,7 @@ export function scanRepo(root: string): ScanResult {
       rel,
       kind,
       dirSymlink: readlinkOrNull(abs),
-      skills: listSkills(root, abs),
+      skills: listSkills(root, abs, skillRootIsRecursive(kind)),
     });
   };
 
@@ -304,7 +334,17 @@ export function scanRepo(root: string): ScanResult {
     considerRule(abs, rel);
   });
 
-  for (const rel of ["AGENTS.md", "CLAUDE.md", ".claude/CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md"]) {
+  for (const rel of [
+    "AGENTS.md",
+    "AGENTS.override.md",
+    "AGENT.md",
+    "CLAUDE.md",
+    "CLAUDE.local.md",
+    ".claude/CLAUDE.md",
+    ".claude/AGENTS.md",
+    "GEMINI.md",
+    ".github/copilot-instructions.md",
+  ]) {
     if (lexists(path.join(root, rel))) instructionDirs.add(".");
   }
 
@@ -366,11 +406,13 @@ export function readInstruction(root: string, rel: string) {
   const present = lexists(abs);
   const symlink = present ? readlinkOrNull(abs) : null;
   const text = present ? readText(abs) : null;
+  const missing = present && text === null;
   return {
     rel,
     abs,
     exists: text !== null,
-    brokenSymlink: present && text === null,
+    brokenSymlink: Boolean(missing && symlink),
+    unreadable: Boolean(missing && !symlink),
     symlink,
     text: text ?? "",
     bytes: text ? Buffer.byteLength(text) : 0,

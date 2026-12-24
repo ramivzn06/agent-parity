@@ -8,18 +8,32 @@ export function loadDir(root, dir) {
         dir,
         agents: readInstruction(root, `${prefix}AGENTS.md`),
         agentsOverride: readInstruction(root, `${prefix}AGENTS.override.md`),
+        agentsDot: dir === "." ? readInstruction(root, ".claude/AGENTS.md") : null,
+        agentsLocal: readInstruction(root, `${prefix}AGENTS.local.md`),
+        agentMd: readInstruction(root, `${prefix}AGENT.md`),
         claude: readInstruction(root, `${prefix}CLAUDE.md`),
         claudeDot: readInstruction(root, `${prefix}.claude/CLAUDE.md`),
+        claudeLocal: readInstruction(root, `${prefix}CLAUDE.local.md`),
         gemini: readInstruction(root, `${prefix}GEMINI.md`),
         copilot: dir === "." ? readInstruction(root, ".github/copilot-instructions.md") : null,
     };
 }
+function present(file) {
+    return Boolean(file && (file.exists || file.brokenSymlink || file.unreadable));
+}
 export function claudeFile(info) {
-    if (info.claude.exists || info.claude.brokenSymlink)
+    if (present(info.claude))
         return info.claude;
-    if (info.claudeDot.exists || info.claudeDot.brokenSymlink)
+    if (present(info.claudeDot))
         return info.claudeDot;
     return null;
+}
+/** CLAUDE.md, .claude/CLAUDE.md, or CLAUDE.local.md. Any of these hides AGENTS.md from Claude Code. */
+export function claudeBlocksAgents(info) {
+    return Boolean(claudeFile(info) || present(info.claudeLocal));
+}
+export function instructionNonEmpty(file) {
+    return Boolean(file?.exists && file.text.trim().length > 0);
 }
 export function sameTarget(a, b) {
     if (!a.exists || !b.exists)
@@ -86,15 +100,22 @@ export function loadedInstructionFiles(agent, info, opts) {
             // https://code.claude.com/docs/en/memory
             if (claude?.exists)
                 files.push(claude.rel);
-            else if (!opts.claudeAncestor && info.agents.exists)
-                files.push(info.agents.rel);
+            else if (info.claudeLocal.exists)
+                files.push(info.claudeLocal.rel);
+            else if (!opts.claudeAncestor) {
+                if (info.agents.exists)
+                    files.push(info.agents.rel);
+                if (info.agentsDot?.exists)
+                    files.push(info.agentsDot.rel);
+            }
             break;
         }
         case "codex": {
+            // Codex skips empty files. Override wins over AGENTS.md in the same directory.
             // https://learn.chatgpt.com/docs/agent-configuration/agents-md
-            if (info.agentsOverride.exists)
+            if (instructionNonEmpty(info.agentsOverride))
                 files.push(info.agentsOverride.rel);
-            else if (info.agents.exists)
+            else if (instructionNonEmpty(info.agents))
                 files.push(info.agents.rel);
             else if (claude?.exists && opts.codexFallbacks.includes("CLAUDE.md"))
                 files.push(claude.rel);
@@ -140,10 +161,14 @@ export function loadedInstructionFiles(agent, info, opts) {
             break;
         }
         case "windsurf": {
-            // Devin CLI reads AGENTS.md and CLAUDE.md as always-on rules, plus legacy .windsurfrules.
+            // Devin CLI reads AGENTS.md, AGENTS.local.md, AGENT.md, and CLAUDE.md as always-on rules.
             // https://docs.devin.ai/cli/extensibility/rules
             if (info.agents.exists)
                 files.push(info.agents.rel);
+            if (info.agentsLocal.exists)
+                files.push(info.agentsLocal.rel);
+            if (info.agentMd.exists)
+                files.push(info.agentMd.rel);
             if (claude?.exists)
                 files.push(claude.rel);
             break;

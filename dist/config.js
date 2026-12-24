@@ -6,7 +6,14 @@ export function loadConfig(root) {
     const file = path.join(root, "agent-parity.config.json");
     if (!isFile(file))
         return {};
-    const parsed = parseJsonc(readText(file) ?? "{}");
+    let parsed;
+    try {
+        parsed = parseJsonc(readText(file) ?? "{}");
+    }
+    catch (err) {
+        const message = err instanceof Error ? err.message : "parse error";
+        throw new Error(`Could not parse agent-parity.config.json: ${message}`);
+    }
     if (!parsed || typeof parsed !== "object")
         return {};
     const raw = parsed;
