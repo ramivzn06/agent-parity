@@ -10,26 +10,9 @@ import {
   tomlMcpServers,
   tomlStringArray,
 } from "./parse.js";
-import {
-  isDir,
-  isFile,
-  lexists,
-  readlinkOrNull,
-  readText,
-  realpathOrNull,
-  relPosix,
-  SKIP_DIRS,
-} from "./fsutil.js";
+import { isDir, isFile, lexists, readlinkOrNull, readText, realpathOrNull, relPosix, SKIP_DIRS } from "./fsutil.js";
 import { CODEX_DOC_BUDGET } from "./profiles.js";
-import type {
-  McpSource,
-  RuleKind,
-  RuleRecord,
-  ScanResult,
-  SkillRecord,
-  SkillRoot,
-  SkillRootKind,
-} from "./types.js";
+import type { McpSource, RuleKind, RuleRecord, ScanResult, SkillRecord, SkillRoot, SkillRootKind } from "./types.js";
 
 const INSTRUCTION_NAMES = new Set([
   "AGENTS.md",
@@ -321,13 +304,7 @@ export function scanRepo(root: string): ScanResult {
     considerRule(abs, rel);
   });
 
-  for (const rel of [
-    "AGENTS.md",
-    "CLAUDE.md",
-    ".claude/CLAUDE.md",
-    "GEMINI.md",
-    ".github/copilot-instructions.md",
-  ]) {
+  for (const rel of ["AGENTS.md", "CLAUDE.md", ".claude/CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md"]) {
     if (lexists(path.join(root, rel))) instructionDirs.add(".");
   }
 
