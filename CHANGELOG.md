@@ -2,7 +2,7 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.1.1 - 2026-12-24
 
 - Fix the CLI doing nothing and exiting 0 when started through its bin symlink, as npm, `npx`, and pre-commit do. Direct `node dist/cli.js` runs were not affected.
 - Add a pre-commit hook definition (`.pre-commit-hooks.yaml`) and document pre-commit, Lefthook, and Husky setups.

@@ -13,8 +13,10 @@ The default command only reads the repository.
 
 [![CI](https://github.com/ramivzn06/agent-parity/actions/workflows/ci.yml/badge.svg)](https://github.com/ramivzn06/agent-parity/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/ramivzn06/agent-parity)](https://github.com/ramivzn06/agent-parity/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/agent-parity)](https://www.npmjs.com/package/agent-parity)
+[![npm downloads](https://img.shields.io/npm/dm/agent-parity)](https://www.npmjs.com/package/agent-parity)
 
-Source: [github.com/ramivzn06/agent-parity](https://github.com/ramivzn06/agent-parity). The npm package is not published. `npx agent-parity` is coming soon.
+Source: [github.com/ramivzn06/agent-parity](https://github.com/ramivzn06/agent-parity). Package: [npmjs.com/package/agent-parity](https://www.npmjs.com/package/agent-parity).
 
 ![agent-parity run on ollama/ollama at 9ef7066](docs/demo.svg)
 
@@ -23,20 +25,21 @@ Source: [github.com/ramivzn06/agent-parity](https://github.com/ramivzn06/agent-p
 Node.js 20 or newer. Nothing to configure.
 
 ```bash
-git clone https://github.com/ramivzn06/agent-parity.git
-cd agent-parity
-npm install
-npm run build
-node dist/cli.js ./path/to/repo
+npx agent-parity ./path/to/repo
 ```
 
-`npx agent-parity` is coming soon, after the package is published to npm.
+To add it to a project instead:
 
 ```bash
-node dist/cli.js --json
-node dist/cli.js --sarif
-node dist/cli.js explain packages/cli
-node dist/cli.js --fix --dry-run
+npm i -D agent-parity
+npx agent-parity
+```
+
+```bash
+npx agent-parity --json
+npx agent-parity --sarif
+npx agent-parity explain packages/cli
+npx agent-parity --fix --dry-run
 ```
 
 `--fix` applies safe symlinks and `@AGENTS.md` imports after confirmation. A second `--fix` run makes no further change. `--fix --dry-run` prints the diffs and writes nothing.
@@ -225,7 +228,7 @@ By default Claude Code reads `AGENTS.md` only when no `CLAUDE.md`, `.claude/CLAU
 Yes. A stated decision such as `agent-specific` leaves that split alone.
 
 **Is `npx agent-parity` available?**
-Not yet. Clone the repository and run `node dist/cli.js`. npm publication is coming soon.
+Yes. `agent-parity` is published on npm, and `npx agent-parity` runs it without installing.
 
 **Where do I report a false positive?**
 Open a false-positive issue and include the finding id, the file, and the loading rule that makes the finding wrong.

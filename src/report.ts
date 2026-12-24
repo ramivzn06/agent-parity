@@ -305,7 +305,7 @@ export function formatSarif(report: Report): string {
           tool: {
             driver: {
               name: "agent-parity",
-              version: "1.0.0",
+              version: "1.1.1",
               informationUri: "https://github.com/ramivzn06/agent-parity",
               rules,
             },
