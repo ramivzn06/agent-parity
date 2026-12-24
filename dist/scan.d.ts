@@ -5,6 +5,7 @@ export declare function readInstruction(root: string, rel: string): {
     abs: string;
     exists: boolean;
     brokenSymlink: boolean;
+    unreadable: boolean;
     symlink: string | null;
     text: string;
     bytes: number;

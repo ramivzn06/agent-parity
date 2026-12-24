@@ -9,10 +9,17 @@ import { applyFixes, renderFixDiffs } from "./fix.js";
 import { analyze, formatJson, formatSarif, formatText, shouldFail } from "./report.js";
 import { AGENT_IDS } from "./types.js";
 function parseAgents(value) {
-    return value
+    const names = value
         .split(",")
         .map((item) => item.trim())
-        .filter((item) => AGENT_IDS.includes(item));
+        .filter(Boolean);
+    if (names.length === 0)
+        throw new Error("Invalid --agents: provide at least one agent id");
+    const unknown = names.filter((item) => !AGENT_IDS.includes(item));
+    if (unknown.length > 0) {
+        throw new Error(`Unknown --agents value ${unknown.join(", ")}. Use: ${AGENT_IDS.join(",")}`);
+    }
+    return names;
 }
 export function parseArgs(argv) {
     const args = {
@@ -174,17 +181,40 @@ export async function main(argv = process.argv.slice(2)) {
         process.stderr.write(`Not a directory: ${root}\n`);
         return 2;
     }
-    const config = loadConfig(root);
+    let config;
+    try {
+        config = loadConfig(root);
+    }
+    catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        process.stderr.write(`${message}\n`);
+        return 2;
+    }
     const agents = args.agents ?? config.agents;
     const ignore = [...(config.ignore ?? []), ...args.ignore.filter(Boolean)];
     if (args.command === "explain") {
-        process.stdout.write(explainDir(root, explainTarget, agents ?? [...AGENT_IDS]));
-        return 0;
+        try {
+            process.stdout.write(explainDir(root, explainTarget, agents ?? [...AGENT_IDS]));
+            return 0;
+        }
+        catch (err) {
+            const message = err instanceof Error ? err.message : String(err);
+            process.stderr.write(`${message}\n`);
+            return 2;
+        }
     }
-    const { report } = analyze(root, {
-        ...(agents ? { agents } : {}),
-        ignore,
-    });
+    let report;
+    try {
+        ({ report } = analyze(root, {
+            ...(agents ? { agents } : {}),
+            ignore,
+        }));
+    }
+    catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        process.stderr.write(`Scan failed: ${message}\n`);
+        return 2;
+    }
     if (args.fix && args.dryRun) {
         process.stdout.write(renderFixDiffs(report.findings));
         return 0;

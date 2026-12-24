@@ -91,15 +91,15 @@ Score 75/100 · 1 error · 1 warning
 
 Home-directory config is out of scope. Loading rules and official links are in [docs/agents.md](docs/agents.md). Rules were checked against the official docs on 2026-12-24.
 
-| Agent          | Instructions                                                                                                                                                      | Skills                                                                                                                     | Project MCP                                                  |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Claude Code    | `CLAUDE.md` or `.claude/CLAUDE.md`. By default, `AGENTS.md` loads only when no `CLAUDE.md` exists in the working directory or above. `.claude/rules`              | `.claude/skills`                                                                                                           | `.mcp.json`                                                  |
-| Codex          | `AGENTS.override.md`, then `AGENTS.md`, from the git root to the working directory. Default budget 32 KiB                                                         | `.agents/skills`                                                                                                           | `[mcp_servers]` in `.codex/config.toml`                      |
-| Cursor         | `AGENTS.md`. Project rules in `.cursor/rules/*.mdc`. Plain `.md` in that folder is ignored by the Agents Window. `.cursorrules` is legacy                         | `.agents/skills`, `.cursor/skills`, `.claude/skills`, `.codex/skills`                                                      | `.cursor/mcp.json`                                           |
-| GitHub Copilot | `.github/copilot-instructions.md`, `.github/instructions/**/*.instructions.md` with `applyTo`, `AGENTS.md`, and root `CLAUDE.md` or `GEMINI.md` on agent surfaces | `.github/skills`, `.claude/skills`, `.agents/skills`                                                                       | Copilot CLI: `.mcp.json` and `.github/mcp.json`              |
-| Gemini CLI     | `GEMINI.md` by default. `AGENTS.md` only when `context.fileName` lists it                                                                                         | `.gemini/skills` or `.agents/skills`                                                                                       | `mcpServers` in `.gemini/settings.json`                      |
-| OpenCode       | `AGENTS.md`. `CLAUDE.md` is the fallback in a directory with no `AGENTS.md`                                                                                       | `.opencode/skills`, `.claude/skills`, `.agents/skills`                                                                     | `opencode.json` / `opencode.jsonc`                           |
-| Windsurf       | `AGENTS.md`, `CLAUDE.md`, `.windsurfrules`, `.devin/rules`, legacy `.windsurf/rules`. Cursor and Claude config are imported by default                            | `.devin/skills`, `.windsurf/skills`, `.agents/skills`, plus `.claude/skills`, `.github/skills`, `.codex/skills` by default | `.devin/mcp_config.json`. Legacy `.windsurf/mcp_config.json` |
+| Agent          | Instructions                                                                                                                                                                                               | Skills                                                                                                                     | Project MCP                                                  |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Claude Code    | `CLAUDE.md` or `.claude/CLAUDE.md`. `CLAUDE.local.md` also counts. By default, `AGENTS.md` and `.claude/AGENTS.md` load only when no Claude file exists in the working directory or above. `.claude/rules` | `.claude/skills`                                                                                                           | `.mcp.json`                                                  |
+| Codex          | `AGENTS.override.md`, then `AGENTS.md`, from the git root to the working directory. Empty files are skipped. Default budget 32 KiB                                                                         | `.agents/skills`, including grouping directories                                                                           | `[mcp_servers]` in `.codex/config.toml`                      |
+| Cursor         | `AGENTS.md`. Project rules in `.cursor/rules/*.mdc`. Plain `.md` in that folder is ignored by the Agents Window. `.cursorrules` is legacy                                                                  | `.agents/skills`, `.cursor/skills`, `.claude/skills`, `.codex/skills`                                                      | `.cursor/mcp.json`                                           |
+| GitHub Copilot | `.github/copilot-instructions.md`, `.github/instructions/**/*.instructions.md` with `applyTo`, `AGENTS.md`, and root `CLAUDE.md` or `GEMINI.md` on agent surfaces                                          | `.github/skills`, `.claude/skills`, `.agents/skills`                                                                       | Copilot CLI: `.mcp.json` and `.github/mcp.json`              |
+| Gemini CLI     | `GEMINI.md` by default. `AGENTS.md` only when `context.fileName` lists it                                                                                                                                  | `.gemini/skills` or `.agents/skills`                                                                                       | `mcpServers` in `.gemini/settings.json`                      |
+| OpenCode       | `AGENTS.md`. `CLAUDE.md` is the fallback in a directory with no `AGENTS.md`                                                                                                                                | `.opencode/skills`, `.claude/skills`, `.agents/skills`                                                                     | `opencode.json` / `opencode.jsonc`                           |
+| Windsurf       | `AGENTS.md`, `AGENTS.local.md`, `AGENT.md`, `CLAUDE.md`, `.windsurfrules`, `.devin/rules`, legacy `.windsurf/rules`. Cursor and Claude config are imported by default                                      | `.devin/skills`, `.windsurf/skills`, `.agents/skills`, plus `.claude/skills`, `.github/skills`, `.codex/skills` by default | `.devin/mcp_config.json`. Legacy `.windsurf/mcp_config.json` |
 
 ## Checks
 
@@ -109,10 +109,10 @@ Each check has a page with the rationale and the fix. See [docs/checks.md](docs/
 | ----- | --------------------------------------------------------------------------- | -------- |
 | INS01 | `CLAUDE.md` and `AGENTS.md` diverge, with no symlink or `@AGENTS.md` import | error    |
 | INS02 | A Claude instruction file points at `AGENTS.md` in prose only               | error    |
-| INS03 | Near-copies that are not linked                                             | warn     |
+| INS03 | Identical or near-copy instruction files that are not linked                | warn     |
 | INS04 | Nested `AGENTS.md` hidden because a `CLAUDE.md` exists above                | warn     |
 | INS05 | Nested `CLAUDE.md` with no `AGENTS.md` beside it                            | warn     |
-| INS06 | Broken `@` import or broken symlink                                         | error    |
+| INS06 | Broken `@` import, broken symlink, or unreadable instruction file           | error    |
 | INS07 | `AGENTS.md` chain over Codex's budget, 32 KiB by default                    | warn     |
 | INS08 | Root `CLAUDE.md` and no `AGENTS.md`                                         | warn     |
 | INS09 | Root `GEMINI.md` and no `AGENTS.md`                                         | warn     |
@@ -211,7 +211,9 @@ agent-parity explain <dir>
 | `--ignore <glob>`                                               | Drop findings whose file matches. Repeatable                                     |
 | `--no-color`                                                    | Disable colour. Colour is also off when stdout is not a TTY or `NO_COLOR` is set |
 
-Score starts at 100, minus 20 per error, 5 per warning (warning penalty capped at 40), and 1 per info finding (capped at 5).
+Score starts at 100, minus 20 per error, 5 per warning (warning penalty capped at 40), and 1 per info finding (capped at 5). `--json` includes `version`, `root`, `label`, `summary`, and each finding's fix path.
+
+An invalid `agent-parity.config.json` exits 2. Unknown `--agents` values also exit 2.
 
 ## FAQ
 

@@ -18,12 +18,26 @@ export const SKIP_DIRS = new Set([
   ".repos",
 ]);
 
+function pathExists(p: string): boolean {
+  try {
+    fs.lstatSync(p);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Accept Windows and POSIX user paths. Finding paths stay POSIX. */
 export function normalizeUserPath(input: string): string {
   if (process.platform === "win32") return input.replace(/\//g, "\\");
-  // On POSIX, a backslash is a rare filename character. Only rewrite a path
-  // that is clearly written with Windows separators and has no POSIX slash.
-  if (input.includes("\\") && !input.includes("/")) return input.replace(/\\/g, "/");
+  if (!input.includes("\\")) return input;
+  // On POSIX a backslash can be a literal filename character. Prefer the
+  // rewritten path when the original does not exist, including mixed
+  // separators such as /repo/packages\cli.
+  const rewritten = input.replace(/\\/g, "/");
+  if (rewritten === input) return input;
+  if (!input.includes("/")) return rewritten;
+  if (!pathExists(input) && pathExists(rewritten)) return rewritten;
   return input;
 }
 

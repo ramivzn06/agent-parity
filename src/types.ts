@@ -83,6 +83,8 @@ export interface InstructionFile {
   abs: string;
   exists: boolean;
   brokenSymlink: boolean;
+  /** Present on disk but not readable, for example because of permissions. */
+  unreadable: boolean;
   symlink: string | null;
   text: string;
   bytes: number;

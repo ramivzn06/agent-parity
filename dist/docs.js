@@ -21,7 +21,7 @@ export const CHECK_DOCS = {
         docs: "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
     },
     INS06: {
-        detail: "Claude Code and Gemini CLI expand @path imports. A missing target means those agents never receive the imported instructions.",
+        detail: "Claude Code and Gemini CLI expand @path imports. A missing target, a broken symlink, or an unreadable instruction file means those agents never receive the instructions.",
         docs: "https://code.claude.com/docs/en/memory",
     },
     INS07: {

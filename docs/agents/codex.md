@@ -4,7 +4,7 @@ Checked against the official docs on 2026-12-24.
 
 ## Instructions
 
-Codex reads `AGENTS.override.md`, then `AGENTS.md`, from the git root down to the working directory. It includes at most one file per directory. The combined size stops at `project_doc_max_bytes`, 32 KiB by default. `CLAUDE.md` is read only when it is listed in `project_doc_fallback_filenames`.
+Codex reads `AGENTS.override.md`, then `AGENTS.md`, from the git root down to the working directory. It includes at most one file per directory and skips empty files. The combined size stops at `project_doc_max_bytes`, 32 KiB by default. `CLAUDE.md` is read only when it is listed in `project_doc_fallback_filenames`.
 
 ## Skills
 

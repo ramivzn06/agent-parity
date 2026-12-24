@@ -4,7 +4,7 @@ Checked against the official docs on 2026-12-24. Windsurf rules are documented o
 
 ## Instructions
 
-Devin CLI reads `AGENTS.md`, `AGENTS.local.md`, `AGENT.md`, `.windsurfrules`, and `CLAUDE.md` as always-on rules. Preferred rule files are `.devin/rules/*.md`. Legacy files are `.windsurf/rules/*.md` and `.windsurf/global_rules.md`. Devin CLI also reads `.cursor/rules/*.md` and `*.mdc`. Imports from other tools are controlled by `read_config_from`, which defaults to agents standard, Cursor, Windsurf, and Claude.
+Devin CLI reads `AGENTS.md`, `AGENTS.local.md`, `AGENT.md`, `.windsurfrules`, and `CLAUDE.md` as always-on rules. The checker reports those instruction files in the matrix. Preferred rule files are `.devin/rules/*.md`. Legacy files are `.windsurf/rules/*.md` and `.windsurf/global_rules.md`. Devin CLI also reads `.cursor/rules/*.md` and `*.mdc`. Imports from other tools are controlled by `read_config_from`, which defaults to agents standard, Cursor, Windsurf, and Claude.
 
 ## Skills
 

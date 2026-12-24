@@ -3,13 +3,20 @@ export interface DirInstructions {
     dir: string;
     agents: InstructionFile;
     agentsOverride: InstructionFile;
+    agentsDot: InstructionFile | null;
+    agentsLocal: InstructionFile;
+    agentMd: InstructionFile;
     claude: InstructionFile;
     claudeDot: InstructionFile;
+    claudeLocal: InstructionFile;
     gemini: InstructionFile;
     copilot: InstructionFile | null;
 }
 export declare function loadDir(root: string, dir: string): DirInstructions;
 export declare function claudeFile(info: DirInstructions): InstructionFile | null;
+/** CLAUDE.md, .claude/CLAUDE.md, or CLAUDE.local.md. Any of these hides AGENTS.md from Claude Code. */
+export declare function claudeBlocksAgents(info: DirInstructions): boolean;
+export declare function instructionNonEmpty(file: InstructionFile | null | undefined): boolean;
 export declare function sameTarget(a: InstructionFile, b: InstructionFile): boolean;
 export declare function importsAgents(root: string, file: InstructionFile, depth?: number, seen?: Set<string>): boolean;
 export declare function brokenImports(root: string, file: InstructionFile): {

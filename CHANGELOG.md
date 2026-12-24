@@ -2,6 +2,18 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Stop crashing on invalid `agent-parity.config.json`; exit 2 with a parse error.
+- Treat an unreadable instruction file as unreadable, not as a broken symlink.
+- Flag identical unlinked `CLAUDE.md` and `AGENTS.md` copies as INS03.
+- Load Claude Code from `CLAUDE.local.md` and `.claude/AGENTS.md` using the current memory rules.
+- Show `AGENT.md` to Windsurf. Prefer Codex `AGENTS.override.md` and skip empty Codex instruction files.
+- Discover skills nested under grouping directories, matching Codex, Cursor, and OpenCode.
+- Flag broken `GEMINI.md` symlinks. Accept mixed Windows and POSIX path separators.
+- Reject unknown `--agents` values. Include JSON summary fields and actionable manual fix text.
+- Keep the package version at 1.1.1.
+
 ## 1.1.1 - 2026-12-24
 
 - Fix the CLI doing nothing and exiting 0 when started through its bin symlink, as npm, `npx`, and pre-commit do. Direct `node dist/cli.js` runs were not affected.

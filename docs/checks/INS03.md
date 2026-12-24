@@ -4,7 +4,7 @@ Severity: warn
 
 ## Rationale
 
-Two files that started as copies drift as soon as one of them is edited. Agents then disagree even though the files look almost the same.
+Two files that started as copies, including byte-identical copies, drift as soon as one of them is edited. Agents then disagree even though the files look the same today.
 
 ## Fix
 
