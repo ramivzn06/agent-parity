@@ -1,0 +1,30 @@
+# Checks
+
+Project: [github.com/ramivzn06/agent-parity](https://github.com/ramivzn06/agent-parity)
+
+Each finding prints the detail and the doc link from this page.
+
+- [INS01](checks/INS01.md): CLAUDE.md and AGENTS.md diverge
+- [INS02](checks/INS02.md): CLAUDE.md points at AGENTS.md in prose
+- [INS03](checks/INS03.md): Near-copy instruction files are not linked
+- [INS04](checks/INS04.md): Nested AGENTS.md is hidden from Claude Code
+- [INS05](checks/INS05.md): Nested CLAUDE.md has no AGENTS.md beside it
+- [INS06](checks/INS06.md): Broken import or symlink
+- [INS07](checks/INS07.md): AGENTS.md chain exceeds the Codex budget
+- [INS08](checks/INS08.md): Root CLAUDE.md and no AGENTS.md
+- [INS09](checks/INS09.md): Root GEMINI.md and no AGENTS.md
+- [INS10](checks/INS10.md): Copilot instructions are the only root instructions
+- [SKL01](checks/SKL01.md): Claude Code cannot see .agents/skills
+- [SKL02](checks/SKL02.md): Codex and Gemini CLI cannot see .claude/skills
+- [SKL03](checks/SKL03.md): Skills sit in a nonstandard directory
+- [SKL04](checks/SKL04.md): The same skill name has different contents
+- [SKL05](checks/SKL05.md): Skills sit in a directory only some agents scan
+- [MCP01](checks/MCP01.md): MCP server lists differ
+- [LOC01](checks/LOC01.md): A local override file is committed
+- [RUL01](checks/RUL01.md): Legacy .cursorrules
+- [RUL02](checks/RUL02.md): Plain markdown in .cursor/rules
+- [RUL03](checks/RUL03.md): Always-on Cursor rules and no AGENTS.md
+- [COP01](checks/COP01.md): Copilot path instruction has no applyTo
+- [COP02](checks/COP02.md): Copilot path instructions are Copilot-only
+- [WIN01](checks/WIN01.md): Windsurf rule files
+- [CLR01](checks/CLR01.md): Always-on Claude rules
