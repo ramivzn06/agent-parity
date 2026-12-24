@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { geminiContextFileNames, jsonMcpServers, openCodeMcpServers, parseJsonc, sha1Short, tomlInteger, tomlMcpServers, tomlStringArray, } from "./parse.js";
+import { geminiContextFileNames, jsonMcpDetails, jsonMcpServers, openCodeMcpDetails, openCodeMcpServers, parseJsonc, tomlMcpDetails, sha1Short, tomlInteger, tomlMcpServers, tomlStringArray, } from "./parse.js";
 import { isDir, isFile, lexists, readlinkOrNull, readText, realpathOrNull, relPosix, SKIP_DIRS } from "./fsutil.js";
 import { CODEX_DOC_BUDGET } from "./profiles.js";
 const INSTRUCTION_NAMES = new Set([
@@ -227,35 +227,45 @@ function readMcpFile(root, rel, agents, mode) {
             // when it actually declares mcp_servers. PostHog's file is sandbox setup.
             if (servers.length === 0 && !/^\s*\[mcp_servers[\].]/m.test(text))
                 return null;
-            return { file: rel, agents, servers, parseError: null };
+            return { file: rel, agents, servers, details: tomlMcpDetails(text), parseError: null };
         }
         const parsed = parseJsonc(text);
         if (mode === "opencode") {
             const servers = openCodeMcpServers(parsed);
             if (servers.length === 0 && !hasMcpKey(parsed))
                 return null;
-            return { file: rel, agents, servers, parseError: null };
+            return { file: rel, agents, servers, details: openCodeMcpDetails(parsed), parseError: null };
         }
         if (mode === "vscode") {
-            return { file: rel, agents, servers: jsonMcpServers(parsed, ["servers", "mcpServers"]), parseError: null };
+            const details = jsonMcpDetails(parsed, ["servers", "mcpServers"]);
+            return {
+                file: rel,
+                agents,
+                servers: jsonMcpServers(parsed, ["servers", "mcpServers"]),
+                details,
+                parseError: null,
+            };
         }
         const servers = jsonMcpServers(parsed, ["mcpServers", "servers"]);
         // .gemini/settings.json holds many settings. It is an MCP config only when it names servers.
         if (rel === ".gemini/settings.json" && servers.length === 0 && !hasMcpKey(parsed))
             return null;
+        const details = jsonMcpDetails(parsed, ["mcpServers", "servers"]);
         const bare = servers.length === 0 && parsed && typeof parsed === "object" && !Array.isArray(parsed)
             ? Object.keys(parsed).filter((key) => key !== "$schema")
             : [];
+        const names = servers.length > 0 ? servers : bare.sort();
         return {
             file: rel,
             agents,
-            servers: servers.length > 0 ? servers : bare.sort(),
+            servers: names,
+            details: details.length > 0 ? details : names.map((name) => ({ name, command: null, args: [], url: null, type: null })),
             parseError: null,
         };
     }
     catch (err) {
         const message = err instanceof Error ? err.message : "parse error";
-        return { file: rel, agents, servers: [], parseError: message };
+        return { file: rel, agents, servers: [], details: [], parseError: message };
     }
 }
 export function scanRepo(root) {

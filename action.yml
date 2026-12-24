@@ -25,6 +25,10 @@ inputs:
     description: Upload the SARIF file with github/codeql-action/upload-sarif
     required: false
     default: "false"
+  comment-pr:
+    description: "Comment a score and finding summary on the pull request. Needs pull-requests: write."
+    required: false
+    default: "false"
 runs:
   using: composite
   steps:
@@ -62,6 +66,36 @@ runs:
           }
         '
         exit "$STATUS"
+    - name: Comment on pull request
+      if: ${{ inputs.comment-pr == 'true' && github.event_name == 'pull_request' }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        node --input-type=module -e '
+          import fs from "node:fs";
+          const report = JSON.parse(fs.readFileSync("agent-parity.json", "utf8"));
+          const errors = report.summary?.errors ?? 0;
+          const warnings = report.summary?.warnings ?? 0;
+          const infos = report.summary?.infos ?? 0;
+          const lines = [
+            "<!-- agent-parity -->",
+            `**agent-parity** score ${report.score}/100 · ${errors} error(s) · ${warnings} warning(s) · ${infos} info`,
+            "",
+          ];
+          if (!report.findings.length) lines.push("No parity findings.");
+          for (const finding of report.findings.slice(0, 20)) {
+            lines.push(`- \`${finding.id}\` ${finding.severity}: ${finding.message} (\`${finding.file}\`)`);
+          }
+          if (report.findings.length > 20) lines.push(`- … ${report.findings.length - 20} more`);
+          fs.writeFileSync("agent-parity-comment.md", lines.join("\n") + "\n");
+        '
+        existing=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${{ github.event.pull_request.number }}/comments" --jq '.[] | select(.body | contains("<!-- agent-parity -->")) | .id' | head -n 1)
+        if [ -n "$existing" ]; then
+          gh api --method PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${existing}" -F body=@"agent-parity-comment.md" >/dev/null
+        else
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/issues/${{ github.event.pull_request.number }}/comments" -F body=@"agent-parity-comment.md" >/dev/null
+        fi
     - name: Upload SARIF
       if: ${{ inputs.upload-sarif == 'true' && inputs.sarif-file != '' }}
       uses: github/codeql-action/upload-sarif@v3

@@ -1,63 +1,311 @@
 import path from "node:path";
-import { claudeBlocksAgents, loadDir, loadedInstructionFiles } from "./instructions.js";
+import { markdownImports } from "./parse.js";
+import { claudeBlocksAgents, claudeFile, loadDir, loadedInstructionFiles, sameTarget } from "./instructions.js";
 import { PROFILES, skillVisibleTo } from "./profiles.js";
 import { scanRepo } from "./scan.js";
-import type { AgentId } from "./types.js";
+import type { AgentId, ScanResult } from "./types.js";
 import { AGENT_IDS } from "./types.js";
-import { relPosix } from "./fsutil.js";
+import { isFile, readText, relPosix } from "./fsutil.js";
 
-export function explainDir(root: string, target: string, agents: AgentId[] = [...AGENT_IDS]): string {
+export interface ExplainFile {
+  path: string;
+  bytes: number;
+  tokens: number;
+  role: "loaded" | "import" | "shadowed" | "ignored";
+  reason?: string;
+}
+
+export interface ExplainAgent {
+  id: AgentId;
+  label: string;
+  instructions: ExplainFile[];
+  rules: ExplainFile[];
+  skills: string[];
+  mcp: { file: string; servers: string[] }[];
+  bytes: number;
+  tokens: number;
+  docs: string;
+}
+
+export interface ExplainReport {
+  dir: string;
+  agents: ExplainAgent[];
+}
+
+/** Rough token estimate: UTF-8 bytes / 4. Not a tokenizer. */
+export function estimateTokens(bytes: number): number {
+  return Math.ceil(bytes / 4);
+}
+
+function fileSize(root: string, rel: string): number {
+  const text = readText(path.join(root, rel));
+  return text ? Buffer.byteLength(text) : 0;
+}
+
+function explainFile(root: string, rel: string, role: ExplainFile["role"], reason?: string): ExplainFile {
+  const bytes = fileSize(root, rel);
+  const file: ExplainFile = { path: rel, bytes, tokens: estimateTokens(bytes), role };
+  if (reason) file.reason = reason;
+  return file;
+}
+
+function ancestorDirs(dir: string): string[] {
+  if (dir === ".") return ["."];
+  const parts = dir.split("/");
+  const out = ["."];
+  let current = ".";
+  for (const part of parts) {
+    current = current === "." ? part : `${current}/${part}`;
+    out.push(current);
+  }
+  return out;
+}
+
+function claudeAncestor(root: string, dir: string): boolean {
+  for (const current of ancestorDirs(dir)) {
+    if (claudeBlocksAgents(loadDir(root, current))) return true;
+  }
+  return false;
+}
+
+function expandImports(root: string, rel: string, depth: number, seen: Set<string>): ExplainFile[] {
+  if (depth > 4) return [];
+  const abs = path.join(root, rel);
+  const text = readText(abs);
+  if (text === null) return [];
+  const out: ExplainFile[] = [];
+  for (const imp of markdownImports(text)) {
+    if (imp.path.startsWith("http://") || imp.path.startsWith("https://")) continue;
+    const resolved = path.resolve(path.dirname(abs), imp.path);
+    const child = relPosix(root, resolved);
+    if (child.startsWith("..") || seen.has(child) || !isFile(resolved)) continue;
+    seen.add(child);
+    out.push(explainFile(root, child, "import", `imported from ${rel}`));
+    out.push(...expandImports(root, child, depth + 1, seen));
+  }
+  return out;
+}
+
+function rulesFor(scan: ScanResult, agent: AgentId, root: string): ExplainFile[] {
+  return scan.rules
+    .filter((rule) => {
+      switch (agent) {
+        case "cursor":
+          return rule.kind === "cursor-mdc" || rule.kind === "cursorrules";
+        case "claude":
+          return rule.kind === "claude-rule";
+        case "copilot":
+          return rule.kind === "copilot-path";
+        case "windsurf":
+          return (
+            rule.kind === "windsurfrules" ||
+            rule.kind === "windsurf-rule" ||
+            rule.kind === "devin-rule" ||
+            rule.kind === "cursor-mdc" ||
+            rule.kind === "cursor-md" ||
+            rule.kind === "claude-rule"
+          );
+        case "codex":
+        case "gemini":
+        case "opencode":
+          return false;
+        default: {
+          const exhaustive: never = agent;
+          return exhaustive;
+        }
+      }
+    })
+    .map((rule) =>
+      explainFile(
+        root,
+        rule.rel,
+        rule.kind === "cursor-md" && agent === "cursor" ? "ignored" : "loaded",
+        rule.kind === "cursor-md" && agent === "cursor"
+          ? "plain .md in .cursor/rules is ignored by the Cursor Agents Window"
+          : rule.alwaysOn
+            ? "always on"
+            : "conditional",
+      ),
+    );
+}
+
+function ignoredFor(
+  agent: AgentId,
+  root: string,
+  dir: string,
+  loaded: Set<string>,
+  geminiNames: string[],
+): ExplainFile[] {
+  const info = loadDir(root, dir);
+  const ignored: ExplainFile[] = [];
+  const consider = (rel: string, reason: string, exists: boolean) => {
+    if (!exists || loaded.has(rel)) return;
+    ignored.push(explainFile(root, rel, "shadowed", reason));
+  };
+  switch (agent) {
+    case "claude": {
+      const claude = claudeFile(info);
+      if (claude?.exists && info.agents.exists && !loaded.has(info.agents.rel) && !sameTarget(claude, info.agents)) {
+        consider(info.agents.rel, "CLAUDE.md is present, so default Claude Code does not also read AGENTS.md", true);
+      }
+      break;
+    }
+    case "codex": {
+      if (info.agentsOverride.exists && info.agents.exists) {
+        consider(info.agents.rel, "AGENTS.override.md wins in this directory", true);
+      }
+      if (info.agents.exists && info.agents.text.trim() === "") {
+        ignored.push(explainFile(root, info.agents.rel, "ignored", "Codex skips empty instruction files"));
+      }
+      consider(info.claude.rel, "Codex does not load CLAUDE.md unless it is a fallback filename", info.claude.exists);
+      break;
+    }
+    case "cursor": {
+      consider(info.claude.rel, "Cursor loads AGENTS.md, not CLAUDE.md", info.claude.exists);
+      break;
+    }
+    case "gemini": {
+      if (!geminiNames.includes("AGENTS.md")) {
+        consider(
+          info.agents.rel,
+          "Gemini CLI reads GEMINI.md unless context.fileName lists AGENTS.md",
+          info.agents.exists,
+        );
+      }
+      break;
+    }
+    case "opencode": {
+      if (info.agents.exists)
+        consider(info.claude.rel, "OpenCode prefers AGENTS.md over CLAUDE.md", info.claude.exists);
+      break;
+    }
+    case "copilot":
+    case "windsurf":
+      break;
+    default: {
+      const exhaustive: never = agent;
+      return exhaustive;
+    }
+  }
+  return ignored;
+}
+
+export function explainReport(root: string, target: string, agents: AgentId[] = [...AGENT_IDS]): ExplainReport {
   const abs = path.resolve(root, target);
   const rel = relPosix(root, abs);
   const dir = rel === "." ? "." : rel;
   const scan = scanRepo(root);
-  const info = loadDir(root, dir);
-  const lines: string[] = [];
-  lines.push(`agent-parity explain · ${dir}`);
-  lines.push("");
-
-  let claudeAncestor = false;
-  let current = dir;
-  while (true) {
-    if (claudeBlocksAgents(loadDir(root, current))) {
-      claudeAncestor = true;
-      break;
-    }
-    if (current === ".") break;
-    const parent = path.posix.dirname(current);
-    current = parent === "." ? "." : parent;
-  }
+  const blocked = claudeAncestor(root, dir);
+  const chain = ancestorDirs(dir);
+  const result: ExplainAgent[] = [];
 
   for (const agent of agents) {
-    const profile = PROFILES[agent];
-    lines.push(profile.label);
-    const files = loadedInstructionFiles(agent, info, {
-      claudeAncestor,
-      geminiNames: scan.geminiContextFiles ?? ["GEMINI.md"],
-      codexFallbacks: scan.codexFallbackFilenames,
+    const loaded: ExplainFile[] = [];
+    const seen = new Set<string>();
+    let budget = agent === "codex" ? scan.codexDocMaxBytes : Number.POSITIVE_INFINITY;
+    for (const current of chain) {
+      const info = loadDir(root, current);
+      const files = loadedInstructionFiles(agent, info, {
+        claudeAncestor: blocked,
+        geminiNames: scan.geminiContextFiles ?? ["GEMINI.md"],
+        codexFallbacks: scan.codexFallbackFilenames,
+      });
+      for (const file of files) {
+        if (seen.has(file)) continue;
+        seen.add(file);
+        const entry = explainFile(root, file, "loaded");
+        if (agent === "codex") {
+          if (budget <= 0) {
+            loaded.push({ ...entry, role: "ignored", reason: "over Codex project_doc_max_bytes budget" });
+            continue;
+          }
+          budget -= entry.bytes;
+        }
+        loaded.push(entry);
+        if (agent === "claude" || agent === "gemini") {
+          for (const imported of expandImports(root, file, 0, seen)) loaded.push(imported);
+        }
+      }
+    }
+    const loadedNames = new Set(
+      loaded.filter((file) => file.role === "loaded" || file.role === "import").map((file) => file.path),
+    );
+    const shadowed = ignoredFor(agent, root, dir, loadedNames, scan.geminiContextFiles ?? ["GEMINI.md"]);
+    const rules = rulesFor(scan, agent, root);
+    const skills = [
+      ...new Set(
+        scan.skillRoots
+          .filter((skillRoot) => skillVisibleTo(agent, skillRoot.kind))
+          .flatMap((skillRoot) => skillRoot.skills.map((skill) => skill.name)),
+      ),
+    ];
+    const mcp = scan.mcp
+      .filter((source) => source.agents.includes(agent))
+      .map((source) => ({ file: source.file, servers: source.servers }));
+    const bytes = [...loaded, ...rules.filter((rule) => rule.role === "loaded")].reduce(
+      (sum, file) => sum + file.bytes,
+      0,
+    );
+    result.push({
+      id: agent,
+      label: PROFILES[agent].label,
+      instructions: [...loaded, ...shadowed],
+      rules,
+      skills,
+      mcp,
+      bytes,
+      tokens: estimateTokens(bytes),
+      docs: PROFILES[agent].docs[0] ?? "",
     });
-    lines.push(`  instructions: ${files.length ? files.join(", ") : "(none in this directory)"}`);
-    const skills = scan.skillRoots
-      .filter((skillRoot) => skillVisibleTo(agent, skillRoot.kind))
-      .flatMap((skillRoot) => skillRoot.skills.map((skill) => skill.name));
-    const unique = [...new Set(skills)];
-    lines.push(`  skills: ${unique.length ? unique.join(", ") : "(none)"}`);
-    const mcp = scan.mcp.filter((source) => source.agents.includes(agent));
-    if (mcp.length === 0) lines.push("  mcp: (no project config)");
+  }
+  return { dir, agents: result };
+}
+
+export function formatExplain(report: ExplainReport): string {
+  const lines: string[] = [];
+  lines.push(`agent-parity explain · ${report.dir}`);
+  lines.push("");
+  for (const agent of report.agents) {
+    lines.push(agent.label);
+    const loaded = agent.instructions.filter((file) => file.role === "loaded" || file.role === "import");
+    if (loaded.length === 0) lines.push("  instructions: (none in this directory chain)");
     else {
-      for (const source of mcp) {
+      lines.push("  instructions:");
+      loaded.forEach((file, index) => {
+        const tag = file.role === "import" ? "import" : `${index + 1}`;
+        lines.push(
+          `    ${tag}. ${file.path}  ${file.bytes} B · ≈${file.tokens} tokens${file.reason ? ` · ${file.reason}` : ""}`,
+        );
+      });
+    }
+    const hidden = agent.instructions.filter((file) => file.role === "shadowed" || file.role === "ignored");
+    for (const file of hidden) {
+      lines.push(`  ${file.role}: ${file.path}${file.reason ? ` · ${file.reason}` : ""}`);
+    }
+    if (agent.rules.length > 0) {
+      lines.push("  rules:");
+      for (const rule of agent.rules) {
+        lines.push(
+          `    ${rule.role}: ${rule.path}  ${rule.bytes} B · ≈${rule.tokens} tokens${rule.reason ? ` · ${rule.reason}` : ""}`,
+        );
+      }
+    } else {
+      lines.push("  rules: (none loaded by default)");
+    }
+    lines.push(`  skills: ${agent.skills.length ? agent.skills.join(", ") : "(none)"}`);
+    if (agent.mcp.length === 0) lines.push("  mcp: (no project config)");
+    else {
+      for (const source of agent.mcp) {
         lines.push(`  mcp: ${source.file} → ${source.servers.join(", ") || "(none)"}`);
       }
     }
-    lines.push(`  docs: ${profile.docs[0]}`);
-    lines.push("");
-  }
-  if (scan.rules.length > 0) {
-    lines.push("Repository rules");
-    for (const rule of scan.rules) {
-      lines.push(`  ${rule.rel} (${rule.kind}${rule.alwaysOn ? ", always on" : ""})`);
-    }
+    lines.push(`  context: ${agent.bytes} B · ≈${agent.tokens} tokens`);
+    lines.push(`  docs: ${agent.docs}`);
     lines.push("");
   }
   return `${lines.join("\n")}\n`;
+}
+
+export function explainDir(root: string, target: string, agents: AgentId[] = [...AGENT_IDS]): string {
+  return formatExplain(explainReport(root, target, agents));
 }

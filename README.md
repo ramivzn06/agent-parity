@@ -38,11 +38,16 @@ npx agent-parity
 ```bash
 npx agent-parity --json
 npx agent-parity --sarif
+npx agent-parity --badge
 npx agent-parity explain packages/cli
 npx agent-parity --fix --dry-run
+npx agent-parity init
+npx agent-parity sync --mcp --from claude
 ```
 
 `--fix` applies safe symlinks and `@AGENTS.md` imports after confirmation. A second `--fix` run makes no further change. `--fix --dry-run` prints the diffs and writes nothing.
+
+`init` and `sync` are dry-run by default. `--write` creates `AGENTS.md` when it is missing and adds `@AGENTS.md` to `CLAUDE.md` and `GEMINI.md`. `sync --mcp --from claude` adds missing MCP servers from Claude Code's `.mcp.json`. It copies command, args, and URL only. See [docs/init.md](docs/init.md).
 
 Paths may use Windows or POSIX separators. Reported paths use `/`.
 
@@ -123,6 +128,7 @@ Each check has a page with the rationale and the fix. See [docs/checks.md](docs/
 | SKL04 | The same skill name with different `SKILL.md` content                       | info     |
 | SKL05 | Skills in a tool directory that some agents do not scan                     | warn     |
 | MCP01 | Two or more client MCP configs whose server names differ                    | warn     |
+| MCP02 | The same MCP server name uses a different command or URL                    | warn     |
 | LOC01 | Committed local files (`CLAUDE.local.md`, `settings.local.json`)            | warn     |
 | RUL01 | Legacy `.cursorrules`                                                       | warn     |
 | RUL02 | Plain `.md` files in `.cursor/rules`                                        | warn     |
@@ -167,6 +173,7 @@ on:
 permissions:
   contents: read
   security-events: write
+  pull-requests: write
 jobs:
   parity:
     runs-on: ubuntu-latest
@@ -177,6 +184,7 @@ jobs:
           fail-on: error
           sarif-file: agent-parity.sarif
           upload-sarif: "true"
+          comment-pr: "true"
 ```
 
 `@v1` follows the latest v1 release. Until the first release is published, pin a full commit sha of `main` instead.
@@ -198,12 +206,18 @@ repos:
 ```
 agent-parity [path]
 agent-parity explain <dir>
+agent-parity init [path] [--write]
+agent-parity sync [path] [--write] [--mcp --from <agent>]
 ```
 
 | Option                                                          | Meaning                                                                          |
 | --------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | `--json`                                                        | Machine-readable report, including the explanation and docs URL                  |
 | `--sarif`                                                       | SARIF 2.1.0 for GitHub code scanning                                             |
+| `--badge`                                                       | Markdown badge snippet for the current score                                     |
+| `--matrix`                                                      | Same as `explain .`                                                              |
+| `init` / `sync`                                                 | Plan an `AGENTS.md` source of truth. Dry-run unless `--write`                    |
+| `sync --mcp --from <agent>`                                     | Add missing MCP servers from one client. Never copies secrets                    |
 | `--fix --dry-run`                                               | Print safe diffs                                                                 |
 | `--fix`                                                         | Apply safe links and imports after confirmation (`--yes` skips the prompt)       |
 | `--agents claude,codex,cursor,copilot,gemini,opencode,windsurf` | Limit the matrix and findings                                                    |
@@ -218,7 +232,7 @@ An invalid `agent-parity.config.json` exits 2. Unknown `--agents` values also ex
 ## FAQ
 
 **Does the default command change my repository?**
-No. Only `--fix` writes, and only a symlink or an `@AGENTS.md` import.
+No. `--fix`, `init --write`, and `sync --write` are the commands that write.
 
 **Why does Gemini CLI show no instructions when the repo has `AGENTS.md`?**
 Gemini CLI reads `GEMINI.md` unless `context.fileName` lists another name. See [docs/agents/gemini-cli.md](docs/agents/gemini-cli.md).

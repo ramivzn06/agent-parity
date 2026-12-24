@@ -4,9 +4,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { loadConfig } from "./config.js";
 import { normalizeUserPath } from "./fsutil.js";
-import { explainDir } from "./explain.js";
+import { explainDir, explainReport } from "./explain.js";
 import { applyFixes, renderFixDiffs } from "./fix.js";
-import { analyze, formatJson, formatSarif, formatText, shouldFail } from "./report.js";
+import { applyInit, planInit, renderInit } from "./init.js";
+import { applyMcpSync, parseFromAgent, planMcpSync, renderMcpSync } from "./mcp.js";
+import { analyze, formatBadge, formatJson, formatSarif, formatText, shouldFail } from "./report.js";
+import { scanRepo } from "./scan.js";
 import { AGENT_IDS } from "./types.js";
 function parseAgents(value) {
     const names = value
@@ -28,8 +31,13 @@ export function parseArgs(argv) {
         explainDir: null,
         json: false,
         sarif: false,
+        badge: false,
         fix: false,
+        fixMcp: false,
+        mcp: false,
+        from: null,
         dryRun: false,
+        write: false,
         yes: false,
         agents: null,
         failOn: null,
@@ -42,10 +50,22 @@ export function parseArgs(argv) {
             args.json = true;
         else if (token === "--sarif")
             args.sarif = true;
+        else if (token === "--badge")
+            args.badge = true;
         else if (token === "--fix")
             args.fix = true;
+        else if (token === "--fix-mcp")
+            args.fixMcp = true;
+        else if (token === "--mcp")
+            args.mcp = true;
+        else if (token === "--from")
+            args.from = parseFromAgent(argv[++i] ?? "");
+        else if (token.startsWith("--from="))
+            args.from = parseFromAgent(token.slice("--from=".length));
         else if (token === "--dry-run")
             args.dryRun = true;
+        else if (token === "--write")
+            args.write = true;
         else if (token === "--yes")
             args.yes = true;
         else if (token === "--no-color")
@@ -54,6 +74,10 @@ export function parseArgs(argv) {
             args.command = "help";
         else if (token === "--version" || token === "-v")
             args.command = "version";
+        else if (token === "--matrix") {
+            args.command = "explain";
+            args.explainDir = args.explainDir ?? ".";
+        }
         else if (token === "--agents")
             args.agents = parseAgents(argv[++i] ?? "");
         else if (token.startsWith("--agents="))
@@ -69,6 +93,9 @@ export function parseArgs(argv) {
         else if (token === "explain") {
             args.command = "explain";
             args.explainDir = argv[++i] ?? ".";
+        }
+        else if (token === "init" || token === "sync") {
+            args.command = token;
         }
         else if (token.startsWith("-")) {
             throw new Error(`Unknown option ${token}`);
@@ -114,17 +141,27 @@ function helpText() {
 Usage:
   agent-parity [path] [options]
   agent-parity explain <dir> [options]
+  agent-parity init [path] [--write]
+  agent-parity sync [path] [--write] [--mcp --from <agent>]
 
 The default command only reads the repository. It prints a matrix of what
 Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, and Windsurf
 load, then one finding per visibility gap.
 
+init and sync are dry-run by default. They write only with --write.
+
 Options:
   --json              Machine-readable report, including detail and docs URL
   --sarif             SARIF 2.1.0 for code scanning
+  --badge             Print a markdown badge snippet for the current score
+  --matrix            Same as explain .
   --fix --dry-run     Print safe link/import diffs without writing
   --fix               Apply safe links and @AGENTS.md imports after confirmation
+  --fix-mcp --from <agent>
+                      Add missing MCP servers from one client config. Copies
+                      command, args, and URL only. Never copies env or headers
   --yes               Apply fixes without prompting. Required when stdin is not a TTY
+  --write             Apply init or sync. Without it, those commands only print the plan
   --agents <list>     Comma-separated: claude,codex,cursor,copilot,gemini,opencode,windsurf
   --fail-on <level>   error (default), warn, or none
   --ignore <glob>     Ignore findings whose file matches. Repeatable. Accepts \\ or /
@@ -141,7 +178,10 @@ Examples:
   agent-parity
   agent-parity ./path/to/repo --fail-on warn
   agent-parity explain packages/cli
+  agent-parity init --write
+  agent-parity sync --mcp --from claude
   agent-parity --fix --dry-run
+  agent-parity --badge
   agent-parity --json --ignore "fixtures/**"
 
 Paths may use Windows or POSIX separators. Reported file paths use /.
@@ -170,11 +210,21 @@ export async function main(argv = process.argv.slice(2)) {
     let root = path.resolve(args.target);
     let explainTarget = args.explainDir ?? ".";
     if (args.command === "explain") {
-        const explained = path.resolve(root, explainTarget);
-        if (!explained.startsWith(root + path.sep) && explained !== root) {
+        const explained = path.isAbsolute(explainTarget) ? path.resolve(explainTarget) : path.resolve(root, explainTarget);
+        if (fs.existsSync(explained) &&
+            fs.statSync(explained).isDirectory() &&
+            fs.existsSync(path.join(explained, ".git"))) {
+            root = explained;
+            explainTarget = ".";
+        }
+        else if (!explained.startsWith(root + path.sep) && explained !== root) {
             const located = locateRepo(explained);
             root = located.root;
             explainTarget = located.dir;
+        }
+        else {
+            const rel = path.relative(root, explained);
+            explainTarget = rel === "" ? "." : rel.split(path.sep).join("/");
         }
     }
     if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
@@ -192,9 +242,39 @@ export async function main(argv = process.argv.slice(2)) {
     }
     const agents = args.agents ?? config.agents;
     const ignore = [...(config.ignore ?? []), ...args.ignore.filter(Boolean)];
+    const selected = agents ?? [...AGENT_IDS];
     if (args.command === "explain") {
         try {
-            process.stdout.write(explainDir(root, explainTarget, agents ?? [...AGENT_IDS]));
+            if (args.json)
+                process.stdout.write(`${JSON.stringify(explainReport(root, explainTarget, selected), null, 2)}\n`);
+            else
+                process.stdout.write(explainDir(root, explainTarget, selected));
+            return 0;
+        }
+        catch (err) {
+            const message = err instanceof Error ? err.message : String(err);
+            process.stderr.write(`${message}\n`);
+            return 2;
+        }
+    }
+    if (args.command === "init" || args.command === "sync") {
+        try {
+            const write = args.write && !args.dryRun;
+            const ops = planInit(root, selected);
+            process.stdout.write(renderInit(ops, write));
+            if (write)
+                process.stdout.write(`${applyInit(root, ops).join("\n")}\n`);
+            if (args.command === "sync" && args.mcp) {
+                if (!args.from) {
+                    process.stderr.write("sync --mcp requires --from <agent>\n");
+                    return 2;
+                }
+                const scan = scanRepo(root);
+                const plans = planMcpSync(root, scan, args.from, selected);
+                process.stdout.write(renderMcpSync(plans));
+                if (write)
+                    process.stdout.write(`${applyMcpSync(root, plans).join("\n")}\n`);
+            }
             return 0;
         }
         catch (err) {
@@ -215,6 +295,24 @@ export async function main(argv = process.argv.slice(2)) {
         process.stderr.write(`Scan failed: ${message}\n`);
         return 2;
     }
+    if (args.fixMcp) {
+        if (!args.from) {
+            process.stderr.write("--fix-mcp requires --from <agent>\n");
+            return 2;
+        }
+        const scan = scanRepo(root);
+        const plans = planMcpSync(root, scan, args.from, selected);
+        if (args.dryRun || !args.yes) {
+            process.stdout.write(renderMcpSync(plans));
+            if (!args.dryRun && !args.yes) {
+                process.stderr.write("Refusing to write MCP configs without --yes. Re-run with --dry-run to preview.\n");
+                return 2;
+            }
+            return 0;
+        }
+        process.stdout.write(`${applyMcpSync(root, plans).join("\n")}\n`);
+        return 0;
+    }
     if (args.fix && args.dryRun) {
         process.stdout.write(renderFixDiffs(report.findings));
         return 0;
@@ -231,7 +329,9 @@ export async function main(argv = process.argv.slice(2)) {
             return 2;
         }
     }
-    if (args.sarif)
+    if (args.badge)
+        process.stdout.write(formatBadge(report));
+    else if (args.sarif)
         process.stdout.write(formatSarif(report));
     else if (args.json)
         process.stdout.write(formatJson(report));

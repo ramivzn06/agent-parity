@@ -1,13 +1,18 @@
 #!/usr/bin/env node
 import type { AgentId, FailOn } from "./types.js";
 interface Args {
-    command: "diagnose" | "explain" | "help" | "version";
+    command: "diagnose" | "explain" | "init" | "sync" | "help" | "version";
     target: string;
     explainDir: string | null;
     json: boolean;
     sarif: boolean;
+    badge: boolean;
     fix: boolean;
+    fixMcp: boolean;
+    mcp: boolean;
+    from: AgentId | null;
     dryRun: boolean;
+    write: boolean;
     yes: boolean;
     agents: AgentId[] | null;
     failOn: FailOn | null;

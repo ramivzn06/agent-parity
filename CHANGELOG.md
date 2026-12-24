@@ -4,6 +4,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Compare MCP command, args, and URL across client configs (MCP02). `sync --mcp --from <agent>` adds missing servers and never copies env values, headers, or other secrets.
+- Expand `explain` into a per-agent load order with byte size, a rough token estimate, imported files, and files that are shadowed or ignored.
+- Add `init` and `sync`. Both are dry-run by default. `--write` creates `AGENTS.md` when needed and wires Claude Code and Gemini CLI with `@AGENTS.md`.
+- Print a markdown badge with `--badge`, include the badge in JSON, and let the GitHub Action comment a score summary on pull requests.
+
 ## 1.2.0 - 2026-12-24
 
 - Stop crashing on invalid `agent-parity.config.json`; exit 2 with a parse error.

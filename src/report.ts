@@ -257,6 +257,18 @@ export function formatText(report: Report): string {
   return `${lines.join("\n")}\n`;
 }
 
+export function badgeColor(score: number): "brightgreen" | "yellow" | "red" {
+  if (score >= 90) return "brightgreen";
+  if (score >= 70) return "yellow";
+  return "red";
+}
+
+export function formatBadge(report: Report): string {
+  const color = badgeColor(report.score);
+  const label = encodeURIComponent(`agent-parity ${report.score}/100`);
+  return `[![agent-parity ${report.score}/100](https://img.shields.io/badge/${label}-${color})](https://github.com/ramivzn06/agent-parity)\n`;
+}
+
 export function formatJson(report: Report): string {
   const errors = report.findings.filter((finding) => finding.severity === "error").length;
   const warnings = report.findings.filter((finding) => finding.severity === "warn").length;
@@ -267,6 +279,7 @@ export function formatJson(report: Report): string {
       root: report.root,
       label: report.label,
       score: report.score,
+      badge: formatBadge(report).trim(),
       summary: { errors, warnings, infos },
       agents: report.agents,
       findings: report.findings.map((finding) => ({
@@ -320,6 +333,8 @@ function manualFixHint(id: string): string {
       return "copy the skills into a directory the missing agents scan";
     case "MCP01":
       return "align the server names across the client MCP configs";
+    case "MCP02":
+      return "point every client config at the same command or URL for that server name";
     case "LOC01":
       return "remove the local file from git and add it to .gitignore";
     case "RUL01":

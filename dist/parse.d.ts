@@ -21,6 +21,36 @@ export declare function looksIntentional(text: string): boolean;
  * https://learn.chatgpt.com/docs/config-file/config-reference
  */
 export declare function tomlMcpServers(text: string): string[];
+export declare function isSecretMcpKey(key: string): boolean;
+/** Public MCP fields only. env, headers, and credential keys are dropped. */
+export declare function publicMcpServer(name: string, value: unknown): {
+    name: string;
+    command: string | null;
+    args: string[];
+    url: string | null;
+    type: string | null;
+};
+export declare function jsonMcpDetails(value: unknown, keys: string[]): {
+    name: string;
+    command: string | null;
+    args: string[];
+    url: string | null;
+    type: string | null;
+}[];
+export declare function openCodeMcpDetails(value: unknown): {
+    name: string;
+    command: string | null;
+    args: string[];
+    url: string | null;
+    type: string | null;
+}[];
+export declare function tomlMcpDetails(text: string): {
+    name: string;
+    command: string | null;
+    args: string[];
+    url: string | null;
+    type: string | null;
+}[];
 export declare function tomlInteger(text: string, key: string): number | null;
 export declare function tomlStringArray(text: string, key: string): string[] | null;
 export declare function jsonMcpServers(value: unknown, keys: string[]): string[];
