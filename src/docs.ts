@@ -152,6 +152,28 @@ export const CHECK_DOCS: Record<string, { detail: string; docs: string }> = {
       "Claude Code loads .claude/rules. Windsurf imports Claude config by default. Codex, Cursor, Copilot, Gemini CLI, and OpenCode do not load those rule files.",
     docs: "https://code.claude.com/docs/en/memory",
   },
+  SKL06: {
+    detail: "The Agent Skills spec requires a name of 1-64 lowercase letters, numbers, and single hyphens.",
+    docs: "https://agentskills.io/specification",
+  },
+  SKL07: {
+    detail: "The Agent Skills spec requires a non-empty description of at most 1024 characters.",
+    docs: "https://agentskills.io/specification",
+  },
+  SKL08: {
+    detail: "The Agent Skills spec says the name must match the parent directory name.",
+    docs: "https://agentskills.io/specification",
+  },
+  SKL09: {
+    detail:
+      "Fields outside the Agent Skills spec are vendor extensions. Other agents ignore fields they do not document.",
+    docs: "https://agentskills.io/specification",
+  },
+  EXT01: {
+    detail:
+      "Project commands, subagents, hooks, and prompt files are usually loaded by one agent. Other agents never see them.",
+    docs: "https://code.claude.com/docs/en/sub-agents",
+  },
 };
 
 export function decorateFinding<T extends { id: string; detail?: string; docs?: string }>(finding: T): T {

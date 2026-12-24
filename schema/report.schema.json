@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ramivzn06/agent-parity/blob/main/schema/report.schema.json",
+  "title": "agent-parity JSON report",
+  "type": "object",
+  "required": ["schemaVersion", "version", "root", "label", "score", "summary", "agents", "findings"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "version": { "type": "string" },
+    "root": { "type": "string" },
+    "label": { "type": "string" },
+    "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "badge": { "type": "string" },
+    "summary": {
+      "type": "object",
+      "required": ["errors", "warnings", "infos"],
+      "properties": {
+        "errors": { "type": "integer" },
+        "warnings": { "type": "integer" },
+        "infos": { "type": "integer" }
+      }
+    },
+    "agents": { "type": "object" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "severity", "file", "agents_affected", "message"],
+        "properties": {
+          "id": { "type": "string" },
+          "severity": { "enum": ["error", "warn", "info"] },
+          "file": { "type": "string" },
+          "line": { "type": "integer" },
+          "agents_affected": { "type": "array", "items": { "type": "string" } },
+          "message": { "type": "string" },
+          "detail": { "type": "string" },
+          "docs": { "type": "string" },
+          "helpUri": { "type": "string" }
+        }
+      }
+    }
+  }
+}

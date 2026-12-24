@@ -1,0 +1,117 @@
+{
+  "checked": "2026-12-24",
+  "pages": {
+    "https://code.claude.com/docs/en/memory": {
+      "agent": "claude",
+      "hash": "2ff57070ee8495279940865219bf2b390035b1cb5419072ae59795037b4c1f2b"
+    },
+    "https://code.claude.com/docs/en/skills": {
+      "agent": "claude",
+      "hash": "adbc8687df8143761e56c50cb95e7e945071f05f13872982ac3bc7fac6470f24"
+    },
+    "https://code.claude.com/docs/en/mcp": {
+      "agent": "claude",
+      "hash": "e6ef03205c876a3bb79babedc4022c05550cca0f7bebff1b525c7b0ae39eb3ce"
+    },
+    "https://code.claude.com/docs/en/hooks": {
+      "agent": "claude",
+      "hash": "d01415a536c5b0b5d3a7b37449e2a3ed6a3ebf16a71f2a66dfd9314b119d3165"
+    },
+    "https://code.claude.com/docs/en/sub-agents": {
+      "agent": "claude",
+      "hash": "8cb348e4eb88a1038de90005fab8b86c0ed05449e7edd0fa4d33cca471239a05"
+    },
+    "https://code.claude.com/docs/en/permissions": {
+      "agent": "claude",
+      "hash": "61d730d51d2b14b76038517abcbb45c29d8e6ef23423be1c0c05873bb8b3c99e"
+    },
+    "https://learn.chatgpt.com/docs/agent-configuration/agents-md": {
+      "agent": "codex",
+      "hash": "489fc79bb32141880c854f2f5dea2825c81fb7d9ffd997c2c80c2ea2ec973b8c"
+    },
+    "https://learn.chatgpt.com/docs/build-skills": {
+      "agent": "codex",
+      "hash": "c28dcd8cda2987f1b50903ba8d4ec6c2c93a81be3fc29f549228fcf06f0d194f"
+    },
+    "https://cursor.com/docs/rules": {
+      "agent": "cursor",
+      "hash": "e17ab5b6dd34e0439ba4206fb9806f2b75ebfb4b4705614529839f3086c83faf"
+    },
+    "https://cursor.com/docs/skills": {
+      "agent": "cursor",
+      "hash": "9551827230a5b83d36b5e8d92257335614c39ea966289bad711f4dfbb6b2ad83"
+    },
+    "https://cursor.com/docs/mcp": {
+      "agent": "cursor",
+      "hash": "dc1098ba63641e9e5f2417514168e6f4d09c4d3de52c448f5c5696c7d3a608b4"
+    },
+    "https://cursor.com/docs/hooks": {
+      "agent": "cursor",
+      "hash": "ba774cd8697c672a99021ad08f97c81f1b44d548b594a6ed82004d3693fccdee"
+    },
+    "https://cursor.com/docs/subagents": {
+      "agent": "cursor",
+      "hash": "e91a92edfaa34b6e308b4f63516951dfb5c7970fefedf5291ef86e50ee54331c"
+    },
+    "https://docs.github.com/en/copilot/reference/custom-instructions-support": {
+      "agent": "copilot",
+      "hash": "d95a38e18fc4b56af9f7185203960a37e0ee8da89db99b3bc362843d784a7ed6"
+    },
+    "https://geminicli.com/docs/cli/gemini-md/": {
+      "agent": "gemini",
+      "hash": "4c49ab1bfb7dda994b14fcdde55ea2ac90bc2377d457e3821c27b66cdf8a9314"
+    },
+    "https://geminicli.com/docs/cli/custom-commands/": {
+      "agent": "gemini",
+      "hash": "6bffd604f61dd036d70d95b269d0d1cfd1cf595e61bdb63d5572a553206c044f"
+    },
+    "https://geminicli.com/docs/hooks/": {
+      "agent": "gemini",
+      "hash": "c8607938dffc31ba50710d1f78079fd459587d3a342b873e3f94b369df3b5bea"
+    },
+    "https://opencode.ai/docs/instructions/": {
+      "agent": "opencode",
+      "hash": "0175ac47d8d056f15c01a1da0314d72ff45dd2f99437a61bfc77899faceefecc"
+    },
+    "https://opencode.ai/docs/commands/": {
+      "agent": "opencode",
+      "hash": "81c8abd1b87096c8b7e87070cf57b12b0bcac104c8a0be9600b632f0c2e3cfdd"
+    },
+    "https://docs.devin.ai/cli/extensibility/rules": {
+      "agent": "windsurf",
+      "hash": "ec21a787ee504c03053e49e8b47e9cff63f468c337387f5213ecc42ad5981bfe"
+    },
+    "https://agentskills.io/specification": {
+      "agent": "skills-spec",
+      "hash": "28296818f1c0bbfe7c8eac63a0865e597eecb2e9771c1909d0cdd226ee4ffb48"
+    },
+    "https://docs.cline.bot/customization/cline-rules": {
+      "agent": "cline",
+      "hash": "69aaf382219fa59597a89ffc851b7747d6345b00ce02498e17fce5a74d98e087"
+    },
+    "https://roocodeinc.github.io/Roo-Code/features/custom-instructions/": {
+      "agent": "roo",
+      "hash": "6644d4202c1cac129fbf158d6c31f2b5f36488cb1046f8179bd6353176681753"
+    },
+    "https://kiro.dev/docs/steering/": {
+      "agent": "kiro",
+      "hash": "a459d4d8c84e7db2145f92130385a9cabd808c881b77c3d29ef9675ad33e0e4e"
+    },
+    "https://zed.dev/docs/ai/instructions": {
+      "agent": "zed",
+      "hash": "d01f0d2e3180beb1b05b30590f83c353600f19a2299fc879386539e009dbe879"
+    },
+    "https://junie.jetbrains.com/docs/guidelines-and-memory.html": {
+      "agent": "junie",
+      "hash": "e525c5048ea36da9f2315fc993cf4220da81ed1c98a855a6539a459b53d900a9"
+    },
+    "https://ampcode.com/docs/customize/agents-md": {
+      "agent": "amp",
+      "hash": "2257f3e4494f0b9de31868739b7eb333354a58d2ab04d9da761668f00bb03fc5"
+    },
+    "https://jules.google/docs/": {
+      "agent": "jules",
+      "hash": "7904f5f9dfaa4aaa2f41caf57a676db5f30c1cc8df95a76aa7bec9e7b4570bcb"
+    }
+  }
+}

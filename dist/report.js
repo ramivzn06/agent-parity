@@ -1,10 +1,15 @@
 import { execFileSync } from "node:child_process";
 import path from "node:path";
+import { applyBaseline, applySeverity, filterChanged, loadBaseline, suppressed } from "./adopt.js";
 import { checkInstructions, checkLocal, checkMcp, checkRules, checkSkills } from "./checks.js";
+import { checkExtensions } from "./extensions.js";
+import { detectExtendedAgents, extendedInstructionFiles, isExtendedAgent } from "./extended.js";
 import { checkIgnore } from "./ignore.js";
 import { checkRot } from "./rot.js";
 import { checkSecrets } from "./secrets.js";
+import { checkSkillSpec } from "./skillspec.js";
 import { CHECK_DOCS, decorateFinding } from "./docs.js";
+import { helpUri } from "./rules.js";
 import { ignored } from "./fsutil.js";
 import { claudeBlocksAgents, claudeFile, importsAgents, loadDir, loadedInstructionFiles, sameTarget, } from "./instructions.js";
 import { PROFILES, skillVisibleTo } from "./profiles.js";
@@ -88,11 +93,13 @@ function mcpLabel(scan, agent) {
 function instructionLabel(scan, agent) {
     const info = loadDir(scan.root, ".");
     const geminiNames = scan.geminiContextFiles ?? ["GEMINI.md"];
-    const files = loadedInstructionFiles(agent, info, {
-        claudeAncestor: claudeBlocksAgents(info),
-        geminiNames,
-        codexFallbacks: scan.codexFallbackFilenames,
-    });
+    const files = isExtendedAgent(agent)
+        ? extendedInstructionFiles(scan.root, agent)
+        : loadedInstructionFiles(agent, info, {
+            claudeAncestor: claudeBlocksAgents(info),
+            geminiNames,
+            codexFallbacks: scan.codexFallbackFilenames,
+        });
     if (files.length === 0) {
         const extra = ruleNote(scan, agent);
         return extra ? `✗ none${extra}` : "✗ none";
@@ -128,6 +135,16 @@ function ruleNote(scan, agent) {
             case "gemini":
             case "opencode":
                 return false;
+            case "amp":
+                return rule.kind === "claude-rule";
+            case "zed":
+                return rule.kind === "cursorrules" || rule.kind === "windsurfrules";
+            case "cline":
+            case "roo":
+            case "kiro":
+            case "junie":
+            case "jules":
+                return false;
             default: {
                 const exhaustive = agent;
                 return exhaustive;
@@ -138,7 +155,8 @@ function ruleNote(scan, agent) {
 }
 export function analyze(root, options = {}) {
     const scan = scanRepo(root);
-    const agents = options.agents && options.agents.length > 0 ? options.agents : [...AGENT_IDS];
+    const detected = detectExtendedAgents(root);
+    const agents = options.agents && options.agents.length > 0 ? options.agents : [...AGENT_IDS, ...detected];
     const ignore = options.ignore ?? [];
     let findings = [
         ...checkInstructions(scan),
@@ -149,9 +167,16 @@ export function analyze(root, options = {}) {
         ...checkSecrets(scan),
         ...checkRot(scan, options.instructionTokenBudget ?? 8000, agents),
         ...checkIgnore(scan),
+        ...checkSkillSpec(scan),
+        ...checkExtensions(scan),
     ]
         .map((finding) => decorateFinding(finding))
-        .filter((finding) => !ignored(finding.file, ignore));
+        .map((finding) => ({ ...finding, helpUri: helpUri(finding.id) }))
+        .filter((finding) => !ignored(finding.file, ignore))
+        .filter((finding) => !suppressed(root, finding));
+    findings = applySeverity(findings, options.severity ?? {});
+    if (options.changed)
+        findings = filterChanged(findings, options.changed);
     findings = findings
         .map((finding) => ({
         ...finding,
@@ -160,9 +185,19 @@ export function analyze(root, options = {}) {
         .filter((finding) => finding.agents_affected.length > 0 ||
         finding.id === "LOC01" ||
         finding.id === "SKL04" ||
+        finding.id === "SKL06" ||
+        finding.id === "SKL07" ||
+        finding.id === "SKL08" ||
+        finding.id === "SKL09" ||
         finding.id === "INS11" ||
         finding.id === "MCP03")
         .sort((a, b) => severityRank(a.severity) - severityRank(b.severity) || a.id.localeCompare(b.id));
+    let baselineHidden = 0;
+    if (options.baseline !== false) {
+        const applied = applyBaseline(findings, loadBaseline(root));
+        findings = applied.kept;
+        baselineHidden = applied.hidden;
+    }
     const columns = {};
     for (const agent of agents) {
         const counts = skillCounts(scan, agent);
@@ -191,10 +226,13 @@ export function analyze(root, options = {}) {
                 out.detail = finding.detail;
             if (finding.docs)
                 out.docs = finding.docs;
+            if (finding.helpUri)
+                out.helpUri = finding.helpUri;
             return out;
         }),
         root,
         label: gitLabel(root),
+        ...(baselineHidden > 0 ? { baselineHidden } : {}),
     };
     return { report, scan };
 }
@@ -232,6 +270,8 @@ export function formatText(report) {
             lines.push(`         ${finding.detail}`);
         if (finding.docs)
             lines.push(`         docs: ${finding.docs}`);
+        if (finding.helpUri)
+            lines.push(`         rule: ${finding.helpUri}`);
         if (finding.fix && finding.fix.kind === "symlink" && finding.fix.path && finding.fix.target) {
             lines.push(`         fix: ln -s ${finding.fix.target} ${finding.fix.path}   (--fix --dry-run to preview)`);
         }
@@ -267,6 +307,7 @@ export function formatJson(report) {
     const warnings = report.findings.filter((finding) => finding.severity === "warn").length;
     const infos = report.findings.filter((finding) => finding.severity === "info").length;
     return `${JSON.stringify({
+        schemaVersion: 1,
         version: "1.2.0",
         root: report.root,
         label: report.label,
@@ -283,6 +324,7 @@ export function formatJson(report) {
             message: finding.message,
             detail: finding.detail,
             docs: finding.docs,
+            helpUri: finding.helpUri,
             fix: finding.fix
                 ? {
                     kind: finding.fix.kind,
@@ -351,18 +393,27 @@ function manualFixHint(id) {
             return "put shared instructions in AGENTS.md; keep Windsurf-only rules in .devin/rules";
         case "CLR01":
             return "keep Claude-only rules here, and put shared instructions in AGENTS.md or CLAUDE.md";
+        case "SKL06":
+            return "add a valid name to the SKILL.md frontmatter";
+        case "SKL07":
+            return "add a description of at most 1024 characters";
+        case "SKL08":
+            return "rename the folder or the name field so they match";
+        case "SKL09":
+            return "keep vendor fields only when every agent that loads the skill documents them";
+        case "EXT01":
+            return "copy the command, subagent, or hook into each agent directory that should load it";
         default:
             return "see the check page for the exact change";
     }
 }
-const DOCS_BASE = "https://github.com/ramivzn06/agent-parity/blob/main/docs/checks";
 export function formatSarif(report) {
     const rules = Object.entries(CHECK_DOCS).map(([id, meta]) => ({
         id,
         name: id,
         shortDescription: { text: meta.detail },
         fullDescription: { text: meta.detail },
-        helpUri: `${DOCS_BASE}/${id}.md`,
+        helpUri: helpUri(id),
         help: { text: meta.detail },
         defaultConfiguration: { level: "warning" },
     }));

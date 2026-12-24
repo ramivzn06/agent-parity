@@ -2,6 +2,8 @@ import path from "node:path";
 import { markdownImports } from "./parse.js";
 import { claudeBlocksAgents, claudeFile, loadDir, loadedInstructionFiles, sameTarget } from "./instructions.js";
 import { ignoreSummary } from "./ignore.js";
+import { discoverExtensions } from "./extensions.js";
+import { extendedInstructionFiles, isExtendedAgent } from "./extended.js";
 import { PROFILES, skillVisibleTo } from "./profiles.js";
 import { scanRepo } from "./scan.js";
 import type { AgentId, ScanResult } from "./types.js";
@@ -27,6 +29,7 @@ export interface ExplainAgent {
   bytes: number;
   tokens: number;
   docs: string;
+  extensions: string[];
 }
 
 export interface ExplainReport {
@@ -111,6 +114,16 @@ function rulesFor(scan: ScanResult, agent: AgentId, root: string): ExplainFile[]
         case "gemini":
         case "opencode":
           return false;
+        case "cline":
+        case "kiro":
+        case "amp":
+          return agent === "amp" && rule.kind === "claude-rule";
+        case "zed":
+          return rule.kind === "cursorrules" || rule.kind === "windsurfrules";
+        case "roo":
+        case "junie":
+        case "jules":
+          return false;
         default: {
           const exhaustive: never = agent;
           return exhaustive;
@@ -183,6 +196,13 @@ function ignoredFor(
     }
     case "copilot":
     case "windsurf":
+    case "cline":
+    case "roo":
+    case "kiro":
+    case "zed":
+    case "junie":
+    case "amp":
+    case "jules":
       break;
     default: {
       const exhaustive: never = agent;
@@ -207,11 +227,15 @@ export function explainReport(root: string, target: string, agents: AgentId[] = 
     let budget = agent === "codex" ? scan.codexDocMaxBytes : Number.POSITIVE_INFINITY;
     for (const current of chain) {
       const info = loadDir(root, current);
-      const files = loadedInstructionFiles(agent, info, {
-        claudeAncestor: blocked,
-        geminiNames: scan.geminiContextFiles ?? ["GEMINI.md"],
-        codexFallbacks: scan.codexFallbackFilenames,
-      });
+      const files = isExtendedAgent(agent)
+        ? current === "."
+          ? extendedInstructionFiles(root, agent)
+          : []
+        : loadedInstructionFiles(agent, info, {
+            claudeAncestor: blocked,
+            geminiNames: scan.geminiContextFiles ?? ["GEMINI.md"],
+            codexFallbacks: scan.codexFallbackFilenames,
+          });
       for (const file of files) {
         if (seen.has(file)) continue;
         seen.add(file);
@@ -270,6 +294,9 @@ export function explainReport(root: string, target: string, agents: AgentId[] = 
       bytes,
       tokens: estimateTokens(bytes),
       docs: PROFILES[agent].docs[0] ?? "",
+      extensions: discoverExtensions(root)
+        .filter((item) => item.agents.includes(agent))
+        .map((item) => `${item.kind}: ${item.rel}`),
     });
   }
   return { dir, agents: result };
@@ -314,6 +341,7 @@ export function formatExplain(report: ExplainReport): string {
       }
     }
     lines.push(`  ignore: ${agent.ignore}`);
+    lines.push(`  extensions: ${agent.extensions.length ? agent.extensions.join(", ") : "(none)"}`);
     lines.push(`  context: ${agent.bytes} B · ≈${agent.tokens} tokens`);
     lines.push(`  docs: ${agent.docs}`);
     lines.push("");

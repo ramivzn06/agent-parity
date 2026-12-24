@@ -9,15 +9,22 @@ import { applyFixes, renderFixDiffs } from "./fix.js";
 import { applyInit, planInit, renderInit } from "./init.js";
 import { applyMcpSync, parseFromAgent, planMcpSync, renderMcpSync } from "./mcp.js";
 import { runMcpServer } from "./mcp-server.js";
+import { changedFiles, writeBaseline } from "./adopt.js";
 import { analyze, formatBadge, formatJson, formatSarif, formatText, shouldFail } from "./report.js";
+import { formatGithub, formatJunit, formatMarkdown } from "./reporters.js";
+import { formatRules } from "./rules.js";
 import { scanRepo } from "./scan.js";
+import { explainPath, formatWhy } from "./why.js";
 import type { AgentId, FailOn } from "./types.js";
-import { AGENT_IDS } from "./types.js";
+import { AGENT_IDS, ALL_AGENT_IDS } from "./types.js";
 
 interface Args {
-  command: "diagnose" | "explain" | "init" | "sync" | "mcp" | "help" | "version";
+  command: "diagnose" | "explain" | "init" | "sync" | "mcp" | "why" | "rules" | "help" | "version";
   target: string;
   explainDir: string | null;
+  whyPath: string | null;
+  ruleId: string | null;
+  whyAgent: AgentId | null;
   json: boolean;
   sarif: boolean;
   badge: boolean;
@@ -31,6 +38,12 @@ interface Args {
   agents: AgentId[] | null;
   failOn: FailOn | null;
   ignore: string[];
+  github: boolean;
+  junit: boolean;
+  markdown: boolean;
+  updateBaseline: boolean;
+  changed: string | null;
+  noBaseline: boolean;
 }
 
 function parseAgents(value: string): AgentId[] {
@@ -39,9 +52,10 @@ function parseAgents(value: string): AgentId[] {
     .map((item) => item.trim())
     .filter(Boolean);
   if (names.length === 0) throw new Error("Invalid --agents: provide at least one agent id");
-  const unknown = names.filter((item) => !(AGENT_IDS as readonly string[]).includes(item));
+  if (names.length === 1 && names[0] === "all") return [...ALL_AGENT_IDS];
+  const unknown = names.filter((item) => !(ALL_AGENT_IDS as readonly string[]).includes(item));
   if (unknown.length > 0) {
-    throw new Error(`Unknown --agents value ${unknown.join(", ")}. Use: ${AGENT_IDS.join(",")}`);
+    throw new Error(`Unknown --agents value ${unknown.join(", ")}. Use: ${ALL_AGENT_IDS.join(",")},all`);
   }
   return names as AgentId[];
 }
@@ -51,6 +65,9 @@ export function parseArgs(argv: string[]): Args {
     command: "diagnose",
     target: ".",
     explainDir: null,
+    whyPath: null,
+    ruleId: null,
+    whyAgent: null,
     json: false,
     sarif: false,
     badge: false,
@@ -64,6 +81,12 @@ export function parseArgs(argv: string[]): Args {
     agents: null,
     failOn: null,
     ignore: [],
+    github: false,
+    junit: false,
+    markdown: false,
+    updateBaseline: false,
+    changed: null,
+    noBaseline: false,
   };
   const rest: string[] = [];
   for (let i = 0; i < argv.length; i++) {
@@ -91,9 +114,35 @@ export function parseArgs(argv: string[]): Args {
     else if (token.startsWith("--fail-on=")) args.failOn = parseFailOn(token.slice("--fail-on=".length));
     else if (token === "--ignore") args.ignore.push(argv[++i] ?? "");
     else if (token.startsWith("--ignore=")) args.ignore.push(token.slice("--ignore=".length));
-    else if (token === "explain") {
+    else if (token === "--github") args.github = true;
+    else if (token === "--junit") args.junit = true;
+    else if (token === "--markdown") args.markdown = true;
+    else if (token === "--update-baseline") args.updateBaseline = true;
+    else if (token === "--no-baseline") args.noBaseline = true;
+    else if (token === "--changed") {
+      const next = argv[i + 1];
+      if (next && !next.startsWith("-")) {
+        args.changed = next;
+        i++;
+      } else args.changed = "HEAD";
+    } else if (token.startsWith("--changed=")) args.changed = token.slice("--changed=".length);
+    else if (token === "--agent") {
+      const value = argv[++i] ?? "";
+      if (!(ALL_AGENT_IDS as readonly string[]).includes(value)) throw new Error(`Unknown --agent ${value}`);
+      args.whyAgent = value as AgentId;
+    } else if (token === "explain") {
       args.command = "explain";
       args.explainDir = argv[++i] ?? ".";
+    } else if (token === "why") {
+      args.command = "why";
+      args.whyPath = argv[++i] ?? "";
+    } else if (token === "rules") {
+      args.command = "rules";
+      const next = argv[i + 1];
+      if (next && !next.startsWith("-")) {
+        args.ruleId = next;
+        i++;
+      }
     } else if (token === "init" || token === "sync" || token === "mcp") {
       args.command = token;
     } else if (token.startsWith("-")) {
@@ -138,10 +187,13 @@ Usage:
   agent-parity init [path] [--write]
   agent-parity sync [path] [--write] [--mcp --from <agent>]
   agent-parity mcp [path]
+  agent-parity why <path> [--agent <id>]
+  agent-parity rules [CODE]
 
 The default command only reads the repository. It prints a matrix of what
 Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, and Windsurf
-load, then one finding per visibility gap.
+load, then one finding per visibility gap. Extended agents join the matrix
+when their project files are present, or when --agents all is set.
 
 init and sync are dry-run by default. They write only with --write.
 mcp starts a read-only stdio MCP server.
@@ -158,9 +210,15 @@ Options:
                       command, args, and URL only. Never copies env or headers
   --yes               Apply fixes without prompting. Required when stdin is not a TTY
   --write             Apply init or sync. Without it, those commands only print the plan
-  --agents <list>     Comma-separated: claude,codex,cursor,copilot,gemini,opencode,windsurf
+  --agents <list>     Comma-separated: claude,codex,cursor,copilot,gemini,opencode,windsurf, or all
   --fail-on <level>   error (default), warn, or none
   --ignore <glob>     Ignore findings whose file matches. Repeatable. Accepts \\ or /
+  --changed [ref]     Keep findings for files changed versus a git ref. Default HEAD
+  --update-baseline   Write .agent-parity-baseline.json from the current findings
+  --no-baseline       Report baseline findings instead of hiding them
+  --github            GitHub Actions annotation lines
+  --junit             JUnit XML
+  --markdown          Markdown summary
   --no-color          Disable colour. Colour is also off when stdout is not a TTY or NO_COLOR is set
   --version           Print the version
   --help              Show this help
@@ -179,6 +237,9 @@ Examples:
   agent-parity --fix --dry-run
   agent-parity --badge
   agent-parity --json --ignore "fixtures/**"
+  agent-parity why CLAUDE.md --agent claude
+  agent-parity rules INS02
+  agent-parity --changed origin/main --fail-on warn
 
 Paths may use Windows or POSIX separators. Reported file paths use /.
 Optional config: agent-parity.config.json
@@ -202,6 +263,16 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
   if (args.command === "version") {
     process.stdout.write("1.2.0\n");
     return 0;
+  }
+  if (args.command === "rules") {
+    try {
+      process.stdout.write(formatRules(args.ruleId ?? undefined));
+      return 0;
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      process.stderr.write(`${message}\n`);
+      return 2;
+    }
   }
 
   let root = path.resolve(args.target);
@@ -239,6 +310,17 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
   const agents = args.agents ?? config.agents;
   const ignore = [...(config.ignore ?? []), ...args.ignore.filter(Boolean)];
   const selected = agents ?? [...AGENT_IDS];
+
+  if (args.command === "why") {
+    if (!args.whyPath) {
+      process.stderr.write("why requires a path\n");
+      return 2;
+    }
+    const answers = explainPath(root, args.whyPath, args.whyAgent ? [args.whyAgent] : selected);
+    if (args.json) process.stdout.write(`${JSON.stringify({ schemaVersion: 1, answers }, null, 2)}\n`);
+    else process.stdout.write(formatWhy(answers));
+    return 0;
+  }
 
   if (args.command === "explain") {
     try {
@@ -281,12 +363,25 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
     }
   }
 
+  let changed: Set<string> | undefined;
+  if (args.changed) {
+    const files = changedFiles(root, args.changed);
+    if (!files) {
+      process.stderr.write(`Could not list files changed versus ${args.changed}\n`);
+      return 2;
+    }
+    changed = files;
+  }
+
   let report;
   try {
     ({ report } = analyze(root, {
       ...(agents ? { agents } : {}),
       ignore,
       ...(config.instructionTokenBudget ? { instructionTokenBudget: config.instructionTokenBudget } : {}),
+      ...(config.severity ? { severity: config.severity } : {}),
+      baseline: !args.noBaseline && !args.updateBaseline,
+      ...(changed ? { changed } : {}),
     }));
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
@@ -329,9 +424,18 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
     }
   }
 
+  if (args.updateBaseline) {
+    writeBaseline(root, report.findings);
+    process.stdout.write(`Wrote .agent-parity-baseline.json with ${report.findings.length} finding(s).\n`);
+    return 0;
+  }
+
   if (args.badge) process.stdout.write(formatBadge(report));
   else if (args.sarif) process.stdout.write(formatSarif(report));
   else if (args.json) process.stdout.write(formatJson(report));
+  else if (args.github) process.stdout.write(formatGithub(report));
+  else if (args.junit) process.stdout.write(formatJunit(report));
+  else if (args.markdown) process.stdout.write(formatMarkdown(report));
   else process.stdout.write(formatText(report));
 
   const failOn = args.failOn ?? config.failOn ?? "error";

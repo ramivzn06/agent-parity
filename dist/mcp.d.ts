@@ -1,8 +1,8 @@
 import type { AgentId, McpServerPublic, McpSource, ScanResult } from "./types.js";
-export declare const MCP_DEST: Record<AgentId, {
+export declare const MCP_DEST: Partial<Record<AgentId, {
     file: string;
     kind: "mcpServers" | "vscode" | "opencode" | "toml" | "gemini";
-}>;
+}>>;
 export declare function endpointKey(server: McpServerPublic): string;
 export declare function sourceForAgent(scan: ScanResult, agent: AgentId): McpSource | undefined;
 export declare function detailsByName(source: McpSource | undefined): Map<string, McpServerPublic>;

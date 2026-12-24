@@ -1,0 +1,64 @@
+name: Docs drift
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Compare official doc hashes
+        id: drift
+        run: node scripts/docs-drift.mjs > drift.json || true
+      - name: Open or update the drift issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const report = JSON.parse(fs.readFileSync("drift.json", "utf8"));
+            if (!report.changed?.length) {
+              console.log("No doc drift.");
+              process.exit(0);
+            }
+            const body = [
+              "Official agent docs changed. Re-verify the loading rules for these pages.",
+              "",
+              ...report.changed.map((item) => `- ${item.agent}: ${item.url}${item.error ? ` (${item.error})` : ""}`),
+              "",
+              "Rules that cite these pages are listed in docs/rules and src/profiles.ts.",
+            ].join("\n");
+            const title = "Docs drift: re-verify agent loading rules";
+            const headers = {
+              Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+              Accept: "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+            };
+            const repo = process.env.GITHUB_REPOSITORY;
+            const list = await fetch(`https://api.github.com/repos/${repo}/issues?state=open&per_page=50`, { headers });
+            const issues = await list.json();
+            const existing = Array.isArray(issues) ? issues.find((issue) => issue.title === title) : null;
+            if (existing) {
+              await fetch(`https://api.github.com/repos/${repo}/issues/${existing.number}`, {
+                method: "PATCH",
+                headers: { ...headers, "Content-Type": "application/json" },
+                body: JSON.stringify({ body }),
+              });
+            } else {
+              await fetch(`https://api.github.com/repos/${repo}/issues`, {
+                method: "POST",
+                headers: { ...headers, "Content-Type": "application/json" },
+                body: JSON.stringify({ title, body }),
+              });
+            }
+          '
