@@ -1,0 +1,41 @@
+name: Release prep (temporary)
+
+# Temporary workflow, only on the release-1.3.0-prep branch.
+# Creates the "Release 1.3.0" commit on main with git, so that dist/cli.js
+# keeps mode 100755 (the contents API drops the executable bit).
+# The tree used is the parent commit of this branch, which is the verified
+# release tree without this workflow file.
+on:
+  push:
+    branches: [release-1.3.0-prep]
+
+permissions:
+  contents: write
+
+jobs:
+  land:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release-1.3.0-prep
+          fetch-depth: 0
+      - name: Create Release 1.3.0 on main
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          BASE=$(git rev-parse origin/main)
+          echo "main is $BASE"
+          if [ "$BASE" != "6c43962169f67a954f985563b72a4f59e3db56c3" ]; then
+            echo "main moved; refusing."
+            exit 1
+          fi
+          TREE=$(git rev-parse 'HEAD^^{tree}')
+          echo "release tree $TREE"
+          if [ "$TREE" != "beb1b1297674e3ee73ff3bf392bf5ca4fcf3bdd6" ]; then
+            echo "unexpected tree; refusing."
+            exit 1
+          fi
+          NEW=$(git -c user.name="ramivzn06" -c user.email="76203498+ramivzn06@users.noreply.github.com" commit-tree "$TREE" -p "$BASE" -m "Release 1.3.0")
+          echo "new commit $NEW"
+          git push origin "$NEW:refs/heads/main"
