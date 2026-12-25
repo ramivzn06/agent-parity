@@ -74,7 +74,7 @@ export function handleMcpMessage(message, root) {
             result: {
                 protocolVersion: "2024-11-05",
                 capabilities: { tools: {} },
-                serverInfo: { name: "agent-parity", version: "1.2.0" },
+                serverInfo: { name: "agent-parity", version: "1.3.0" },
             },
         };
     }
