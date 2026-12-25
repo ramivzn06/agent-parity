@@ -2,7 +2,7 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.3.0 - 2026-12-25
 
 - Add `agent-parity why <path>` to say whether an agent loads a file, with the rule, the official doc, and the fix.
 - Add a provenance page for every finding code under `docs/rules/`, a `rules` command, and `helpUri` on JSON and SARIF findings.
