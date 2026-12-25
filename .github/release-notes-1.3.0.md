@@ -1,0 +1,18 @@
+- Add `agent-parity why <path>` to say whether an agent loads a file, with the rule, the official doc, and the fix.
+- Add a provenance page for every finding code under `docs/rules/`, a `rules` command, and `helpUri` on JSON and SARIF findings.
+- Add a weekly docs-drift workflow that hashes the official doc pages and opens or updates a GitHub issue when a page changes.
+- Add config severity overrides, inline suppressions, a baseline file, and `--changed` for monorepos.
+- Export `check` and `explain`, publish a JSON Schema with `schemaVersion`, and add GitHub, JUnit, and markdown reporters.
+- Validate skill frontmatter against the Agent Skills spec (SKL06–SKL09).
+- Detect project commands, subagents, hooks, and prompt files (EXT01) and show them in `explain`.
+- Include Cline, Roo Code, Kiro, Zed, Junie, Amp, and Jules when their project files are present or `--agents all` is set. Aider is omitted because it does not auto-load a project instruction file.
+- Detect hardcoded MCP secrets (MCP03) and unsupported environment interpolation (MCP04). Secret values are masked.
+- Warn when instruction files cite missing paths or package scripts (INS11), and when loaded instruction context exceeds a token budget (INS12). Codex truncation names the file and the overflow bytes.
+- Compare ignore coverage across agents (IGN01, IGN02) and show that coverage in `explain`.
+- Add a read-only stdio MCP server, `agent-parity mcp`, with `check_parity`, `explain_context`, and `preview_fix`.
+- Document verified loading-rule updates: Copilot CLI reads `.github/mcp.json` and not `.vscode/mcp.json`; Claude Code `AGENTS.md` caveats; Copilot `REVIEW.md`; OpenCode `instructions`; Gemini CLI just-in-time nested `GEMINI.md`.
+- Compare MCP command, args, and URL across client configs (MCP02). `sync --mcp --from <agent>` adds missing servers and never copies env values, headers, or other secrets.
+- Expand `explain` into a per-agent load order with byte size, a rough token estimate, imported files, and files that are shadowed or ignored.
+- Add `init` and `sync`. Both are dry-run by default. `--write` creates `AGENTS.md` when needed and wires Claude Code and Gemini CLI with `@AGENTS.md`.
+- Print a markdown badge with `--badge`, include the badge in JSON, and let the GitHub Action comment a score summary on pull requests.
+

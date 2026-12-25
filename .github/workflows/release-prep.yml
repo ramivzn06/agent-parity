@@ -1,10 +1,8 @@
 name: Release prep (temporary)
 
 # Temporary workflow, only on the release-1.3.0-prep branch.
-# Creates the "Release 1.3.0" commit on main with git, so that dist/cli.js
-# keeps mode 100755 (the contents API drops the executable bit).
-# The tree used is the parent commit of this branch, which is the verified
-# release tree without this workflow file.
+# Creates the annotated tag v1.3.0 on the release commit, moves the floating
+# annotated tag v1 to it, and creates the GitHub release v1.3.0 (latest).
 on:
   push:
     branches: [release-1.3.0-prep]
@@ -13,29 +11,26 @@ permissions:
   contents: write
 
 jobs:
-  land:
+  tag:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: release-1.3.0-prep
           fetch-depth: 0
-      - name: Create Release 1.3.0 on main
+      - name: Tag and release 1.3.0
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git fetch origin main
-          BASE=$(git rev-parse origin/main)
-          echo "main is $BASE"
-          if [ "$BASE" != "6c43962169f67a954f985563b72a4f59e3db56c3" ]; then
-            echo "main moved; refusing."
-            exit 1
-          fi
-          TREE=$(git rev-parse 'HEAD^^{tree}')
-          echo "release tree $TREE"
-          if [ "$TREE" != "beb1b1297674e3ee73ff3bf392bf5ca4fcf3bdd6" ]; then
-            echo "unexpected tree; refusing."
-            exit 1
-          fi
-          NEW=$(git -c user.name="ramivzn06" -c user.email="76203498+ramivzn06@users.noreply.github.com" commit-tree "$TREE" -p "$BASE" -m "Release 1.3.0")
-          echo "new commit $NEW"
-          git push origin "$NEW:refs/heads/main"
+          REL=6e1c0061cff83d83461a778c5bcb622c2b00ac8c
+          git fetch origin main --tags
+          if [ "$(git rev-parse origin/main)" != "$REL" ]; then echo "main moved; refusing"; exit 1; fi
+          if git rev-parse -q --verify refs/tags/v1.3.0 >/dev/null; then echo "v1.3.0 already exists; refusing"; exit 1; fi
+          export GIT_COMMITTER_NAME="ramivzn06" GIT_COMMITTER_EMAIL="76203498+ramivzn06@users.noreply.github.com"
+          git tag -a v1.3.0 "$REL" -m "agent-parity 1.3.0"
+          git tag -f -a v1 "$REL" -m "agent-parity v1"
+          git push origin refs/tags/v1.3.0
+          git push --force origin refs/tags/v1
+          gh release create v1.3.0 --repo ramivzn06/agent-parity --verify-tag --title "v1.3.0" --notes-file .github/release-notes-1.3.0.md --latest
+          git ls-remote origin 'refs/tags/*'
