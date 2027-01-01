@@ -28,10 +28,10 @@ header{gap:12px;flex-wrap:wrap}header>a:last-child{font-size:14px}.langs{display
 <pre>npx agent-parity --json --fail-on none &gt; report.json</pre>
 <p>Go to <b>Overview → Open report</b> and select <code>report.json</code> (up to 2 MiB). The file stays in your browser. Keep it out of Git because it may contain private paths. Review the findings and return to the sample project. Experiments still run on the demo tasks.</p>
 <h2 id="local">04 · Set up a test project</h2>
-<p>For the rest of the tutorial, use a fresh directory and the GitHub preview. Run the blocks in order in Bash or Zsh. Check that the CLI prints <code>4.0.0-rc.4</code>.</p>
+<p>For the rest of the tutorial, use a fresh directory and the GitHub preview. Run the blocks in order in Bash or Zsh. Check that the CLI prints <code>4.0.0-rc.5</code>.</p>
 <pre>mkdir parity-lab &amp;&amp; cd parity-lab
 npm init -y
-npm install --save-dev --ignore-scripts https://github.com/ramivzn06/agent-parity/releases/download/v4.0.0-rc.4/agent-parity-4.0.0-rc.4.tgz
+npm install --save-dev --ignore-scripts https://github.com/ramivzn06/agent-parity/releases/download/v4.0.0-rc.5/agent-parity-4.0.0-rc.5.tgz
 npx agent-parity --version</pre>
 <p>Create a TypeScript file and the two instruction files.</p>
 <pre>node -e "const fs=require('node:fs');fs.mkdirSync('src');fs.writeFileSync('src/login.ts','export {}');fs.writeFileSync('AGENTS.md','Use pnpm.\nUse snake_case for variable names.\n');fs.writeFileSync('CLAUDE.md','See AGENTS.md\n')"
@@ -78,8 +78,11 @@ npx agent-parity history --export &gt; runs.jsonl</pre>
 npx agent-parity standard
 npx agent-parity arena --standard agent-parity.yaml</pre>
 <p>Missing a threshold can produce exit code 1 even when the calculation completes normally. Compare results from the same suite with the same number of trials.</p>
-<p><code>npx agent-parity session</code> runs supported clients installed on your machine against synthetic projects. Its observations apply only to those test sessions. In the browser, <b>Optimize rules</b> suggests alternative wording. To measure its effect using your own local server, follow the <a href="https://github.com/ramivzn06/agent-parity/blob/v4.0.0-rc.4/docs/optimize.md">evaluation guide</a>. Run only adapters you trust.</p>
+<p><code>npx agent-parity session</code> runs supported clients installed on your machine against synthetic projects. Its observations apply only to those test sessions. In the browser, <b>Optimize rules</b> suggests alternative wording. To measure its effect using your own local server, follow the <a href="https://github.com/ramivzn06/agent-parity/blob/v4.0.0-rc.5/docs/optimize.md">evaluation guide</a>. Run only adapters you trust.</p>
 <p><a href="../styles.html?lang=en">Compare instruction styles</a> · Two local models, three styles and six tasks. Qwen2.5-Coder 1.5B solved all six on the first attempt with the direct prompt. Replay the evidence offline with <code>node public-arena/verify.mjs</code>.</p>
+<p><a href="https://ramivzn06.github.io/agent-parity/dev100/?lang=en">Dev100 · Compare models on 100 JavaScript tasks</a></p><p>Select a model, filter for different outcomes by style and expand a task to inspect all three answers. For costs and unrelated edits on a local Arena run, use these commands in the scratch project.</p>
+<pre>npx agent-parity arena --json &gt; run.json
+npx agent-parity history --reliability run.json</pre>
 <h2 id="help">Troubleshooting</h2>
 <details><summary>Studio rejects my file</summary>Use the JSON scan report with schema version 1, up to 1,000 findings and up to 32 agents. SARIF and JSONL exports have a different structure. For a large repository, scan a subproject and account for the different root directory.</details>
 <details><summary>The CLI does not recognize studio</summary>In parity-lab, check the installed version with <code>./node_modules/.bin/agent-parity --version</code>. If needed, repeat the installation in step 04.</details>

@@ -61,7 +61,7 @@ function collect(input) {
     }
     if (agents.size > 8 || run.rows.length !== agents.size * suite.length * n)
         throw Error("Incomplete Arena run. Include every task and trial.");
-    return { groups, standard, n };
+    return { groups, standard, n, rows: run.rows, agents };
 }
 export function compareRuns(base, candidate) {
     const a = collect(base), b = collect(candidate);
@@ -107,6 +107,83 @@ export function formatDiff(d) {
             " · " +
             d.unchanged +
             " unchanged",
+    ].join("\n");
+}
+// A missing cost or unknown test signal is not proof of zero cost or skipped tests.
+export function reliability(input) {
+    const { rows, agents, n, standard } = collect(input);
+    const results = [...agents].sort().map((agent) => {
+        const trials = rows.filter((row) => row.agent === agent);
+        const count = (predicate) => trials.filter(predicate).length;
+        let costUsd = 0;
+        let unrelated = 0;
+        for (const row of trials) {
+            if (row.costUsd == null)
+                costUsd = null;
+            else {
+                if (!Number.isFinite(row.costUsd) || row.costUsd < 0 || row.costUsd > 2e9)
+                    throw Error("Invalid trial cost.");
+                if (costUsd !== null)
+                    costUsd += row.costUsd;
+            }
+            unrelated += row.unrelated;
+            if (!Number.isSafeInteger(unrelated))
+                throw Error("Invalid unrelated edit count.");
+        }
+        return {
+            agent,
+            total: trials.length,
+            passed: count((r) => r.passed),
+            followed: count((r) => r.followed),
+            apiPreserved: count((r) => r.apiPreserved),
+            unrelated,
+            trialsWithUnrelatedEdits: count((r) => r.unrelated > 0),
+            testsBeforeCompletion: {
+                yes: count((r) => r.testsBeforeCompletion === true),
+                no: count((r) => r.testsBeforeCompletion === false),
+                unknown: count((r) => r.testsBeforeCompletion === null),
+            },
+            costUsd,
+            reliable: count((r) => r.passed &&
+                r.followed &&
+                r.apiPreserved &&
+                r.unrelated === 0 &&
+                (!standard || violations(r, standard).length === 0)),
+        };
+    });
+    return { schemaVersion: 1, suite: arenaSuite, repetitions: n, standard, agents: results };
+}
+export function formatReliability(report) {
+    return [
+        "Arena reliability · " +
+            report.suite +
+            " · " +
+            (report.standard ? "standard v1 applied" : "no additional policies"),
+        ...report.agents.flatMap((agent) => {
+            const ratio = (value) => value + "/" + agent.total;
+            const tests = agent.testsBeforeCompletion;
+            return [
+                agent.agent + " · reliable " + ratio(agent.reliable),
+                "  Passed " +
+                    ratio(agent.passed) +
+                    " · instructions followed " +
+                    ratio(agent.followed) +
+                    " · API preserved " +
+                    ratio(agent.apiPreserved),
+                "  Unrelated edits " +
+                    agent.unrelated +
+                    " across " +
+                    ratio(agent.trialsWithUnrelatedEdits) +
+                    " trials · cost " +
+                    (agent.costUsd === null ? "unknown" : "USD " + agent.costUsd),
+                "  Tests before completion · yes " +
+                    ratio(tests.yes) +
+                    " · no " +
+                    ratio(tests.no) +
+                    " · unknown " +
+                    ratio(tests.unknown),
+            ];
+        }),
     ].join("\n");
 }
 //# sourceMappingURL=arena-diff.js.map

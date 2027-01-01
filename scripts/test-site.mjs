@@ -23,7 +23,7 @@ changeDemo();
 assert.equal(snapshot().score, 80);
 console.log("Studio sample, export data and report handling passed");
 const commands = (file) => [...read(file).matchAll(/<pre>([\s\S]*?)<\/pre>/g)].map((m) => m[1]);
-assert.equal(commands("tutorial.html").length, 14);
+assert.equal(commands("tutorial.html").length, 15);
 assert.deepEqual(commands("tutorial.html"), commands("tutorial-en.html"));
 assert.match(read("tutorial-en.html"), /lang="en"/);
 assert.match(read("tutorial.html"), /lang="fr"/);
