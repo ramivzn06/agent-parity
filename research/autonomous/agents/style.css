@@ -1,0 +1,173 @@
+:focus-visible {
+  outline: 3px solid #0064d5;
+  outline-offset: 2px;
+}
+header select,
+button {
+  min-height: 44px;
+}
+nav a,
+.actions a,
+td a,
+#raw {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+#ticket {
+  font-size: 17px;
+  margin: 12px 0 2px;
+}
+#context {
+  font-size: 14px;
+  color: #48556a;
+}
+#context code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #eff3f8;
+  color: #284469;
+}
+section {
+  margin: 25px 0;
+}
+h2 {
+  margin: 0;
+}
+#board .box {
+  margin-top: 6px;
+}
+#board p,
+#limits {
+  max-width: 95ch;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.cell-label {
+  display: none;
+}
+td {
+  vertical-align: middle;
+}
+td strong,
+td small {
+  display: block;
+}
+td small {
+  color: #50596a;
+  max-width: 24ch;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  margin-top: 3px;
+}
+th:first-child,
+td:first-child {
+  text-align: center;
+}
+td:first-child {
+  font-weight: 600;
+  color: #52617a;
+}
+.badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #eef1f6;
+  color: #465569;
+}
+.passed {
+  background: #e2f6ec;
+  color: #006243;
+}
+.failed {
+  background: #fff0e9;
+  color: #9e3710;
+}
+progress {
+  display: block;
+  width: 90px;
+  max-width: 100%;
+  height: 8px;
+  accent-color: #006cce;
+  margin-top: 4px;
+}
+footer {
+  padding-top: 18px;
+  border-top: 1px solid #dfe3ea;
+}
+@media (max-width: 930px) {
+  .box {
+    overflow: visible;
+  }
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+    padding: 14px;
+    border-bottom: 1px solid #dce1e8;
+  }
+  tr:last-child {
+    border-bottom: 0;
+  }
+  td {
+    border: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+  }
+  td:first-child {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+    font-size: 14px;
+  }
+  td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  td:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  td small {
+    max-width: none;
+  }
+  td:nth-child(3) small {
+    display: inline;
+  }
+  td:nth-child(3) .badge {
+    margin-right: 8px;
+  }
+  .cell-label {
+    display: block;
+    color: #52617a;
+    font-size: 13px;
+  }
+  td:first-child .cell-label {
+    display: inline;
+  }
+  td:last-child {
+    align-self: end;
+  }
+  #context,
+  footer.actions {
+    gap: 4px 12px;
+  }
+  #ticket {
+    font-size: 16px;
+  }
+}

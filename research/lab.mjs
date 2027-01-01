@@ -51,6 +51,8 @@ function home() {
     "<h1>Dev1000</h1><p>" +
     link("./autonomous/?lang=" + lang, "Autonomous Arena") +
     " · " +
+    link("./autonomous/agents/?lang=" + lang, t("Classement des CLI", "CLI leaderboard")) +
+    " · " +
     link("./work/?lang=" + lang, t("Voir Qwen corriger un bug de clsx", "Watch Qwen fix a clsx bug")) +
     "</p><p>" +
     t(
@@ -152,6 +154,8 @@ function repos() {
   return (
     "<h1>Real Repo Arena</h1><p>" +
     link("./autonomous/?lang=" + lang, "Autonomous Arena") +
+    " · " +
+    link("./autonomous/agents/?lang=" + lang, t("Classement des CLI", "CLI leaderboard")) +
     " · " +
     link("./work/?lang=" + lang, t("Voir Qwen corriger un bug de clsx", "Watch Qwen fix a clsx bug")) +
     "</p><p>" +

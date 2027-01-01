@@ -68,15 +68,22 @@ def instance(source, key):
     return spec, ticket
 
 
-def command(name, image):
+def command(name, image, baseline=False):
+    apply = '' if baseline else 'echo "$patch" | base64 -d | git apply --index - || exit 42; '
+
     return ["docker", "run", "--pull=never", "--rm", "-i", "--name", name,
             "--network=none", "--cap-drop=ALL", "--security-opt=no-new-privileges",
             "--pids-limit=256", "--cpus=2", "--memory=4g", "--memory-swap=4g",
             "--ulimit", "fsize=67108864:67108864", "--log-driver=none",
             "--workdir=/testbed", "--entrypoint=/bin/bash", image, "-c",
             'set -eo pipefail; read -r patch; read -r script; read -r commit; '
+            'if [ "$(git rev-parse HEAD)" != "$commit" ]; then '
+            'test "$(git log -1 --format=%s)" = SWE-bench; '
+            'test "$(git log -1 --format=%P)" = "$commit"; '
+            'git checkout --detach "$commit"; fi; '
             'test "$(git rev-parse HEAD)" = "$commit"; '
-            'echo "$patch" | base64 -d | git apply --index - || exit 42; '
+            'test "$(git write-tree)" = "$(git rev-parse "$commit^{tree}")"; '
+            'git diff --quiet; ' + apply +
             'echo "$script" | base64 -d > /tmp/arena-eval.sh; '
             'exec /bin/bash /tmp/arena-eval.sh 2>&1 | head -c 16777216']
 
@@ -93,8 +100,12 @@ def verdict(report, ticket):
     return "failed" if failed else "passed"
 
 
-def grade(spec, ticket, patch, agent):
-    paths(patch)
+def grade(spec, ticket, patch, agent, *, baseline=False):
+    if baseline:
+        if patch:
+            raise ValueError("A baseline must not include a patch")
+    else:
+        paths(patch)
     from swebench.harness.grading import get_eval_report
     name = "parity-" + uuid.uuid4().hex
     image = subprocess.check_output(
@@ -106,7 +117,7 @@ def grade(spec, ticket, patch, agent):
                        ticket["base_commit"].encode(), b""])
     start = time.monotonic()
     try:
-        run = subprocess.run(command(name, image), input=data, stdout=subprocess.PIPE, timeout=600)
+        run = subprocess.run(command(name, image, baseline), input=data, stdout=subprocess.PIPE, timeout=600)
     except subprocess.TimeoutExpired:
         subprocess.run(["docker", "rm", "-f", name], timeout=15, check=False)
         raise
@@ -119,7 +130,11 @@ def grade(spec, ticket, patch, agent):
         log = Path(temp) / "output.txt"
         log.write_text(run.stdout.decode(errors="replace"))
         report = get_eval_report(spec, prediction, str(log), True)[spec.instance_id]
-    return dict(status=verdict(report, ticket),
+    status = verdict(report, ticket)
+    offline = b"Temporary failure in name resolution" in run.stdout or b"Network is unreachable" in run.stdout
+    return dict(status="ungraded" if offline else status, networkBlocked=offline,
+                logSha256=hashlib.sha256(run.stdout).hexdigest(),
+
                 tests=report["tests_status"], image=image, base_commit=ticket["base_commit"],
                 evaluationMs=round((time.monotonic() - start) * 1000))
 

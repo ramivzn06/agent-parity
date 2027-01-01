@@ -178,12 +178,14 @@ function catalog() {
     ) +
     " " +
     t(
-      "Sur psf/requests #2317, seul Qwen 3B a soumis un patch. Il remplace builtin_str par son alias str. Aucun test Docker exécuté. ",
-      "On psf/requests #2317, only Qwen 3B submitted a patch. It replaces builtin_str with its alias str. No Docker tests ran. ",
+      "Sur psf/requests #2317, seul Qwen 3B a soumis un patch. Il remplace builtin_str par son alias str. Les mêmes tests échouent avec et sans correctif dans Docker hors ligne. ",
+      "On psf/requests #2317, only Qwen 3B submitted a patch. It replaces builtin_str with its alias str. The same tests failed with and without the patch in offline Docker. ",
     ) +
     ["0.5B", "1.5B", "3B"]
       .map((size, i) => href("./evidence/requests" + i + "/report.json", size + " JSON"))
       .join(" · ") +
+    " · " +
+    href("./fleet/requests.json", t("Preuve Docker", "Docker evidence")) +
     " · " +
     href(paths.catalog, t("Catalogue JSON", "JSON catalog") + " ↓") +
     '</p><div class="row"><input id="q" type="search" aria-label="' +

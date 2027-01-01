@@ -1,0 +1,10 @@
+{
+  "agent": "OpenCode",
+  "version": "1.19.6",
+  "durationMs": 3642,
+  "tokens": [
+    915,
+    2303
+  ],
+  "response": "EDIT src/index.js:3 | if (mix && typeof mix !== 'boolean' && !mix || typeof mix === 'object' && !mix) {"
+}
