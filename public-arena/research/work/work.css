@@ -1,0 +1,174 @@
+#view {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+#status:not(:empty) {
+  padding: 24px 0;
+}
+#status button {
+  margin: 8px 0;
+}
+.heading {
+  margin: 30px 0 0;
+}
+.heading h1 {
+  margin: 4px 0;
+}
+.pill {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.55;
+  border-radius: 20px;
+  padding: 4px 10px;
+}
+.pill.good {
+  background: #e2f6ec;
+}
+.pill.bad {
+  background: #fff0eb;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+  color: #566175;
+  font-size: 14px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 24px;
+}
+.stat {
+  padding: 18px;
+  border-left: 1px solid #dfe3ea;
+}
+.stat:first-child {
+  border: 0;
+}
+.stat strong {
+  font-size: 23px;
+  letter-spacing: -0.03em;
+}
+.stat small {
+  color: #5d6878;
+  font-size: 17px;
+}
+.stat h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+.stat .numbers {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.stat meter {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+  max-width: none;
+}
+.stat details {
+  font-size: 13px;
+  margin: 9px 0 0;
+}
+.stat ul {
+  padding-left: 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 22px;
+}
+.grid h2 {
+  margin-top: 9px;
+}
+.grid section {
+  min-width: 0;
+}
+.diff {
+  background: #fafbfd;
+  padding: 10px 0;
+  border-radius: 0;
+  margin: 0;
+  tab-size: 3;
+}
+.diff span {
+  display: block;
+  padding: 1px 12px;
+}
+.plus {
+  color: #005639;
+  background: #def6e9;
+}
+.minus {
+  color: #932f2a;
+  background: #ffe8e5;
+}
+.hunk {
+  color: #005aba;
+  background: #e9f2ff;
+}
+.check {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+.check strong {
+  white-space: nowrap;
+  font-size: 13px;
+}
+.action summary {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 13px;
+}
+.action pre {
+  margin-bottom: 0;
+}
+.action small {
+  color: #075ec4;
+  background: #eff5ff;
+  padding: 3px 6px;
+  margin-right: 8px;
+  border-radius: 4px;
+}
+#view .line > summary {
+  cursor: pointer;
+}
+.scope {
+  font-size: 14px;
+}
+@media (max-width: 850px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+@media (max-width: 670px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stat {
+    border-left: 0;
+    border-top: 1px solid #dfe3ea;
+    padding: 12px;
+  }
+  .stat h2 {
+    margin: 0;
+  }
+  .stat strong {
+    font-size: 20px;
+  }
+  .stat .numbers {
+    margin-top: 2px;
+  }
+  .stat meter {
+    margin: 0;
+  }
+  .heading {
+    margin-top: 20px;
+  }
+}

@@ -49,6 +49,8 @@ function home() {
   const result = models.map((m) => score(tasks, m.answers));
   return (
     "<h1>Dev1000</h1><p>" +
+    link("./work/?lang=" + lang, t("Voir Qwen corriger un bug de clsx", "Watch Qwen fix a clsx bug")) +
+    "</p><p>" +
     t(
       "Prédire la sortie de 1 000 extraits de code répartis en 50 familles. Chaque modèle reçoit les mêmes trois choix, sans seconde tentative.",
       "Predict the output of 1,000 code snippets across 50 families. Each model gets the same three options and one attempt.",
@@ -147,6 +149,8 @@ function repos() {
   const m = repo.models[0];
   return (
     "<h1>Real Repo Arena</h1><p>" +
+    link("./work/?lang=" + lang, t("Voir Qwen corriger un bug de clsx", "Watch Qwen fix a clsx bug")) +
+    "</p><p>" +
     t(
       "Deux corrections historiques, deux lignes candidates par bug et huit tests indépendants par dépôt. Le modèle sélectionne une ligne. Il ne modifie pas le dépôt.",
       "Two historical fixes, two candidate lines per bug and eight independent tests per repository. The model picks a line without editing the repository.",

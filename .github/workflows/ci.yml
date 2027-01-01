@@ -24,6 +24,8 @@ jobs:
         run: |
           python3 dev1000/generate.py --check
           node repos/verify.mjs
+          node work/verify.mjs
+          node --test work/work.test.mjs
           node verify.mjs
           node --test sdk.test.mjs providers/client.test.mjs
       - run: node scripts/test-dev100.mjs
