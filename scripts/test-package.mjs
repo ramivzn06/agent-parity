@@ -29,6 +29,27 @@ try {
   assert.equal(JSON.parse(run("--json")).version, pkg.version);
   assert.deepEqual(fs.readdirSync(cwd), []);
   assert.match(run("rules", "CON01"), /CON01/);
+  fs.writeFileSync(path.join(cwd, "AGENTS.md"), "Always use pnpm.");
+  const original = "See AGENTS.md\nNever use pnpm.";
+  fs.writeFileSync(path.join(cwd, "CLAUDE.md"), original);
+  assert.match(run("trace", "AGENTS.md", "--explain"), /Codex/);
+  JSON.parse(run("context", "--json"));
+  assert.match(run("doctor"), /INS02/);
+  run("--html", "--fail-on", "none");
+  assert.match(fs.readFileSync(path.join(cwd, "agent-parity.html"), "utf8"), /CON01/);
+  fs.writeFileSync(path.join(cwd, "login.ts"), "");
+  assert.throws(
+    () => run("verify", "--init", "login.ts", "--json"),
+    (e) => e.status === 1 && JSON.parse(e.stdout).results.length === 2,
+  );
+  assert.throws(
+    () => run("verify", "--init", "login.ts"),
+    (e) => e.status === 2,
+  );
+  run("doctor", "--write", "--yes");
+  assert.equal(JSON.parse(run("verify", "--json")).passed, true);
+  assert.match(run("undo"), /Restored/);
+  assert.equal(fs.readFileSync(path.join(cwd, "CLAUDE.md"), "utf8"), original);
   console.log("Packed CLI passed without installed dependencies", pkg.version);
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });

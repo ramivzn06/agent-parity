@@ -5,6 +5,14 @@ branding:
   icon: check-circle
   color: green
 inputs:
+  verify:
+    description: Run agent-parity.tests.json from the project directory and require every visibility check to pass
+    required: false
+    default: "false"
+  base-ref:
+    description: Optional Git revision. Enforce only newly introduced findings and visibility losses.
+    required: false
+    default: ""
   path:
     description: Repository path to diagnose
     required: false
@@ -36,6 +44,8 @@ runs:
       id: parity
       shell: bash
       env:
+        AP_BASE: ${{ inputs.base-ref }}
+        AP_VERIFY: ${{ inputs.verify }}
         AP_PATH: ${{ inputs.path }}
         AP_FAIL_ON: ${{ inputs.fail-on }}
         AP_AGENTS: ${{ inputs.agents }}
@@ -49,22 +59,59 @@ runs:
         STATUS=0
         node "$GITHUB_ACTION_PATH/dist/cli.js" "${ARGS[@]}" > agent-parity.json || STATUS=$?
         if [ "$STATUS" -gt 1 ]; then exit "$STATUS"; fi
+        if [ -n "${AP_BASE:-}" ]; then
+          STATUS=0
+          node "$GITHUB_ACTION_PATH/dist/cli.js" diff "$AP_BASE" --path "${ARGS[@]}" > agent-parity-diff.json || STATUS=$?
+          if [ "$STATUS" -gt 1 ]; then exit "$STATUS"; fi
+        fi
         node --input-type=module -e '
           import fs from "node:fs";
           import { pathToFileURL } from "node:url";
           const api = await import(pathToFileURL(process.env.GITHUB_ACTION_PATH + "/dist/index.js"));
           const report = JSON.parse(fs.readFileSync("agent-parity.json", "utf8"));
+          if (process.env.AP_BASE) {
+            const diff = JSON.parse(fs.readFileSync("agent-parity-diff.json", "utf8"));
+            const clean = value => value.replace(/[^a-zA-Z0-9._ /-]/g, "_").slice(0,120);
+            const rows = [
+              "### Agent visibility changes",
+              diff.introduced.length + " new findings · " + diff.resolved.length + " resolved",
+              "",
+              "| Agent | Before | After | Lost | Added |",
+              "| --- | ---: | ---: | --- | --- |",
+              ...diff.agents.map(a => [a.label,a.before,a.after,...[a.lost,a.gained].map(list => list.slice(0,5).map(clean).join(", ") + (list.length>5?" …":""))].join(" | ")),
+              "",
+              ...diff.introduced.slice(0,20).map(f => "- " + f.id + " · " + clean(f.file))
+            ].join("\n") + "\n";
+            fs.writeFileSync("agent-parity-diff.md",rows);
+            if(process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,rows);
+          }
           const text = api.formatText(report);
           fs.writeFileSync("agent-parity.txt", text);
           process.stdout.write(text);
           process.stdout.write(api.formatGithub(report));
           if (process.env.AP_SARIF) fs.writeFileSync(process.env.AP_SARIF, api.formatSarif(report));
         '
+        if [ "${AP_VERIFY:-false}" = true ]; then
+          VERIFY_STATUS=0
+          (cd -- "$AP_PATH" && node "$GITHUB_ACTION_PATH/dist/cli.js" verify --json) > agent-parity-verify.json || VERIFY_STATUS=$?
+          if [ "$VERIFY_STATUS" -gt 1 ]; then exit "$VERIFY_STATUS"; fi
+          if [ "$VERIFY_STATUS" -eq 1 ]; then STATUS=1; fi
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import { pathToFileURL } from "node:url";
+            const api=await import(pathToFileURL(process.env.GITHUB_ACTION_PATH+"/dist/index.js"));
+            const text=api.formatVerification(JSON.parse(fs.readFileSync("agent-parity-verify.json","utf8")));
+            const safe=text.split("\n").map(line=>"    "+line.replace(/[\x00-\x1f\x7f]/g," ")).join("\n");
+            console.log(safe);
+            if(process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"\n### Visibility tests\n\n"+safe+"\n");
+          '
+        fi
         echo "status=$STATUS" >> "$GITHUB_OUTPUT"
     - name: Comment on pull request
       if: ${{ inputs.comment-pr == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
       shell: bash
       env:
+        AP_BASE: ${{ inputs.base-ref }}
         GH_TOKEN: ${{ github.token }}
       run: |
         node --input-type=module -e '
@@ -78,11 +125,14 @@ runs:
             `**agent-parity** score ${report.score}/100 · ${errors} error(s) · ${warnings} warning(s) · ${infos} info`,
             "",
           ];
+          if(process.env.AP_BASE) lines.push(fs.readFileSync("agent-parity-diff.md","utf8"));
+          else {
           if (!report.findings.length) lines.push("No parity findings.");
           for (const finding of report.findings.slice(0, 20)) {
             lines.push(`- \`${finding.id}\` ${finding.severity}: ${finding.message} (\`${finding.file}\`)`);
           }
           if (report.findings.length > 20) lines.push(`- … ${report.findings.length - 20} more`);
+          }
           fs.writeFileSync("agent-parity-comment.md", lines.join("\n") + "\n");
         '
         existing=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${{ github.event.pull_request.number }}/comments" --jq '.[] | select(.user.login == "github-actions[bot]") | select(.body | contains("<!-- agent-parity -->")) | .id' | head -n 1)

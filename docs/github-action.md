@@ -4,7 +4,7 @@ The action is defined in [`action.yml`](../action.yml). It runs the committed `d
 
 ## Example
 
-`@v1` follows the latest v1 release. Pin a full release commit SHA for reproducibility.
+`@v2` follows the latest v2 release. Pin a full release commit SHA for reproducibility.
 
 ```yaml
 name: agent-parity
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ramivzn06/agent-parity@v1
+      - uses: ramivzn06/agent-parity@v2
         with:
           path: "."
           fail-on: error
@@ -55,3 +55,25 @@ node dist/cli.js --sarif
 SARIF rules include a help link to the matching page under `docs/checks/`.
 
 The Action runs one scan. It generates the report and annotations before enforcing the threshold. Comments are skipped on fork PRs. For a read-only job, omit the two write permissions and disable comments and SARIF uploads.
+
+## Check only regressions
+
+In a checkout containing this Action, fetch the base revision and compare it with the checked-out tree.
+
+```yaml
+- uses: actions/checkout@v4
+  with:
+    fetch-depth: 0
+- uses: ./
+  with:
+    base-ref: ${{ github.event.pull_request.base.sha }}
+    fail-on: warn
+```
+
+An empty base keeps the full scan. With a base, error blocks new errors. Warn also blocks new warnings and lost sources. None reports changes without blocking. Invalid revisions fail the run. The job summary and optional same-repository comment show source counts and changes. See agent-parity-diff.json for the full delta. SARIF and the regular JSON still describe the entire current tree.
+
+The comparison counts instructions, imports, always-on rules, skills and MCP names. It cannot confirm what a running client selected. It reads Git blobs without checking out another branch, skips submodules and limits each snapshot to 128 MiB including overhead. Use a smaller project path for larger repositories. External or unresolved snapshot links can stop the comparison.
+
+## Enforce visibility tests
+
+Add `verify: "true"` under the Action’s `with` block and commit agent-parity.tests.json in the selected project directory. The default is off. This gate runs independently of fail-on and base-ref. An uncertain result blocks the gate. Inspect the job summary or agent-parity-verify.json for details. Review changes to the suite alongside changes to project rules.

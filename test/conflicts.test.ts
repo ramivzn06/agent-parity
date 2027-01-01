@@ -85,3 +85,87 @@ it("limits per-file input and returned examples", () => {
   for (let i = 1; i <= 21; i++) write(root, ".claude/rules/" + i + ".md", "Always use npm.");
   expect(check(root)).toHaveLength(20);
 });
+
+import { conflicts } from "../src/conflicts.js";
+import { scanRepo } from "../src/scan.js";
+function pair(a: string, b: string, semantic = false) {
+  const root = tempRepo();
+  write(root, "AGENTS.md", a);
+  write(root, "CLAUDE.md", b);
+  return conflicts(scanRepo(root), ["claude", "codex"], [], undefined, semantic);
+}
+it.each([
+  ["CON01", "Only use npm.", "Always use pnpm."],
+  ["CON02", "Always use Node.js 22.", "Only use Node 18."],
+  ["CON02", "Use Python 3.12.", "Use Python 3.11."],
+  ["CON02", "Never use Node 18.", "Use Node.js 18.5."],
+  ["CON03", "Always run `npm test`.", "Do not run npm test."],
+  ["CON03", "Run only pytest.", "Run jest."],
+  ["CON04", "Only use Prettier for formatting.", "Use Biome for formatting."],
+  ["CON04", "Use Black.", "Never format with Black."],
+  ["CON05", "Only work on feature/next.", "Work on main."],
+  ["CON05", "Always push to main.", "Never push to main."],
+  ["CON06", "Always update ./src/a.ts.", "Do not modify `src/a.ts`."],
+  ["CON07", "Run tests before every commit.", "Never run tests before committing."],
+])("recognizes %s in %s versus %s", (id, a, b) => {
+  for (const [left, right] of [
+    [a, b],
+    [b, a],
+  ] as const) {
+    const actual = pair(left, right);
+    expect(actual).toHaveLength(1);
+    expect(actual[0]).toMatchObject({ id, severity: "info", file: "CLAUDE.md", line: 1 });
+    expect(actual[0]?.message).toContain("AGENTS.md:1");
+    expect(actual[0]?.message).toContain("CLAUDE.md:1");
+    expect(pair("<!-- agent-parity-disable-next-line " + id + " -->\n" + left, right)).toEqual([]);
+  }
+});
+it.each([
+  ["Use Node.js 22.1.", "Use Node 22."],
+  ["Use Node 18.", "Never use Node 18.5."],
+  ["Only use Node 18+.", "Use Node 22."],
+  ["Never use Python 3.", "Never use Python 2."],
+  ["Never run npm test in CI.", "Always run npm test."],
+  ["Run npm test.", "Run pnpm test."],
+  ["Use Prettier.", "Use Biome."],
+  ["Commit to main.", "Never push to main."],
+  ["Only edit src/a.ts.", "Never modify src/a.ts."],
+  ["Update src/a.ts.", "Never edit src/b.ts."],
+  ["Run tests before committing.", "Run tests after committing."],
+  ["Run tests before committing.", "Never run lint before committing."],
+])("ignores compatible or unsupported instructions %s / %s", (a, b) => {
+  expect(pair(a, b, true)).toEqual([]);
+});
+it.each([
+  ["pnpm is mandatory.", "Ne jamais utiliser pnpm.", "CON01"],
+  ["You must use Node 18.", "Utiliser Node 20.", "CON02"],
+  ["Agents have to execute pytest.", "Do not run pytest.", "CON03"],
+  ["Leave README.md untouched.", "Modifier README.md.", "CON06"],
+  ["Exécuter les tests avant chaque commit.", "Skip tests before committing.", "CON07"],
+])("requires opt-in for local paraphrases %s / %s", (a, b, id) => {
+  expect(pair(a, b)).toEqual([]);
+  expect(pair(a, b, true)).toMatchObject([{ id, message: expect.stringContaining("inferred") }]);
+});
+it("keeps cross-file evidence for a new version check across line moves and changed scopes", () => {
+  const root = tempRepo();
+  write(root, "AGENTS.md", "Use Node 20.");
+  write(root, "CLAUDE.md", "Use Node 22.");
+  const run = () =>
+    analyze(root, { conflicts: true, changed: new Set(["AGENTS.md"]) }).report.findings.filter((f) => f.id === "CON02");
+  expect(run()).toHaveLength(1);
+  writeBaseline(root, run());
+  write(root, "AGENTS.md", "\nUse Node 20.");
+  expect(run()).toEqual([]);
+});
+it("uses the current Devin global rule and Gemini custom context without reading local overrides", () => {
+  const root = tempRepo();
+  write(root, ".gemini/settings.json", '{"context":{"fileName":"TEAM.md"}}');
+  write(root, "TEAM.md", "Use Python 3.11.");
+  write(root, ".windsurf/global_rules.md", "Use Python 3.10.");
+  write(root, ".devin/global_rules.md", "Use Python 3.11.");
+  write(root, "AGENTS.local.md", "Use Python 3.9.");
+  const run = () => conflicts(scanRepo(root), ["gemini", "windsurf"], []);
+  expect(run()).toEqual([]);
+  write(root, ".devin/global_rules.md", "Use Python 3.12.");
+  expect(run()).toMatchObject([{ id: "CON02", message: expect.stringContaining("TEAM.md") }]);
+});

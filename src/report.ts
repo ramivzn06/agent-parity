@@ -33,6 +33,7 @@ export interface AnalyzeOptions {
   instructionTokenBudget?: number;
   severity?: Record<string, "error" | "warn" | "info" | "off">;
   conflicts?: boolean;
+  semantic?: boolean;
   baseline?: boolean;
   changed?: Set<string>;
 }
@@ -69,7 +70,7 @@ export function scoreOf(findings: Finding[]): number {
   let warns = 0;
   let infos = 0;
   for (const finding of findings) {
-    if (finding.id === "CON01") continue;
+    if (finding.id.startsWith("CON")) continue;
     switch (finding.severity) {
       case "error":
         errors++;
@@ -182,7 +183,9 @@ export function analyze(root: string, options: AnalyzeOptions = {}): { report: R
   const agents = options.agents && options.agents.length > 0 ? options.agents : [...AGENT_IDS, ...detected];
   const ignore = options.ignore ?? [];
   let findings: Finding[] = [
-    ...(options.conflicts ? conflicts(scan, agents, ignore, options.changed) : []),
+    ...(options.conflicts || options.semantic
+      ? conflicts(scan, agents, ignore, options.changed, options.semantic)
+      : []),
     ...checkInstructions(scan),
     ...checkSkills(scan),
     ...checkMcp(scan),
@@ -201,7 +204,7 @@ export function analyze(root: string, options: AnalyzeOptions = {}): { report: R
 
   // Experimental suggestions are always advisory, even under strict CI policies.
   findings = applySeverity(findings, options.severity ?? {}).map((finding) =>
-    finding.id === "CON01" ? { ...finding, severity: "info" as const } : finding,
+    finding.id.startsWith("CON") ? { ...finding, severity: "info" as const } : finding,
   );
   if (options.changed) findings = filterChanged(findings, options.changed);
 
@@ -272,60 +275,116 @@ function paint(code: string, text: string): string {
   return `\u001b[${code}m${text}\u001b[0m`;
 }
 
-export function formatText(report: Report): string {
-  const agents = Object.keys(report.agents) as AgentId[];
+export function formatText(report: Report, options: { width?: number; details?: boolean } = {}): string {
+  const width = Math.max(32, Math.min(options.width ?? process.stdout.columns ?? 96, 112));
+  const clean = (s: string) => s.replace(/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g, " ");
   const lines: string[] = [];
-  lines.push(paint("1", `agent-parity · ${path.basename(report.root)} @ ${report.label}`));
-  lines.push("");
-  const instrWidth = Math.max(12, ...agents.map((agent) => report.agents[agent]?.instructions.length ?? 0));
-  const header = `${"".padEnd(16)} ${"Instructions".padEnd(instrWidth)} ${"Skills".padEnd(8)} MCP`;
-  lines.push(header);
-  for (const agent of agents) {
-    const col = report.agents[agent];
-    if (!col) continue;
-    const label = PROFILES[agent].label;
-    lines.push(`${label.padEnd(16)} ${col.instructions.padEnd(instrWidth)} ${col.skills.padEnd(8)} ${col.mcp}`);
-  }
-  lines.push("");
-  if (report.findings.length === 0) {
-    lines.push("No parity findings.");
-    if (agents.length && agents.every((agent) => report.agents[agent]?.instructions === "✗ none")) {
-      lines.push("No root instructions detected for these agents. The score only counts reported issues.");
-      lines.push("Preview a shared setup: agent-parity init (no files written)");
+  function paragraph(text: string, prefix = "  ") {
+    let line = "";
+    for (const word of clean(text).split(/\s+/)) {
+      if (line && line.length + word.length + 1 > width - prefix.length) {
+        lines.push(prefix + line);
+        line = "";
+      }
+      line += (line ? " " : "") + word;
     }
+    if (line) lines.push(prefix + line);
   }
-  for (const finding of report.findings) {
-    const mark = finding.severity === "error" ? "✗" : finding.severity === "warn" ? "!" : "·";
-    const color = finding.severity === "error" ? "31" : finding.severity === "warn" ? "33" : "36";
-    lines.push(`${paint(color, `${mark} ${finding.id}`)}  ${finding.message}`);
-    lines.push(`         ${finding.file}${finding.line ? `:${finding.line}` : ""}`);
-    if (finding.detail) lines.push(`         ${finding.detail}`);
-    if (finding.docs) lines.push(`         docs: ${finding.docs}`);
-    if (finding.helpUri) lines.push(`         rule: ${finding.helpUri}`);
-    if (finding.fix && finding.fix.kind === "symlink" && finding.fix.path && finding.fix.target) {
-      lines.push(`         fix: ln -s ${finding.fix.target} ${finding.fix.path}   (--fix --dry-run to preview)`);
-    } else if (finding.fix && finding.fix.kind === "import" && finding.fix.path) {
-      lines.push(
-        `         fix: ${finding.id === "INS06" ? "repair import in" : "add " + agentsImport(finding.fix.path) + " to"} ${finding.fix.path}   (--fix --dry-run to preview)`,
-      );
-    } else if (finding.fix?.kind === "manual") {
-      lines.push(`         fix: ${manualFixHint(finding.id, finding.file)}`);
-    }
-  }
-  const errors = report.findings.filter((finding) => finding.severity === "error").length;
-  const warns = report.findings.filter((finding) => finding.severity === "warn").length;
-  const infos = report.findings.filter((finding) => finding.severity === "info").length;
-  lines.push("");
-  const scoreColor = report.score >= 90 ? "32" : report.score >= 70 ? "33" : "31";
+  const agents = Object.keys(report.agents) as AgentId[];
+  const rank = { error: 0, warn: 1, info: 2 };
+  const findings = [...report.findings].sort((a, b) => rank[a.severity] - rank[b.severity]);
+  const count = (level: keyof typeof rank) => findings.filter((f) => f.severity === level).length;
+  const errors = count("error"),
+    warns = count("warn");
+  const empty = agents.length > 0 && agents.every((a) => report.agents[a]?.instructions === "✗ none");
+  const first = findings[0];
+  lines.push(paint("1", "agent-parity · " + clean(path.basename(report.root)) + " @ " + clean(report.label)));
+  const status = errors
+    ? "Action needed"
+    : warns
+      ? "Review recommended"
+      : empty
+        ? "No instructions found"
+        : first
+          ? "Notes to review"
+          : "No parity findings.";
+  lines.push(paint(errors ? "31" : warns || empty ? "33" : "36", status) + "  ·  Score " + report.score + "/100");
   lines.push(
-    paint(
-      scoreColor,
-      `Score ${report.score}/100 · ${errors} error${errors === 1 ? "" : "s"} · ${warns} warning${warns === 1 ? "" : "s"} · ${infos} info`,
-    ),
+    `${errors} error${errors === 1 ? "" : "s"} · ${warns} warning${warns === 1 ? "" : "s"} · ${count("info")} info`,
   );
-  return `${lines.join("\n")}\n`;
+  if (empty) paragraph((first ? "" : "No parity findings. ") + "The score only counts reported issues.", "");
+  if (first) {
+    lines.push("", paint("1", "Review first"));
+    const show = (f: typeof first) => {
+      const affected = f.agents_affected.map((a) => PROFILES[a].label).join(", ");
+      lines.push(
+        paint(
+          f.severity === "error" ? "31" : f.severity === "warn" ? "33" : "36",
+          f.severity.toUpperCase() + " " + f.id,
+        ) +
+          "  " +
+          clean(f.file) +
+          (f.line ? ":" + f.line : ""),
+      );
+      if (affected) paragraph(affected);
+      paragraph(f.message);
+      if (f.fix?.kind === "import" && f.fix.path)
+        paragraph(
+          "fix: " +
+            (f.id === "INS06" ? "repair import in" : "add " + agentsImport(f.fix.path) + " to") +
+            " " +
+            f.fix.path,
+        );
+      else if (f.fix?.kind === "symlink") paragraph("fix: link " + f.fix.path + " to " + f.fix.target);
+      else if (f.fix?.kind === "manual") paragraph("fix: " + manualFixHint(f.id, f.file));
+      if (options.details) {
+        if (f.detail) paragraph(f.detail);
+        if (f.docs) lines.push("  docs: " + clean(f.docs));
+        if (f.helpUri) lines.push("  rule: " + clean(f.helpUri));
+      }
+    };
+    show(first);
+    const repair = first.fix?.kind === "import" || first.fix?.kind === "symlink";
+    lines.push("", paint("1", "Next step in this project"));
+    lines.push(repair ? "  agent-parity doctor   (preview only)" : "  agent-parity rules " + first.id);
+    if (findings.length > 1) {
+      lines.push("", paint("1", "Other findings"));
+      for (const f of findings.slice(1)) {
+        show(f);
+        lines.push("");
+      }
+    }
+  } else
+    lines.push(
+      "",
+      empty
+        ? "Preview a shared setup: agent-parity init (no files written)"
+        : "Explore a file: agent-parity trace <file> --explain",
+    );
+  const rows = agents.map((a) => {
+    const col = report.agents[a]!;
+    return [PROFILES[a].label, col.instructions, col.skills, col.mcp].map(clean);
+  });
+  const headings = ["Agent", "Instructions", "Skills", "MCP"];
+  const widths = headings.map((h, i) => Math.max(h.length, ...rows.map((row) => row[i]!.length)));
+  lines.push("", paint("1", "Project sources · static estimate"));
+  if (widths.reduce((a, b) => a + b, 0) + 6 <= width) {
+    const row = (values: string[]) =>
+      values
+        .map((s, i) => s.padEnd(widths[i]!))
+        .join("  ")
+        .trimEnd();
+    lines.push(paint("1", row(headings)), ...rows.map(row));
+  } else
+    for (const [name, instructions, skills, mcp] of rows) {
+      lines.push(paint("1", name!));
+      paragraph(instructions!);
+      paragraph("Skills " + skills + " · MCP " + mcp);
+    }
+  lines.push("", "– = none detected");
+  if (first && !options.details) lines.push("Add --details for evidence and documentation.");
+  return lines.join("\n") + "\n";
 }
-
 export function badgeColor(score: number): "brightgreen" | "yellow" | "red" {
   if (score >= 90) return "brightgreen";
   if (score >= 70) return "yellow";
@@ -498,7 +557,7 @@ export function formatSarif(report: Report): string {
 }
 
 export function shouldFail(findings: Finding[], failOn: "error" | "warn" | "none"): boolean {
-  findings = findings.filter((finding) => finding.id !== "CON01");
+  findings = findings.filter((finding) => !finding.id.startsWith("CON"));
   switch (failOn) {
     case "none":
       return false;

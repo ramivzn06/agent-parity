@@ -2,6 +2,28 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 2.1.1
+
+First public v2 release. Includes the 2.0 and 2.1 milestones below.
+
+- See the most important finding and a next step before the source table. Narrow terminals switch to a list. Use --details for evidence and links. Integrations parsing human output should switch to --json.
+- Filter the offline report by agent and severity, search findings and reset filters.
+- Inspect sources, preview fixes and run visibility tests in VS Code.
+
+### Visibility tests
+
+- Turn file traces into repeatable visibility tests with verify --init, require and forbid.
+- Run the same suite from the CLI, the JavaScript API and the optional verify input in the GitHub Action.
+
+### Project analysis
+
+This build combines four planned milestones. No intermediate release is implied.
+
+- 1.5 scope: trace a file, review repairs with doctor and export interactive offline HTML.
+- 1.6 scope: undo doctor repairs, estimate repeated context and review seven families of conflicts.
+- 1.7 scope: compare Git revisions and gate the Action on regressions with base-ref.
+- 2.0 scope: preview findings in VS Code and optionally recognize selected English and French paraphrases offline.
+
 ## 1.4.0 - 2027-01-01
 
 - Compare any two agents with `compare claude codex [directory]` or the JavaScript API `compareAgents`. Use `--demo` for a built-in example.

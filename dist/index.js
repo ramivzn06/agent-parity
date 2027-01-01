@@ -16,4 +16,9 @@ export function check(root, options = {}) {
 export function explain(root, filePath, agents) {
     return explainPath(root, filePath, agents);
 }
+export { traceFile, formatTrace } from "./trace.js";
+export { contextReport, formatContext } from "./context.js";
+export { compareRevisions, formatRegressions } from "./regressions.js";
+export { formatHtml } from "./html.js";
+export { verifyProject, formatVerification } from "./verify.js";
 //# sourceMappingURL=index.js.map

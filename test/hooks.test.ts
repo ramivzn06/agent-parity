@@ -32,10 +32,10 @@ describe("pre-commit and action metadata", () => {
     expect(action).toContain("<!-- agent-parity -->");
   });
 
-  it("pins the documented action usage to @v1", () => {
+  it("pins the documented action usage to @v2", () => {
     for (const file of ["README.md", "docs/github-action.md"]) {
       const text = read(file);
-      expect(text).toContain("uses: ramivzn06/agent-parity@v1");
+      expect(text).toContain("uses: ramivzn06/agent-parity@v2");
       expect(text).not.toContain("uses: ramivzn06/agent-parity@main");
     }
   });

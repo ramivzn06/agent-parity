@@ -4,10 +4,10 @@ import path from "node:path";
 import { checkWriteTarget, isFile, readText } from "./fsutil.js";
 export const BASELINE_FILE = ".agent-parity-baseline.json";
 export function fingerprint(finding) {
-    // CON01 includes both locations for readers. Neither line nor the side selected
+    // Each CON rule includes both locations for readers. Neither line nor the side selected
     // by --changed identifies the disagreement. The message names both files.
-    if (finding.id === "CON01")
-        return "CON01\0" + finding.message.replace(/:\d+(?= (?:requires |forbids ))/g, "");
+    if (/^CON\d{2}$/.test(finding.id))
+        return finding.id + "\0" + finding.message.replace(/:\d+(?= (?:requires |forbids ))/g, "");
     return `${finding.id}\0${finding.file}\0${finding.message}`;
 }
 export function loadBaseline(root) {

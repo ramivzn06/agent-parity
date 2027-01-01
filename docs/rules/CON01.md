@@ -4,7 +4,7 @@ Date verified: experimental local heuristic. No vendor guarantees are implied.
 
 ## Rationale
 
-The optional `--conflicts` check reports pairs of exact English instructions requiring and forbidding the same package manager across files. It covers npm, pnpm, yarn and bun. A clean result cannot establish that all instructions agree.
+The optional `--conflicts` check reports pairs of exact English instructions requiring and forbidding the same package manager across files, or requiring mutually exclusive tools. It covers npm, pnpm, yarn and bun. A clean result cannot establish that all instructions agree.
 
 ## Fix
 

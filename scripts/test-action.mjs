@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 
 const script = fs
@@ -39,6 +39,43 @@ try {
       report.findings.map((f) => f.id),
     );
     assert.equal(result.stdout.includes("INS02"), status === 1);
+  }
+  const git = (...args) =>
+    execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.org", ...args], { cwd });
+  git("init", "-q");
+  git("add", "AGENTS.md", "CLAUDE.md");
+  git("commit", "-qm", "existing issue");
+  for (const status of [0, 1]) {
+    if (status) {
+      fs.writeFileSync(path.join(cwd, "CLAUDE.md"), "@AGENTS.md");
+      git("commit", "-qam", "fixed");
+      fs.writeFileSync(path.join(cwd, "CLAUDE.md"), "See AGENTS.md");
+    }
+    fs.writeFileSync(env.GITHUB_OUTPUT, "");
+    const result = spawnSync("bash", ["-c", script], {
+      cwd,
+      env: { ...env, AP_BASE: "HEAD", AP_AGENTS: "claude", GITHUB_STEP_SUMMARY: path.join(cwd, "summary") },
+      encoding: "utf8",
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(fs.readFileSync(env.GITHUB_OUTPUT, "utf8").trim(), "status=" + status);
+    assert.equal(fs.readFileSync(path.join(cwd, "agent-parity-diff.md"), "utf8").includes("INS02"), !!status);
+  }
+  fs.writeFileSync(
+    path.join(cwd, "agent-parity.tests.json"),
+    JSON.stringify({ tests: [{ file: "AGENTS.md", agents: ["claude"], require: ["AGENTS.md"] }] }),
+  );
+  for (const status of [1, 0]) {
+    if (!status) fs.writeFileSync(path.join(cwd, "CLAUDE.md"), "@AGENTS.md");
+    fs.writeFileSync(env.GITHUB_OUTPUT, "");
+    const result = spawnSync("bash", ["-c", script], {
+      cwd,
+      env: { ...env, AP_AGENTS: "claude", AP_FAIL_ON: "none", AP_VERIFY: "true" },
+      encoding: "utf8",
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(fs.readFileSync(env.GITHUB_OUTPUT, "utf8").trim(), "status=" + status);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(cwd, "agent-parity-verify.json"), "utf8")).passed, !status);
   }
 } finally {
   fs.rmSync(cwd, { recursive: true, force: true });
