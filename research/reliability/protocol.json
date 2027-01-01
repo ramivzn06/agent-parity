@@ -1,0 +1,8 @@
+{
+  "models": ["gpt-6.3-astra","gpt-6.2-astra","gpt-6.2-sol"],
+  "groups": 10, "repeats": 3, "turns": 90, "extraBudgetEUR": 0,
+  "design": "Cyclic batches of ten distinct producers and consumers. Repeat in fresh sessions. No retries for started turns.",
+  "primary": "Both submitted expressions changed, all intermediate and final values correct, including regression controls.",
+  "stability": "Fraction of complete triplets with identical pass or fail verdicts. Also report three passes separately.",
+  "missing": "Transport failures excluded from scores. Malformed submissions count as failures."
+}

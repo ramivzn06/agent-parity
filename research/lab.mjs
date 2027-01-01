@@ -49,6 +49,8 @@ function home() {
   const result = models.map((m) => score(tasks, m.answers));
   return (
     "<h1>Dev1000</h1><p>" +
+    link("./reliability/?lang=" + lang, t("Fiabilité · Native 100", "Reliability · Native 100")) +
+    " · " +
     link("./native/?lang=" + lang, t("Étude GPT", "GPT study")) +
     " · " +
     link("./autonomous/?lang=" + lang, "Autonomous Arena") +
@@ -155,6 +157,8 @@ function repos() {
   const m = repo.models[0];
   return (
     "<h1>Real Repo Arena</h1><p>" +
+    link("./reliability/?lang=" + lang, t("Fiabilité · Native 100", "Reliability · Native 100")) +
+    " · " +
     link("./native/?lang=" + lang, t("Étude GPT", "GPT study")) +
     " · " +
     link("./autonomous/?lang=" + lang, "Autonomous Arena") +

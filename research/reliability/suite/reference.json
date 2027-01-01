@@ -1,0 +1,502 @@
+[
+  {
+    "id": "ledger-01",
+    "a": "xs=>xs.map(x=>Number(String(x).replace(/[ ,)]/g,\"\").replace(\"(\",\"-\")))",
+    "b": "xs=>xs.filter(x=>x>0)"
+  },
+  {
+    "id": "ledger-02",
+    "a": "xs=>xs.map(x=>Number(String(x).replace(/[ ,)]/g,\"\").replace(\"(\",\"-\")))",
+    "b": "xs=>[...new Set(xs)]"
+  },
+  {
+    "id": "ledger-03",
+    "a": "xs=>xs.map(x=>Number(String(x).replace(/[ ,)]/g,\"\").replace(\"(\",\"-\")))",
+    "b": "xs=>xs.map((_,i)=>Math.max(...xs.slice(0,i+1)))"
+  },
+  {
+    "id": "ledger-04",
+    "a": "xs=>xs.map(x=>Number(String(x).replace(/[ ,)]/g,\"\").replace(\"(\",\"-\")))",
+    "b": "xs=>xs.filter((x,i)=>xs.lastIndexOf(x)===i)"
+  },
+  {
+    "id": "ledger-05",
+    "a": "xs=>xs.map(x=>Number(String(x).replace(/[ ,)]/g,\"\").replace(\"(\",\"-\")))",
+    "b": "xs=>xs.map((_,i)=>xs.slice(0,i+1).sort((a,b)=>a-b)[Math.floor(i/2)])"
+  },
+  {
+    "id": "ledger-06",
+    "a": "xs=>xs.map(x=>Number(String(x).replace(/[ ,)]/g,\"\").replace(\"(\",\"-\")))",
+    "b": "xs=>xs.reduce((a,x)=>{if(a.at(-1)?.[0]===x)a.at(-1)[1]++;else a.push([x,1]);return a},[])"
+  },
+  {
+    "id": "ledger-07",
+    "a": "xs=>xs.map(x=>Number(String(x).replace(/[ ,)]/g,\"\").replace(\"(\",\"-\")))",
+    "b": "xs=>xs.map(x=>1+new Set(xs.filter(y=>y>x)).size)"
+  },
+  {
+    "id": "ledger-08",
+    "a": "xs=>xs.map(x=>Number(String(x).replace(/[ ,)]/g,\"\").replace(\"(\",\"-\")))",
+    "b": "xs=>xs.map((_,i)=>xs.slice(Math.max(0,i-2),i+1).reduce((a,b)=>a+b,0))"
+  },
+  {
+    "id": "ledger-09",
+    "a": "xs=>xs.map(x=>Number(String(x).replace(/[ ,)]/g,\"\").replace(\"(\",\"-\")))",
+    "b": "xs=>xs.map((x,i)=>xs.slice(i+1).findIndex(y=>y>x)+1)"
+  },
+  {
+    "id": "ledger-10",
+    "a": "xs=>xs.map(x=>Number(String(x).replace(/[ ,)]/g,\"\").replace(\"(\",\"-\")))",
+    "b": "xs=>xs.reduce((a,x,i)=>{const d=x-xs[i-1];a.push(!d?1:d*(xs[i-1]-xs[i-2])<0?a.at(-1)+1:2);return a},[])"
+  },
+  {
+    "id": "duration-01",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.round(parseFloat(x)*(x.endsWith(\"ms\")?1:1000))||0)",
+    "b": "xs=>xs.filter(x=>x>0)"
+  },
+  {
+    "id": "duration-02",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.round(parseFloat(x)*(x.endsWith(\"ms\")?1:1000))||0)",
+    "b": "xs=>[...new Set(xs)]"
+  },
+  {
+    "id": "duration-03",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.round(parseFloat(x)*(x.endsWith(\"ms\")?1:1000))||0)",
+    "b": "xs=>xs.map((_,i)=>Math.max(...xs.slice(0,i+1)))"
+  },
+  {
+    "id": "duration-04",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.round(parseFloat(x)*(x.endsWith(\"ms\")?1:1000))||0)",
+    "b": "xs=>xs.filter((x,i)=>xs.lastIndexOf(x)===i)"
+  },
+  {
+    "id": "duration-05",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.round(parseFloat(x)*(x.endsWith(\"ms\")?1:1000))||0)",
+    "b": "xs=>xs.map((_,i)=>xs.slice(0,i+1).sort((a,b)=>a-b)[Math.floor(i/2)])"
+  },
+  {
+    "id": "duration-06",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.round(parseFloat(x)*(x.endsWith(\"ms\")?1:1000))||0)",
+    "b": "xs=>xs.reduce((a,x)=>{if(a.at(-1)?.[0]===x)a.at(-1)[1]++;else a.push([x,1]);return a},[])"
+  },
+  {
+    "id": "duration-07",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.round(parseFloat(x)*(x.endsWith(\"ms\")?1:1000))||0)",
+    "b": "xs=>xs.map(x=>1+new Set(xs.filter(y=>y>x)).size)"
+  },
+  {
+    "id": "duration-08",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.round(parseFloat(x)*(x.endsWith(\"ms\")?1:1000))||0)",
+    "b": "xs=>xs.map((_,i)=>xs.slice(Math.max(0,i-2),i+1).reduce((a,b)=>a+b,0))"
+  },
+  {
+    "id": "duration-09",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.round(parseFloat(x)*(x.endsWith(\"ms\")?1:1000))||0)",
+    "b": "xs=>xs.map((x,i)=>xs.slice(i+1).findIndex(y=>y>x)+1)"
+  },
+  {
+    "id": "duration-10",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.round(parseFloat(x)*(x.endsWith(\"ms\")?1:1000))||0)",
+    "b": "xs=>xs.reduce((a,x,i)=>{const d=x-xs[i-1];a.push(!d?1:d*(xs[i-1]-xs[i-2])<0?a.at(-1)+1:2);return a},[])"
+  },
+  {
+    "id": "timezone-01",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:+x.slice(0,2)*60 + +x.slice(3,5) - (x[5]===\"+\"?1:-1)*(+x.slice(6,8)*60 + +x.slice(9)))",
+    "b": "xs=>xs.filter(x=>x>0)"
+  },
+  {
+    "id": "timezone-02",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:+x.slice(0,2)*60 + +x.slice(3,5) - (x[5]===\"+\"?1:-1)*(+x.slice(6,8)*60 + +x.slice(9)))",
+    "b": "xs=>[...new Set(xs)]"
+  },
+  {
+    "id": "timezone-03",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:+x.slice(0,2)*60 + +x.slice(3,5) - (x[5]===\"+\"?1:-1)*(+x.slice(6,8)*60 + +x.slice(9)))",
+    "b": "xs=>xs.map((_,i)=>Math.max(...xs.slice(0,i+1)))"
+  },
+  {
+    "id": "timezone-04",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:+x.slice(0,2)*60 + +x.slice(3,5) - (x[5]===\"+\"?1:-1)*(+x.slice(6,8)*60 + +x.slice(9)))",
+    "b": "xs=>xs.filter((x,i)=>xs.lastIndexOf(x)===i)"
+  },
+  {
+    "id": "timezone-05",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:+x.slice(0,2)*60 + +x.slice(3,5) - (x[5]===\"+\"?1:-1)*(+x.slice(6,8)*60 + +x.slice(9)))",
+    "b": "xs=>xs.map((_,i)=>xs.slice(0,i+1).sort((a,b)=>a-b)[Math.floor(i/2)])"
+  },
+  {
+    "id": "timezone-06",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:+x.slice(0,2)*60 + +x.slice(3,5) - (x[5]===\"+\"?1:-1)*(+x.slice(6,8)*60 + +x.slice(9)))",
+    "b": "xs=>xs.reduce((a,x)=>{if(a.at(-1)?.[0]===x)a.at(-1)[1]++;else a.push([x,1]);return a},[])"
+  },
+  {
+    "id": "timezone-07",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:+x.slice(0,2)*60 + +x.slice(3,5) - (x[5]===\"+\"?1:-1)*(+x.slice(6,8)*60 + +x.slice(9)))",
+    "b": "xs=>xs.map(x=>1+new Set(xs.filter(y=>y>x)).size)"
+  },
+  {
+    "id": "timezone-08",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:+x.slice(0,2)*60 + +x.slice(3,5) - (x[5]===\"+\"?1:-1)*(+x.slice(6,8)*60 + +x.slice(9)))",
+    "b": "xs=>xs.map((_,i)=>xs.slice(Math.max(0,i-2),i+1).reduce((a,b)=>a+b,0))"
+  },
+  {
+    "id": "timezone-09",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:+x.slice(0,2)*60 + +x.slice(3,5) - (x[5]===\"+\"?1:-1)*(+x.slice(6,8)*60 + +x.slice(9)))",
+    "b": "xs=>xs.map((x,i)=>xs.slice(i+1).findIndex(y=>y>x)+1)"
+  },
+  {
+    "id": "timezone-10",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:+x.slice(0,2)*60 + +x.slice(3,5) - (x[5]===\"+\"?1:-1)*(+x.slice(6,8)*60 + +x.slice(9)))",
+    "b": "xs=>xs.reduce((a,x,i)=>{const d=x-xs[i-1];a.push(!d?1:d*(xs[i-1]-xs[i-2])<0?a.at(-1)+1:2);return a},[])"
+  },
+  {
+    "id": "packet-01",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:parseInt(x.slice(2)+x.slice(0,2),16)<<16>>16)",
+    "b": "xs=>xs.filter(x=>x>0)"
+  },
+  {
+    "id": "packet-02",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:parseInt(x.slice(2)+x.slice(0,2),16)<<16>>16)",
+    "b": "xs=>[...new Set(xs)]"
+  },
+  {
+    "id": "packet-03",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:parseInt(x.slice(2)+x.slice(0,2),16)<<16>>16)",
+    "b": "xs=>xs.map((_,i)=>Math.max(...xs.slice(0,i+1)))"
+  },
+  {
+    "id": "packet-04",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:parseInt(x.slice(2)+x.slice(0,2),16)<<16>>16)",
+    "b": "xs=>xs.filter((x,i)=>xs.lastIndexOf(x)===i)"
+  },
+  {
+    "id": "packet-05",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:parseInt(x.slice(2)+x.slice(0,2),16)<<16>>16)",
+    "b": "xs=>xs.map((_,i)=>xs.slice(0,i+1).sort((a,b)=>a-b)[Math.floor(i/2)])"
+  },
+  {
+    "id": "packet-06",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:parseInt(x.slice(2)+x.slice(0,2),16)<<16>>16)",
+    "b": "xs=>xs.reduce((a,x)=>{if(a.at(-1)?.[0]===x)a.at(-1)[1]++;else a.push([x,1]);return a},[])"
+  },
+  {
+    "id": "packet-07",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:parseInt(x.slice(2)+x.slice(0,2),16)<<16>>16)",
+    "b": "xs=>xs.map(x=>1+new Set(xs.filter(y=>y>x)).size)"
+  },
+  {
+    "id": "packet-08",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:parseInt(x.slice(2)+x.slice(0,2),16)<<16>>16)",
+    "b": "xs=>xs.map((_,i)=>xs.slice(Math.max(0,i-2),i+1).reduce((a,b)=>a+b,0))"
+  },
+  {
+    "id": "packet-09",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:parseInt(x.slice(2)+x.slice(0,2),16)<<16>>16)",
+    "b": "xs=>xs.map((x,i)=>xs.slice(i+1).findIndex(y=>y>x)+1)"
+  },
+  {
+    "id": "packet-10",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:parseInt(x.slice(2)+x.slice(0,2),16)<<16>>16)",
+    "b": "xs=>xs.reduce((a,x,i)=>{const d=x-xs[i-1];a.push(!d?1:d*(xs[i-1]-xs[i-2])<0?a.at(-1)+1:2);return a},[])"
+  },
+  {
+    "id": "inventory-01",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:x.override??(x.onHand-x.held.reduce((a,b)=>a+b,0)))",
+    "b": "xs=>xs.filter(x=>x>0)"
+  },
+  {
+    "id": "inventory-02",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:x.override??(x.onHand-x.held.reduce((a,b)=>a+b,0)))",
+    "b": "xs=>[...new Set(xs)]"
+  },
+  {
+    "id": "inventory-03",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:x.override??(x.onHand-x.held.reduce((a,b)=>a+b,0)))",
+    "b": "xs=>xs.map((_,i)=>Math.max(...xs.slice(0,i+1)))"
+  },
+  {
+    "id": "inventory-04",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:x.override??(x.onHand-x.held.reduce((a,b)=>a+b,0)))",
+    "b": "xs=>xs.filter((x,i)=>xs.lastIndexOf(x)===i)"
+  },
+  {
+    "id": "inventory-05",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:x.override??(x.onHand-x.held.reduce((a,b)=>a+b,0)))",
+    "b": "xs=>xs.map((_,i)=>xs.slice(0,i+1).sort((a,b)=>a-b)[Math.floor(i/2)])"
+  },
+  {
+    "id": "inventory-06",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:x.override??(x.onHand-x.held.reduce((a,b)=>a+b,0)))",
+    "b": "xs=>xs.reduce((a,x)=>{if(a.at(-1)?.[0]===x)a.at(-1)[1]++;else a.push([x,1]);return a},[])"
+  },
+  {
+    "id": "inventory-07",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:x.override??(x.onHand-x.held.reduce((a,b)=>a+b,0)))",
+    "b": "xs=>xs.map(x=>1+new Set(xs.filter(y=>y>x)).size)"
+  },
+  {
+    "id": "inventory-08",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:x.override??(x.onHand-x.held.reduce((a,b)=>a+b,0)))",
+    "b": "xs=>xs.map((_,i)=>xs.slice(Math.max(0,i-2),i+1).reduce((a,b)=>a+b,0))"
+  },
+  {
+    "id": "inventory-09",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:x.override??(x.onHand-x.held.reduce((a,b)=>a+b,0)))",
+    "b": "xs=>xs.map((x,i)=>xs.slice(i+1).findIndex(y=>y>x)+1)"
+  },
+  {
+    "id": "inventory-10",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:x.override??(x.onHand-x.held.reduce((a,b)=>a+b,0)))",
+    "b": "xs=>xs.reduce((a,x,i)=>{const d=x-xs[i-1];a.push(!d?1:d*(xs[i-1]-xs[i-2])<0?a.at(-1)+1:2);return a},[])"
+  },
+  {
+    "id": "pagination-01",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor(x.offset/x.size)+1-x.page)",
+    "b": "xs=>xs.filter(x=>x>0)"
+  },
+  {
+    "id": "pagination-02",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor(x.offset/x.size)+1-x.page)",
+    "b": "xs=>[...new Set(xs)]"
+  },
+  {
+    "id": "pagination-03",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor(x.offset/x.size)+1-x.page)",
+    "b": "xs=>xs.map((_,i)=>Math.max(...xs.slice(0,i+1)))"
+  },
+  {
+    "id": "pagination-04",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor(x.offset/x.size)+1-x.page)",
+    "b": "xs=>xs.filter((x,i)=>xs.lastIndexOf(x)===i)"
+  },
+  {
+    "id": "pagination-05",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor(x.offset/x.size)+1-x.page)",
+    "b": "xs=>xs.map((_,i)=>xs.slice(0,i+1).sort((a,b)=>a-b)[Math.floor(i/2)])"
+  },
+  {
+    "id": "pagination-06",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor(x.offset/x.size)+1-x.page)",
+    "b": "xs=>xs.reduce((a,x)=>{if(a.at(-1)?.[0]===x)a.at(-1)[1]++;else a.push([x,1]);return a},[])"
+  },
+  {
+    "id": "pagination-07",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor(x.offset/x.size)+1-x.page)",
+    "b": "xs=>xs.map(x=>1+new Set(xs.filter(y=>y>x)).size)"
+  },
+  {
+    "id": "pagination-08",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor(x.offset/x.size)+1-x.page)",
+    "b": "xs=>xs.map((_,i)=>xs.slice(Math.max(0,i-2),i+1).reduce((a,b)=>a+b,0))"
+  },
+  {
+    "id": "pagination-09",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor(x.offset/x.size)+1-x.page)",
+    "b": "xs=>xs.map((x,i)=>xs.slice(i+1).findIndex(y=>y>x)+1)"
+  },
+  {
+    "id": "pagination-10",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor(x.offset/x.size)+1-x.page)",
+    "b": "xs=>xs.reduce((a,x,i)=>{const d=x-xs[i-1];a.push(!d?1:d*(xs[i-1]-xs[i-2])<0?a.at(-1)+1:2);return a},[])"
+  },
+  {
+    "id": "unicode-01",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:[...x.slice(0,x.lastIndexOf(\":\")).normalize(\"NFC\")].length-Number(x.slice(x.lastIndexOf(\":\")+1)))",
+    "b": "xs=>xs.filter(x=>x>0)"
+  },
+  {
+    "id": "unicode-02",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:[...x.slice(0,x.lastIndexOf(\":\")).normalize(\"NFC\")].length-Number(x.slice(x.lastIndexOf(\":\")+1)))",
+    "b": "xs=>[...new Set(xs)]"
+  },
+  {
+    "id": "unicode-03",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:[...x.slice(0,x.lastIndexOf(\":\")).normalize(\"NFC\")].length-Number(x.slice(x.lastIndexOf(\":\")+1)))",
+    "b": "xs=>xs.map((_,i)=>Math.max(...xs.slice(0,i+1)))"
+  },
+  {
+    "id": "unicode-04",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:[...x.slice(0,x.lastIndexOf(\":\")).normalize(\"NFC\")].length-Number(x.slice(x.lastIndexOf(\":\")+1)))",
+    "b": "xs=>xs.filter((x,i)=>xs.lastIndexOf(x)===i)"
+  },
+  {
+    "id": "unicode-05",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:[...x.slice(0,x.lastIndexOf(\":\")).normalize(\"NFC\")].length-Number(x.slice(x.lastIndexOf(\":\")+1)))",
+    "b": "xs=>xs.map((_,i)=>xs.slice(0,i+1).sort((a,b)=>a-b)[Math.floor(i/2)])"
+  },
+  {
+    "id": "unicode-06",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:[...x.slice(0,x.lastIndexOf(\":\")).normalize(\"NFC\")].length-Number(x.slice(x.lastIndexOf(\":\")+1)))",
+    "b": "xs=>xs.reduce((a,x)=>{if(a.at(-1)?.[0]===x)a.at(-1)[1]++;else a.push([x,1]);return a},[])"
+  },
+  {
+    "id": "unicode-07",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:[...x.slice(0,x.lastIndexOf(\":\")).normalize(\"NFC\")].length-Number(x.slice(x.lastIndexOf(\":\")+1)))",
+    "b": "xs=>xs.map(x=>1+new Set(xs.filter(y=>y>x)).size)"
+  },
+  {
+    "id": "unicode-08",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:[...x.slice(0,x.lastIndexOf(\":\")).normalize(\"NFC\")].length-Number(x.slice(x.lastIndexOf(\":\")+1)))",
+    "b": "xs=>xs.map((_,i)=>xs.slice(Math.max(0,i-2),i+1).reduce((a,b)=>a+b,0))"
+  },
+  {
+    "id": "unicode-09",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:[...x.slice(0,x.lastIndexOf(\":\")).normalize(\"NFC\")].length-Number(x.slice(x.lastIndexOf(\":\")+1)))",
+    "b": "xs=>xs.map((x,i)=>xs.slice(i+1).findIndex(y=>y>x)+1)"
+  },
+  {
+    "id": "unicode-10",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:[...x.slice(0,x.lastIndexOf(\":\")).normalize(\"NFC\")].length-Number(x.slice(x.lastIndexOf(\":\")+1)))",
+    "b": "xs=>xs.reduce((a,x,i)=>{const d=x-xs[i-1];a.push(!d?1:d*(xs[i-1]-xs[i-2])<0?a.at(-1)+1:2);return a},[])"
+  },
+  {
+    "id": "settlement-01",
+    "a": "xs=>xs.map(x=>{if(typeof x===\"number\")return x;const q=x.n/x.d,f=Math.floor(q);return q-f===0.5?f+Math.abs(f%2):Math.round(q)||0})",
+    "b": "xs=>xs.filter(x=>x>0)"
+  },
+  {
+    "id": "settlement-02",
+    "a": "xs=>xs.map(x=>{if(typeof x===\"number\")return x;const q=x.n/x.d,f=Math.floor(q);return q-f===0.5?f+Math.abs(f%2):Math.round(q)||0})",
+    "b": "xs=>[...new Set(xs)]"
+  },
+  {
+    "id": "settlement-03",
+    "a": "xs=>xs.map(x=>{if(typeof x===\"number\")return x;const q=x.n/x.d,f=Math.floor(q);return q-f===0.5?f+Math.abs(f%2):Math.round(q)||0})",
+    "b": "xs=>xs.map((_,i)=>Math.max(...xs.slice(0,i+1)))"
+  },
+  {
+    "id": "settlement-04",
+    "a": "xs=>xs.map(x=>{if(typeof x===\"number\")return x;const q=x.n/x.d,f=Math.floor(q);return q-f===0.5?f+Math.abs(f%2):Math.round(q)||0})",
+    "b": "xs=>xs.filter((x,i)=>xs.lastIndexOf(x)===i)"
+  },
+  {
+    "id": "settlement-05",
+    "a": "xs=>xs.map(x=>{if(typeof x===\"number\")return x;const q=x.n/x.d,f=Math.floor(q);return q-f===0.5?f+Math.abs(f%2):Math.round(q)||0})",
+    "b": "xs=>xs.map((_,i)=>xs.slice(0,i+1).sort((a,b)=>a-b)[Math.floor(i/2)])"
+  },
+  {
+    "id": "settlement-06",
+    "a": "xs=>xs.map(x=>{if(typeof x===\"number\")return x;const q=x.n/x.d,f=Math.floor(q);return q-f===0.5?f+Math.abs(f%2):Math.round(q)||0})",
+    "b": "xs=>xs.reduce((a,x)=>{if(a.at(-1)?.[0]===x)a.at(-1)[1]++;else a.push([x,1]);return a},[])"
+  },
+  {
+    "id": "settlement-07",
+    "a": "xs=>xs.map(x=>{if(typeof x===\"number\")return x;const q=x.n/x.d,f=Math.floor(q);return q-f===0.5?f+Math.abs(f%2):Math.round(q)||0})",
+    "b": "xs=>xs.map(x=>1+new Set(xs.filter(y=>y>x)).size)"
+  },
+  {
+    "id": "settlement-08",
+    "a": "xs=>xs.map(x=>{if(typeof x===\"number\")return x;const q=x.n/x.d,f=Math.floor(q);return q-f===0.5?f+Math.abs(f%2):Math.round(q)||0})",
+    "b": "xs=>xs.map((_,i)=>xs.slice(Math.max(0,i-2),i+1).reduce((a,b)=>a+b,0))"
+  },
+  {
+    "id": "settlement-09",
+    "a": "xs=>xs.map(x=>{if(typeof x===\"number\")return x;const q=x.n/x.d,f=Math.floor(q);return q-f===0.5?f+Math.abs(f%2):Math.round(q)||0})",
+    "b": "xs=>xs.map((x,i)=>xs.slice(i+1).findIndex(y=>y>x)+1)"
+  },
+  {
+    "id": "settlement-10",
+    "a": "xs=>xs.map(x=>{if(typeof x===\"number\")return x;const q=x.n/x.d,f=Math.floor(q);return q-f===0.5?f+Math.abs(f%2):Math.round(q)||0})",
+    "b": "xs=>xs.reduce((a,x,i)=>{const d=x-xs[i-1];a.push(!d?1:d*(xs[i-1]-xs[i-2])<0?a.at(-1)+1:2);return a},[])"
+  },
+  {
+    "id": "release-01",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:/^1[.]0[.]0-/.test(x)?-1:parseInt(x.split(\".\")[2],10))",
+    "b": "xs=>xs.filter(x=>x>0)"
+  },
+  {
+    "id": "release-02",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:/^1[.]0[.]0-/.test(x)?-1:parseInt(x.split(\".\")[2],10))",
+    "b": "xs=>[...new Set(xs)]"
+  },
+  {
+    "id": "release-03",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:/^1[.]0[.]0-/.test(x)?-1:parseInt(x.split(\".\")[2],10))",
+    "b": "xs=>xs.map((_,i)=>Math.max(...xs.slice(0,i+1)))"
+  },
+  {
+    "id": "release-04",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:/^1[.]0[.]0-/.test(x)?-1:parseInt(x.split(\".\")[2],10))",
+    "b": "xs=>xs.filter((x,i)=>xs.lastIndexOf(x)===i)"
+  },
+  {
+    "id": "release-05",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:/^1[.]0[.]0-/.test(x)?-1:parseInt(x.split(\".\")[2],10))",
+    "b": "xs=>xs.map((_,i)=>xs.slice(0,i+1).sort((a,b)=>a-b)[Math.floor(i/2)])"
+  },
+  {
+    "id": "release-06",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:/^1[.]0[.]0-/.test(x)?-1:parseInt(x.split(\".\")[2],10))",
+    "b": "xs=>xs.reduce((a,x)=>{if(a.at(-1)?.[0]===x)a.at(-1)[1]++;else a.push([x,1]);return a},[])"
+  },
+  {
+    "id": "release-07",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:/^1[.]0[.]0-/.test(x)?-1:parseInt(x.split(\".\")[2],10))",
+    "b": "xs=>xs.map(x=>1+new Set(xs.filter(y=>y>x)).size)"
+  },
+  {
+    "id": "release-08",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:/^1[.]0[.]0-/.test(x)?-1:parseInt(x.split(\".\")[2],10))",
+    "b": "xs=>xs.map((_,i)=>xs.slice(Math.max(0,i-2),i+1).reduce((a,b)=>a+b,0))"
+  },
+  {
+    "id": "release-09",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:/^1[.]0[.]0-/.test(x)?-1:parseInt(x.split(\".\")[2],10))",
+    "b": "xs=>xs.map((x,i)=>xs.slice(i+1).findIndex(y=>y>x)+1)"
+  },
+  {
+    "id": "release-10",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:/^1[.]0[.]0-/.test(x)?-1:parseInt(x.split(\".\")[2],10))",
+    "b": "xs=>xs.reduce((a,x,i)=>{const d=x-xs[i-1];a.push(!d?1:d*(xs[i-1]-xs[i-2])<0?a.at(-1)+1:2);return a},[])"
+  },
+  {
+    "id": "ledgerday-01",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor((Date.parse(x)-Date.UTC(2024,2,1))/86400000))",
+    "b": "xs=>xs.filter(x=>x>0)"
+  },
+  {
+    "id": "ledgerday-02",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor((Date.parse(x)-Date.UTC(2024,2,1))/86400000))",
+    "b": "xs=>[...new Set(xs)]"
+  },
+  {
+    "id": "ledgerday-03",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor((Date.parse(x)-Date.UTC(2024,2,1))/86400000))",
+    "b": "xs=>xs.map((_,i)=>Math.max(...xs.slice(0,i+1)))"
+  },
+  {
+    "id": "ledgerday-04",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor((Date.parse(x)-Date.UTC(2024,2,1))/86400000))",
+    "b": "xs=>xs.filter((x,i)=>xs.lastIndexOf(x)===i)"
+  },
+  {
+    "id": "ledgerday-05",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor((Date.parse(x)-Date.UTC(2024,2,1))/86400000))",
+    "b": "xs=>xs.map((_,i)=>xs.slice(0,i+1).sort((a,b)=>a-b)[Math.floor(i/2)])"
+  },
+  {
+    "id": "ledgerday-06",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor((Date.parse(x)-Date.UTC(2024,2,1))/86400000))",
+    "b": "xs=>xs.reduce((a,x)=>{if(a.at(-1)?.[0]===x)a.at(-1)[1]++;else a.push([x,1]);return a},[])"
+  },
+  {
+    "id": "ledgerday-07",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor((Date.parse(x)-Date.UTC(2024,2,1))/86400000))",
+    "b": "xs=>xs.map(x=>1+new Set(xs.filter(y=>y>x)).size)"
+  },
+  {
+    "id": "ledgerday-08",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor((Date.parse(x)-Date.UTC(2024,2,1))/86400000))",
+    "b": "xs=>xs.map((_,i)=>xs.slice(Math.max(0,i-2),i+1).reduce((a,b)=>a+b,0))"
+  },
+  {
+    "id": "ledgerday-09",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor((Date.parse(x)-Date.UTC(2024,2,1))/86400000))",
+    "b": "xs=>xs.map((x,i)=>xs.slice(i+1).findIndex(y=>y>x)+1)"
+  },
+  {
+    "id": "ledgerday-10",
+    "a": "xs=>xs.map(x=>typeof x===\"number\"?x:Math.floor((Date.parse(x)-Date.UTC(2024,2,1))/86400000))",
+    "b": "xs=>xs.reduce((a,x,i)=>{const d=x-xs[i-1];a.push(!d?1:d*(xs[i-1]-xs[i-2])<0?a.at(-1)+1:2);return a},[])"
+  }
+]
