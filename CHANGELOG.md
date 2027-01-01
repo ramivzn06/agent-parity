@@ -2,6 +2,11 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 4.0.0-rc.2
+
+- Navigate Studio using the sidebar and keyboard search. Switch between light and dark mode and inspect first-pass, recovered and failed tasks separately.
+- Explore the public Arena using mobile results cards, sortable rankings and task-level evidence.
+
 ## 4.0.0-rc.1 · integrated preview
 
 - Launch Studio for local findings, comparisons, timelines, experiments and instruction reviews.

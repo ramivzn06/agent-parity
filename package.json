@@ -1,6 +1,6 @@
 {
   "name": "agent-parity",
-  "version": "4.0.0-rc.1",
+  "version": "4.0.0-rc.2",
   "description": "Read-only diagnosis of whether AI coding agents see the same instructions, skills, and MCP servers in a repository.",
   "license": "MIT",
   "type": "module",

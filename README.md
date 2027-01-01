@@ -13,7 +13,7 @@ Observe. Measure. Improve.
 
 [Explore the public Arena](https://ramivzn06.github.io/agent-parity/) · [Evaluation protocol](docs/arena.md) · [Open policy standard](docs/standard.md)
 
-### Studio preview · 4.0.0-rc.1
+### Studio preview · 4.0.0-rc.2
 
 Build this branch with `npm ci && npm run build`. From your project, run the compiled CLI or install the preview archive. The plain npm command may still resolve to the previous stable release.
 
@@ -21,7 +21,7 @@ Build this branch with `npm ci && npm run build`. From your project, run the com
 agent-parity studio
 ```
 
-Open the loopback URL printed in your terminal. Keep it private. Go to Experiments to run the reference solvers, Compare to inspect failures and Live to see activity. Stop with Ctrl+C. The local server accepts only the built-in reference experiment and instruction review. Run trusted custom adapters from the CLI.
+Open the loopback URL printed in your terminal. Press Cmd+K or Ctrl+K to find a page or jump to an issue by file or rule ID. The moon button switches the color theme. Keep it private. Go to Experiments to run the reference solvers, Compare to inspect failures and Live to see activity. Stop with Ctrl+C. The local server accepts only the built-in reference experiment and instruction review. Run trusted custom adapters from the CLI.
 
 - `agent-parity session` records synthetic Claude and Codex startup/request evidence plus a separate count of static project conflicts. It does not record your personal sessions.
 - `agent-parity arena --repeat 2` tests JavaScript arithmetic repairs. `agent-parity history --export` writes synthetic JSONL to stdout.

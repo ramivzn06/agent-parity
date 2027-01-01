@@ -1,3 +1,4 @@
+import { Script } from "node:vm";
 import { it, expect } from "vitest";
 import { startStudio } from "../src/studio.js";
 import { events, experiment, history, corpus, ranking } from "../src/lab.js";
@@ -35,7 +36,12 @@ it("serves only authorized local sessions, never executes adapters from HTTP and
     expect((await fetch(origin)).status).toBe(403);
     const html = await fetch(url);
     expect(html.headers.get("content-security-policy")).toContain("frame-ancestors 'none'");
-    expect(await html.text()).toContain("Agent Parity Studio");
+    const page = await html.text();
+    expect(page).toContain("Agent Parity Studio");
+    expect(page).toContain("Quick search");
+    const client = page.match(/<script nonce="[^"]+">([\s\S]*?)<\/script>/);
+    expect(client).not.toBeNull();
+    expect(() => new Script(client![1]!)).not.toThrow();
     const post = (route: string, data: object, from = origin) =>
       fetch(url + route, {
         method: "POST",
