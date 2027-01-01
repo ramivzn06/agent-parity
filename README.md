@@ -33,9 +33,33 @@ Node.js 20+ · Zero runtime dependencies · No API key · No model calls
 [![npm version](https://img.shields.io/npm/v/agent-parity)](https://www.npmjs.com/package/agent-parity)
 [![npm downloads](https://img.shields.io/npm/dm/agent-parity)](https://www.npmjs.com/package/agent-parity)
 
+## Test your agent instructions like code
+
+Will Claude Code and Codex both find AGENTS.md when editing your login page? In the local 2.1 build, choose a real file and run this from your project root.
+
+```bash
+agent-parity verify --init src/auth/login.ts
+```
+
+This creates `agent-parity.tests.json` once and runs the checks immediately. A failure is useful. Run `agent-parity doctor` to preview repairs, then `agent-parity verify` to check again. Commit the test file to repeat these checks on every pull request.
+
+To keep a Cursor rule confined to application code, edit the suite like this.
+
+```json
+{
+  "tests": [
+    { "file": "src/auth/login.ts", "agents": ["claude", "codex"], "require": ["AGENTS.md"] },
+    { "file": "src/auth/login.ts", "agents": ["cursor"], "require": [".cursor/rules/auth.mdc"] },
+    { "file": "docs/intro.md", "agents": ["cursor"], "forbid": [".cursor/rules/auth.mdc"] }
+  ]
+}
+```
+
+Choose existing files and exact project-relative instruction or rule paths. Change the defaults with `--init src/app.ts --agents cursor --require .cursor/rules/auth.mdc`. Use `verify --json` for all results. Exit 0 means all checks passed, 1 means missing, forbidden or uncertain visibility, and 2 means invalid input or an execution error. An unavailable forbidden source counts as uncertain to catch typos. Checks estimate selection from project files. They cannot prove that a live agent followed a rule.
+
 ## Follow one file from diagnosis to repair
 
-With the 2.0 build installed, run these from your project root. Replace the example file with one of yours.
+With the local build installed, run these from your project root. Replace the example file with one of yours.
 
 ```bash
 agent-parity trace src/auth/login.ts --explain

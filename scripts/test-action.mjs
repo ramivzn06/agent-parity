@@ -61,6 +61,22 @@ try {
     assert.equal(fs.readFileSync(env.GITHUB_OUTPUT, "utf8").trim(), "status=" + status);
     assert.equal(fs.readFileSync(path.join(cwd, "agent-parity-diff.md"), "utf8").includes("INS02"), !!status);
   }
+  fs.writeFileSync(
+    path.join(cwd, "agent-parity.tests.json"),
+    JSON.stringify({ tests: [{ file: "AGENTS.md", agents: ["claude"], require: ["AGENTS.md"] }] }),
+  );
+  for (const status of [1, 0]) {
+    if (!status) fs.writeFileSync(path.join(cwd, "CLAUDE.md"), "@AGENTS.md");
+    fs.writeFileSync(env.GITHUB_OUTPUT, "");
+    const result = spawnSync("bash", ["-c", script], {
+      cwd,
+      env: { ...env, AP_AGENTS: "claude", AP_FAIL_ON: "none", AP_VERIFY: "true" },
+      encoding: "utf8",
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(fs.readFileSync(env.GITHUB_OUTPUT, "utf8").trim(), "status=" + status);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(cwd, "agent-parity-verify.json"), "utf8")).passed, !status);
+  }
 } finally {
   fs.rmSync(cwd, { recursive: true, force: true });
 }

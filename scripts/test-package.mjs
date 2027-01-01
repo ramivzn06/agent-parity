@@ -37,7 +37,17 @@ try {
   assert.match(run("doctor"), /INS02/);
   run("--html", "--fail-on", "none");
   assert.match(fs.readFileSync(path.join(cwd, "agent-parity.html"), "utf8"), /CON01/);
+  fs.writeFileSync(path.join(cwd, "login.ts"), "");
+  assert.throws(
+    () => run("verify", "--init", "login.ts", "--json"),
+    (e) => e.status === 1 && JSON.parse(e.stdout).results.length === 2,
+  );
+  assert.throws(
+    () => run("verify", "--init", "login.ts"),
+    (e) => e.status === 2,
+  );
   run("doctor", "--write", "--yes");
+  assert.equal(JSON.parse(run("verify", "--json")).passed, true);
   assert.match(run("undo"), /Restored/);
   assert.equal(fs.readFileSync(path.join(cwd, "CLAUDE.md"), "utf8"), original);
   console.log("Packed CLI passed without installed dependencies", pkg.version);

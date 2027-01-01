@@ -5,6 +5,10 @@ branding:
   icon: check-circle
   color: green
 inputs:
+  verify:
+    description: Run agent-parity.tests.json from the project directory and require every visibility check to pass
+    required: false
+    default: "false"
   base-ref:
     description: Optional Git revision. Enforce only newly introduced findings and visibility losses.
     required: false
@@ -41,6 +45,7 @@ runs:
       shell: bash
       env:
         AP_BASE: ${{ inputs.base-ref }}
+        AP_VERIFY: ${{ inputs.verify }}
         AP_PATH: ${{ inputs.path }}
         AP_FAIL_ON: ${{ inputs.fail-on }}
         AP_AGENTS: ${{ inputs.agents }}
@@ -86,6 +91,21 @@ runs:
           process.stdout.write(api.formatGithub(report));
           if (process.env.AP_SARIF) fs.writeFileSync(process.env.AP_SARIF, api.formatSarif(report));
         '
+        if [ "${AP_VERIFY:-false}" = true ]; then
+          VERIFY_STATUS=0
+          (cd -- "$AP_PATH" && node "$GITHUB_ACTION_PATH/dist/cli.js" verify --json) > agent-parity-verify.json || VERIFY_STATUS=$?
+          if [ "$VERIFY_STATUS" -gt 1 ]; then exit "$VERIFY_STATUS"; fi
+          if [ "$VERIFY_STATUS" -eq 1 ]; then STATUS=1; fi
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import { pathToFileURL } from "node:url";
+            const api=await import(pathToFileURL(process.env.GITHUB_ACTION_PATH+"/dist/index.js"));
+            const text=api.formatVerification(JSON.parse(fs.readFileSync("agent-parity-verify.json","utf8")));
+            const safe=text.split("\n").map(line=>"    "+line.replace(/[\x00-\x1f\x7f]/g," ")).join("\n");
+            console.log(safe);
+            if(process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"\n### Visibility tests\n\n"+safe+"\n");
+          '
+        fi
         echo "status=$STATUS" >> "$GITHUB_OUTPUT"
     - name: Comment on pull request
       if: ${{ inputs.comment-pr == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}

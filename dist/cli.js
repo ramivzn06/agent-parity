@@ -250,6 +250,8 @@ function helpText() {
     return `agent-parity — see whether coding agents load the same repo instructions, skills, and MCP servers
 
 Usage:
+  agent-parity verify [--json]
+  agent-parity verify --init <file> [--agents claude,codex] [--require AGENTS.md]
   agent-parity trace <file> [--explain] [--json]
   agent-parity doctor [path] [--write] [--yes]
   agent-parity undo [path] [--dry-run]
@@ -327,7 +329,7 @@ Each finding prints a short explanation and the official doc for that loading ru
 `;
 }
 export async function main(argv = process.argv.slice(2)) {
-    if (["trace", "context", "doctor", "undo", "diff"].includes(argv[0] ?? "") &&
+    if (["verify", "trace", "context", "doctor", "undo", "diff"].includes(argv[0] ?? "") &&
         !argv.includes("--help") &&
         !argv.includes("-h")) {
         try {

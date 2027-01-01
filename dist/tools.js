@@ -16,6 +16,8 @@ export async function tool(argv, parseAgents) {
         allowPositionals: true,
         strict: true,
         options: {
+            init: { type: "string" },
+            require: { type: "string" },
             agents: { type: "string" },
             json: { type: "boolean" },
             explain: { type: "boolean" },
@@ -29,6 +31,7 @@ export async function tool(argv, parseAgents) {
         },
     });
     const flags = {
+        verify: ["init", "require", "agents", "json"],
         trace: ["agents", "json", "explain"],
         context: ["agents", "json"],
         doctor: ["agents", "write", "yes", "dry-run", "semantic", "conflicts"],
@@ -38,6 +41,19 @@ export async function tool(argv, parseAgents) {
     for (const k of Object.keys(v))
         if (!flags[cmd]?.includes(k))
             throw new Error("Unsupported option for " + cmd + ": --" + k);
+    if (cmd === "verify") {
+        if (p.length || (!v.init && (v.require !== undefined || v.agents !== undefined || v.init !== undefined)))
+            throw new Error("Run agent-parity verify or agent-parity verify --init <file> --agents claude,codex");
+        const { verifyProject, initVerification, formatVerification } = await import("./verify.js");
+        if (v.init) {
+            initVerification(process.cwd(), v.init, parseAgents(v.agents ?? "claude,codex"), v.require ?? "AGENTS.md");
+            if (!v.json)
+                process.stdout.write("Created agent-parity.tests.json. Run agent-parity verify again after edits.\n");
+        }
+        const report = verifyProject(process.cwd());
+        process.stdout.write(v.json ? JSON.stringify(report, null, 2) + "\n" : formatVerification(report));
+        return report.passed ? 0 : 1;
+    }
     if (p.length > (cmd === "diff" ? 2 : 1))
         throw new Error("Too many arguments for " + cmd + ". See --help.");
     if (cmd === "trace" && !p[0])

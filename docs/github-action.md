@@ -73,3 +73,7 @@ In a checkout containing this Action, fetch the base revision and compare it wit
 An empty base keeps the full scan. With a base, error blocks new errors. Warn also blocks new warnings and lost sources. None reports changes without blocking. Invalid revisions fail the run. The job summary and optional same-repository comment show source counts and changes. See agent-parity-diff.json for the full delta. SARIF and the regular JSON still describe the entire current tree.
 
 The comparison counts instructions, imports, always-on rules, skills and MCP names. It cannot confirm what a running client selected. It reads Git blobs without checking out another branch, skips submodules and limits each snapshot to 128 MiB including overhead. Use a smaller project path for larger repositories. External or unresolved snapshot links can stop the comparison.
+
+## Enforce visibility tests (2.1 source build)
+
+Add `verify: "true"` under the Action’s `with` block and commit agent-parity.tests.json in the selected project directory. The default is off. This gate runs independently of fail-on and base-ref. An uncertain result blocks the gate. Inspect the job summary or agent-parity-verify.json for details. Review changes to the suite alongside changes to project rules.

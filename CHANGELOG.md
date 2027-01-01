@@ -2,6 +2,11 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 2.1.0 (unreleased)
+
+- Turn file traces into repeatable visibility tests with verify --init, require and forbid.
+- Run the same suite from the CLI, the JavaScript API and the optional verify input in the GitHub Action.
+
 ## 2.0.0 (unreleased)
 
 This build combines four planned milestones. No intermediate release is implied.
