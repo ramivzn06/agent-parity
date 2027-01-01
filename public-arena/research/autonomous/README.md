@@ -10,7 +10,7 @@ A suggests actions. B constrains the calls through the first TEST and adds a cal
 
 The [catalog](catalog/) indexes 300 tasks. The optional Python runner can load 299 evaluation definitions. It excludes sympy__sympy-13177 due to inconsistent test metadata. Six tasks lack regression labels. The runner reads Python blobs up to 250 KB by commit, without checkout. The model sees the problem and limited source excerpts. It can read, replace unique text across files and submit. No shell, reference patch or grading data is exposed through these tools. Ten calls, no pre-submission tests. The optional grader runs separately. Use only a disposable isolated machine.
 
-On psf__requests-2317, models 0 and 1 exhausted the budget. Model 2 submitted [this change](evidence/requests2/model.patch). The [alias](https://github.com/psf/requests/blob/091991be0da19de9108dbe5e3752917fea3d7fdc/requests/compat.py#L111) already resolves to str. No Docker grading ran. No SWE-bench score is claimed.
+On psf__requests-2317, models 0 and 1 exhausted the budget. Model 2 submitted [this change](evidence/requests2/model.patch). The [alias](https://github.com/psf/requests/blob/091991be0da19de9108dbe5e3752917fea3d7fdc/requests/compat.py#L111) already resolves to str. Offline Docker failed on the same tests with and without the change. See [evidence](fleet/requests.json). No SWE-bench score is claimed.
 
 ## Français
 
@@ -20,7 +20,7 @@ A suggère les étapes. B impose le format des actions jusqu’au premier TEST e
 
 Le catalogue répertorie 300 tickets. Le moteur Python charge 299 définitions. Les tests de sympy__sympy-13177 divergent entre versions. Six tickets ne recensent aucun contrôle de non-régression. Le moteur lit les fichiers Python de 250 ko maximum à la révision indiquée, sans extraire le dépôt. Le modèle reçoit le ticket et des extraits de code. Il peut lire, remplacer du texte unique dans plusieurs fichiers et soumettre sa modification. Il dispose de dix appels, sans terminal, solution de référence ni tests avant soumission. La validation Docker facultative nécessite une machine isolée et jetable.
 
-Sur psf__requests-2317, les modèles 0 et 1 ont épuisé leurs dix appels. Le modèle 2 a soumis un changement qui remplace un alias de str par str. Docker était arrêté. Aucun score SWE-bench n’est attribué.
+Sur psf__requests-2317, les modèles 0 et 1 ont épuisé leurs dix appels. Le modèle 2 a soumis un changement qui remplace un alias de str par str. Les deux essais Docker hors ligne échouent sur les mêmes tests. Voir les [preuves](fleet/requests.json). Aucun score SWE-bench n’est attribué.
 
 ## Offline / Hors ligne
 

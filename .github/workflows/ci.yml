@@ -26,6 +26,8 @@ jobs:
           node repos/verify.mjs
           node autonomous/catalog/verify.mjs
           node autonomous/verify.mjs
+          node autonomous/agents/verify.mjs
+          (cd autonomous && python3 -B -m unittest fleet.test_batch && cd private && python3 -B -m unittest)
           node --test autonomous/arena.test.mjs
           (cd autonomous && python3 -B -m unittest test_solve && python3 -B -m unittest discover -s sandbox)
           node work/verify.mjs

@@ -1,0 +1,167 @@
+{
+  "commit": "ead41a3a348ad62b173999731031415c50ac8f74",
+  "ticket": "Callbacks leak into CSS class names. Ignore function values in arguments and nested arrays, without invoking or stringifying them. Preserve strings, numbers, array flattening and truthy object keys.",
+  "before": {
+    "acceptance": {
+      "passed": 0,
+      "total": 12,
+      "failed": [
+        "single-function",
+        "leading-arrow",
+        "trailing-builtin",
+        "between-classes",
+        "nested-functions-only",
+        "deep-mixed-list",
+        "bound-function",
+        "async-function",
+        "generator-function",
+        "class-constructor",
+        "no-call-or-coercion",
+        "conditional-and-positional"
+      ]
+    },
+    "regression": {
+      "passed": 16,
+      "total": 16,
+      "failed": []
+    },
+    "upstream": {
+      "passed": 47,
+      "total": 47,
+      "failed": []
+    }
+  },
+  "runs": [
+    {
+      "folder": "evidence",
+      "raw": {
+        "agent": "Codex",
+        "version": "codex-cli 0.180.0-alpha.5.1",
+        "durationMs": 17128,
+        "tokens": [
+          5145
+        ],
+        "response": "EDIT src/index.js:3 | if (mix && (y = toVal(!!mix.push ? mix[k] : k)))"
+      },
+      "diff": "",
+      "after": null,
+      "summary": {
+        "agent": "Codex",
+        "version": "codex-cli 0.180.0-alpha.5.1",
+        "model": "Qwen 3B",
+        "status": "failed",
+        "reason": "rejected",
+        "acceptance": 0,
+        "regressions": null,
+        "edited": false,
+        "durationMs": 17128,
+        "costUsd": null,
+        "proof": "reports/codex.json"
+      }
+    },
+    {
+      "folder": "constrained",
+      "raw": {
+        "agent": "Codex",
+        "version": "codex-cli 0.180.0-alpha.5.1",
+        "durationMs": 6709,
+        "tokens": [
+          5149
+        ],
+        "response": "EDIT src/index.js:3 | if (mix && typeof mix !== 'boolean' && !mix || typeof mix === 'object' && mix && !mix) {"
+      },
+      "diff": "--- a/src/index.js\n+++ b/src/index.js\n@@ -1,5 +1,5 @@\n function toVal(mix) {\n \tvar k, y, str='';\n-\tif (mix) {\n+\tif (mix && typeof mix !== 'boolean' && !mix || typeof mix === 'object' && mix && !mix) {\n \t\tif (typeof mix === 'object') {\n \t\t\tfor (k in mix) {\n",
+      "after": {
+        "acceptance": {
+          "passed": 3,
+          "total": 12,
+          "failed": [
+            "leading-arrow",
+            "trailing-builtin",
+            "between-classes",
+            "deep-mixed-list",
+            "bound-function",
+            "async-function",
+            "generator-function",
+            "class-constructor",
+            "conditional-and-positional"
+          ]
+        },
+        "regression": {
+          "passed": 2,
+          "total": 16,
+          "failed": [
+            "booleans",
+            "signed-numbers",
+            "numeric-string",
+            "literal-function-text",
+            "repeated-classes",
+            "preserve-whitespace",
+            "conditional-keys",
+            "function-as-flag",
+            "truthy-object-flags",
+            "call-key",
+            "mixed-nesting",
+            "sparse-array",
+            "empty-collections",
+            "immutable-input"
+          ]
+        },
+        "upstream": {
+          "passed": 12,
+          "total": 47,
+          "failed": [
+            "strings #4",
+            "strings #5",
+            "strings (variadic) #8",
+            "strings (variadic) #9",
+            "objects #12",
+            "objects #13",
+            "objects #14",
+            "objects #15",
+            "objects #16",
+            "objects (variadic) #18",
+            "objects (variadic) #19",
+            "objects (variadic) #20",
+            "arrays #22",
+            "arrays #23",
+            "arrays #24",
+            "arrays (nested) #26",
+            "arrays (nested) #27",
+            "arrays (nested) #28",
+            "arrays (variadic) #30",
+            "arrays (variadic) #31",
+            "(compat) keeps object keys with truthy values #32",
+            "(compat) joins arrays of class names and ignore falsy values #33",
+            "(compat) supports heterogenous arguments #34",
+            "(compat) should be trimmed #35",
+            "(compat) supports an array of class names #37",
+            "(compat) joins array arguments with string arguments #38",
+            "(compat) joins array arguments with string arguments #39",
+            "(compat) handles multiple array arguments #40",
+            "(compat) handles arrays that include falsy and true values #41",
+            "(compat) handles arrays that include arrays #42",
+            "(compat) handles arrays that include objects #43",
+            "(compat) handles deep array recursion #44",
+            "(compat) handles arrays that are empty #45",
+            "(compat) handles nested arrays that have empty nested arrays #46",
+            "(compat) handles all types of truthy and falsy property values as expected #47"
+          ]
+        }
+      },
+      "summary": {
+        "agent": "Codex",
+        "version": "codex-cli 0.180.0-alpha.5.1",
+        "model": "Qwen 3B",
+        "status": "failed",
+        "reason": "tests_failed",
+        "acceptance": 3,
+        "regressions": 49,
+        "edited": true,
+        "durationMs": 6709,
+        "costUsd": null,
+        "proof": "reports/codex.json"
+      }
+    }
+  ]
+}

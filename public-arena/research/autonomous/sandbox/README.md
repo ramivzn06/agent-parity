@@ -10,7 +10,7 @@ Run the commands below from this directory. The first command downloads only the
 
 Use a git diff with ordinary edits to 1–32 existing files, up to 256 KiB. No renames, additions, deletions of files, hidden paths or common test paths. Git applies all changes together inside a fresh container. No host mounts or network. Limits are 2 CPUs, 4 GiB RAM, 256 processes, 600 seconds and 16 MiB of test output. The host should also enforce a disk quota.
 
-The catalog and grading dataset have identical project, base commit and test lists on 299 tickets. The runner excludes sympy__sympy-13177 because its expected tests changed. Loading evaluation scripts does not mean running them. No Docker results are claimed here.
+The catalog and grading dataset have identical project, base commit and test lists on 299 tickets. The runner excludes sympy__sympy-13177 because its expected tests changed. Loading evaluation scripts does not mean running them. See [paired Docker trials](../fleet/).
 
 Inspect FAIL_TO_PASS and PASS_TO_PASS in the JSON report. Exit 0 means resolved with no failures in either set, 1 means graded but unresolved, 2 means ungraded. Evaluation time excludes model inference. Cost and autonomy are unknown from a patch alone.
 
