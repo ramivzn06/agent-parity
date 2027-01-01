@@ -20,8 +20,14 @@ article>p{margin:0;padding:13px 20px;font-size:13px;border-top:1px solid var(--b
 @media(min-width:731px) and (max-width:1150px){#leaderboard td,#leaderboard th{padding:10px 7px;font-size:12px}#rank progress{display:none}}
 @media(max-width:730px){.toplinks{gap:12px}.outcomes{padding:0 15px 15px}.legend{gap:6px 12px;font-size:12px}.legend .shown{margin-left:0;width:100%}#details .tools{justify-content:space-between}#details .tools label:first-child{flex:1;min-width:145px}#details .empty{padding:4px;justify-content:center;flex-wrap:wrap}.toplinks .primary{padding:6px 10px}.toplinks .gh span{display:none}.toplinks .gh svg{width:19px;height:19px}.toplinks .gh{padding:7px}.actions .button{font-size:13px}}
 @media(max-width:370px){nav{padding:0 9px}.toplinks{gap:5px}.toplinks .primary{font-size:13px}.metrics svg{display:none}#details .tools label:first-child{flex-basis:100%}}
+#lang{padding:5px;width:auto;min-width:52px;font-weight:600}
+:lang(fr) #leaderboard th{white-space:normal}
+:lang(fr) .tools label{min-width:0}
+@media(max-width:730px){.tools label{grid-template-columns:58px minmax(0,1fr)}.actions{flex-wrap:wrap}}
+@media(max-width:460px){.toplinks{gap:4px}.toplinks .primary svg{display:none}.brand img{width:110px}.toplinks .primary{padding:6px}.toplinks .gh{padding:3px}}
+@media(max-width:350px){.brand img{width:92px}.toplinks .primary{font-size:12px}.toplinks .gh svg{width:16px}}
 </style></head><body>
-<nav aria-label="Project"><div class="brand"><img class="logo-light" alt="agent-parity" width="160" height="40" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMTYwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjE2MCI+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMjApIj4KICAgIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyQTg2QSIgc3Ryb2tlLXdpZHRoPSI5Ii8+CiAgICA8cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMTJBODZBIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjE2MCIgeT0iMTAyIiBmb250LWZhbWlseT0iSmV0QnJhaW5zIE1vbm8sIERlamFWdSBTYW5zIE1vbm8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSI1NiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE2MTgxRCI+YWdlbnQtcGFyaXR5PC90ZXh0Pgo8L3N2Zz4="><span>Arena</span></div><div class="toplinks"><a class="gh" aria-label="GitHub" href="https://github.com/ramivzn06/agent-parity"><span>GitHub</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L9 15M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></svg></a><a href="./studio/" class="button primary">Open Studio <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></nav>
+<nav aria-label="Project"><div class="brand"><img class="logo-light" alt="agent-parity" width="160" height="40" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMTYwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjE2MCI+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMjApIj4KICAgIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyQTg2QSIgc3Ryb2tlLXdpZHRoPSI5Ii8+CiAgICA8cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMTJBODZBIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjE2MCIgeT0iMTAyIiBmb250LWZhbWlseT0iSmV0QnJhaW5zIE1vbm8sIERlamFWdSBTYW5zIE1vbm8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSI1NiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE2MTgxRCI+YWdlbnQtcGFyaXR5PC90ZXh0Pgo8L3N2Zz4="><span>Arena</span></div><div class="toplinks"><select id="lang" aria-label="Language"><option lang="en" value="en">EN</option><option lang="fr" value="fr">FR</option></select><a class="gh" aria-label="GitHub" href="https://github.com/ramivzn06/agent-parity"><span>GitHub</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L9 15M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></svg></a><a href="./studio/" class="button primary">Open Studio <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></nav>
 <aside aria-label="Arena navigation">
 <div class="caption">Evaluation</div>
 <a href="#overview"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</a>
@@ -56,13 +62,82 @@ article>p{margin:0;padding:13px 20px;font-size:13px;border-top:1px solid var(--b
 <footer>Agent Parity · arithmetic-v1 &nbsp; No uploads or analytics.</footer></main>
 <script>
 const el=id=>document.getElementById(id);let groups=[],active;
-function row(parent,values){const tr=el(parent).insertRow();for(const [i,v] of values.entries()){const td=tr.insertCell();td.dataset.label=tr.closest("table").tHead.rows[0].cells[i].textContent;if(parent==="cases"&&i===2)td.dataset.outcome=v; if(v instanceof Node)td.append(v);else td.textContent=v}}
+const french = {
+  "Agent Parity Arena · Code repair":"Agent Parity Arena · Correction de code",
+  "Project":"Projet", "Language":"Langue", "Open Studio":"Ouvrir Studio", "Arena navigation":"Navigation dans Arena",
+  "Evaluation":"Évaluation", "Overview":"Vue d’ensemble", "Leaderboard":"Classement", "Task results":"Résultats par tâche",
+  "Research":"Recherche", "Methodology":"Méthode", "Data & source":"Données et code", "Standard v1":"Norme v1",
+  "Pilot":"Étude pilote", "Code repair":"Correction de code", "Results JSON":"Résultats JSON",
+  "Final outcomes":"Résultats finaux", "Repair tasks":"Tâches de correction", "Checks per task":"Tests par tâche",
+  "Trials per task":"Essais par tâche", "Repair leaderboard":"Classement des solutions", "Group":"Groupe",
+  "Reference algorithms":"Algorithmes de référence", "Qwen · prompt comparison":"Qwen · comparaison des consignes",
+  "Sort by":"Trier par", "Tasks passed":"Tâches réussies", "First attempt":"Premier essai", "Recoveries":"Réussites au second essai",
+  "Elapsed time":"Durée", "Runner":"Solution", "Pass rate":"Taux de réussite", "First pass":"Réussi du premier coup",
+  "Recovered":"Réussi après correction", "Checks passed":"Tests réussis", "Other edits":"Autres modifications",
+  "Total time":"Durée totale", "API cost":"Coût de l’API", "Task":"Tâche", "All tasks":"Toutes les tâches",
+  "Only failures":"Échecs seuls", "Failed":"Échec", "Trial":"Essai", "Outcome":"Résultat", "Checks":"Tests",
+  "Failure reason":"Cause de l’échec", "Reproduction":"Reproduire l’étude",
+  "This is a small synthetic study. Repetitions are not independent tasks. The general-purpose model and the hand-built solvers have different capabilities. Compare within each group only. No commercial model was evaluated.":"Cette étude porte sur quelques tâches synthétiques. Répéter une tâche ne crée pas une tâche indépendante. Le modèle généraliste et les algorithmes spécialisés ont des capacités différentes. Comparez les résultats au sein de chaque groupe uniquement. Aucun modèle commercial n’a été évalué.",
+  "A pass requires the function signature, allowed expression, all checks and no unrelated edits. One retry per failure.":"Pour réussir, il faut conserver la signature de la fonction, utiliser une expression autorisée, réussir tous les tests et éviter toute modification sans rapport avec la tâche. Un seul nouvel essai est autorisé après un échec.",
+  "Download":"Téléchargez", "and":"et", "into one folder and run":"dans le même dossier, puis lancez",
+  "with Node 20+. For the optional Qwen adapters below, review their source and use":"avec Node.js 20 ou plus récent. Si vous souhaitez utiliser les adaptateurs Qwen ci-dessous, examinez leur code, puis lancez",
+  "Agent Parity 4.0.0-rc.1 on Apple Silicon. Both groups used two trials and identical tests. Time includes process startup and retry. A dash means cost was not supplied. The reference solvers search a restricted grammar. Only the second expands its search on retry.":"Agent Parity 4.0.0-rc.1 sur Apple Silicon. Les deux groupes ont effectué deux essais par tâche avec les mêmes tests. La durée inclut le démarrage du processus et la nouvelle tentative. Un tiret indique un coût inconnu. Les deux algorithmes de référence recherchent des expressions dans une grammaire restreinte. Seul le second élargit sa recherche après un échec.",
+  "Full methodology":"Méthode détaillée (EN)", "Evaluator source":"Code de l’évaluateur",
+  "The local model is Qwen2.5 0.5B Instruct Q4_K_M on llama-server build 12110, CPU, context 2048, temperature 0, seeds 42 and 43. The direct adapter receives the task and file. The examples adapter also sends visible examples. Both receive feedback on retry. The harness cannot verify model attention. Copy":"Le modèle local Qwen2.5 0.5B Instruct Q4_K_M fonctionne sur processeur avec llama-server version 12110, un contexte de 2 048 jetons, une température de 0 et les graines 42 et 43. L’adaptateur direct reçoit la tâche et le fichier. L’adaptateur examples transmet aussi les exemples visibles. Les deux reçoivent un retour après un échec. Le dispositif ne permet pas de vérifier ce qui a retenu l’attention du modèle. Copiez",
+  "to qwen-examples.mjs and run the local model on port 19361.":"dans qwen-examples.mjs, puis lancez le modèle local sur le port 19361.",
+  "24 synthetic reference records":"24 résultats de référence synthétiques", "MIT license for reference data and code":"Licence MIT des données de référence et du code",
+  "Policy example":"Exemple de politique", "JSON Schema":"Schéma JSON", "Policy parser":"Analyseur de politiques",
+  "Agent Parity · arithmetic-v1   No uploads or analytics.":"Agent Parity · arithmetic-v1 · Aucun envoi de fichiers ni suivi d’audience.",
+  "Deterministic solvers · no inference":"Algorithmes déterministes · sans inférence", "Qwen2.5 0.5B · two prompt variants":"Qwen2.5 0.5B · deux variantes de consigne",
+  "No failed trials.":"Aucun échec.", "Show all trials":"Afficher tous les essais", "Results unavailable.":"Résultats indisponibles.",
+  "Unsupported expression":"Expression non prise en charge"
+};
+let lang;
+const t = key => lang==='fr' && Object.hasOwn(french,key) ? french[key] : key;
+const localize=[];
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){
+  const node=walker.currentNode, source=node.data, key=source.trim();
+  if(Object.hasOwn(french,key))localize.push(()=>node.data=source.replace(key,t(key)));
+}
+for(const node of document.querySelectorAll('[aria-label]')){
+  const key=node.getAttribute('aria-label');
+  localize.push(()=>node.setAttribute('aria-label',t(key)));
+}
+function language(next){
+  lang=next;
+  document.documentElement.lang=lang;
+  el('lang').value=lang;
+  document.title=t("Agent Parity Arena · Code repair");
+  localize.forEach(update=>update());
+  document.querySelector('.actions a').href=lang==='fr'?'#evidence':'method.md';
+  try{localStorage.setItem('parity-lang',lang)}catch{}
+  if(groups.length)show();
+  else if(el('desc').textContent)el('desc').textContent=t("Results unavailable.");
+}
+const url=new URL(location.href);
+let saved;
+try{saved=localStorage.getItem('parity-lang')}catch{}
+language([url.searchParams.get("lang"),saved,navigator.language.split('-')[0]].find(x=>x==='fr'||x==='en')||'en');
+el('lang').onchange=()=>{
+  language(el('lang').value);
+  const current=new URL(location.href);
+  current.searchParams.set('lang',lang);
+  history.replaceState(null,'',current);
+};
+function reason(value){
+  if(!value)return '—';
+  if(lang!=='fr')return value;
+  return t(value).replace(/^Input (.+) expected (.+)$/,(_,args,n)=>'Entrée '+args+' · résultat attendu '+n.replace('.',','));
+}
+function decimal(n){return n.toFixed(1).replace('.',lang==='fr'?',':'.')}
+function row(parent,values){const tr=el(parent).insertRow();for(const [i,v] of values.entries()){const td=tr.insertCell();td.dataset.label=tr.closest("table").tHead.rows[0].cells[i].textContent;if(parent==="cases"&&i===2)td.dataset.outcome=v; if(v instanceof Node)td.append(v);else td.textContent=parent==="cases"&&i===2?t(v):v}}
 function show(){
 const g=el("group").value,k=el("sort").value,items=groups.filter(r=>r.family===g).sort((a,b)=>(b[k]-a[k])*(k==='durationMs'?-1:1));
-el('desc').textContent=g==='arena'?'Deterministic solvers · no inference':'Qwen2.5 0.5B · two prompt variants';
+el('desc').textContent=t(g==='arena'?'Deterministic solvers · no inference':'Qwen2.5 0.5B · two prompt variants');
 if(!items.includes(active))active=items[0];el('rank').replaceChildren();el('cases').replaceChildren();
-for(const x of items){const b=document.createElement('button');b.textContent=x.agent;b.setAttribute('aria-pressed',String(x===active));b.onclick=()=>{active=x;show();el('rank').querySelector('[aria-pressed=true]').focus()};const s=document.createElement('span'),p=document.createElement('progress');p.setAttribute('aria-label',x.agent+' pass rate');p.value=x.passed;p.max=x.total;s.append(p,' '+x.passed+'/'+x.total+' · '+x.rate.toFixed(1)+'%');row('rank',[b,s,x.firstPass,x.recovered,x.tests-x.failedTests+' / '+x.tests,x.unrelated,x.durationMs.toFixed(1)+' ms',x.costUsd===null?'—':'$'+x.costUsd])}
-el('selected').textContent=active.agent+' · Task results';
+for(const x of items){const b=document.createElement('button');b.textContent=x.agent;b.setAttribute('aria-pressed',String(x===active));b.onclick=()=>{active=x;show();el('rank').querySelector('[aria-pressed=true]').focus()};const s=document.createElement('span'),p=document.createElement('progress');p.setAttribute('aria-label',x.agent+' · '+t('Pass rate'));p.value=x.passed;p.max=x.total;s.append(p,' '+x.passed+'/'+x.total+' · '+decimal(x.rate)+(lang==='fr'?' %':'%'));row('rank',[b,s,x.firstPass,x.recovered,x.tests-x.failedTests+' / '+x.tests,x.unrelated,decimal(x.durationMs)+' ms',x.costUsd===null?'—':lang==='fr'?String(x.costUsd).replace('.',',')+' $US':'$'+x.costUsd])}
+el('selected').textContent=active.agent+' · '+t('Task results');
 const outcomes=active.cases.filter(c=>!el('task').value||c.task===el('task').value);
 const visible=outcomes.filter(c=>!el('miss').checked||!c.passed);
 const first=outcomes.filter(c=>c.first).length;
@@ -77,26 +152,37 @@ for(const [kind,count] of Object.entries({first,retry,failed})){
     el('meter').append(segment);
   }
 }
-el('shown').textContent=visible.length+' of '+outcomes.length+' trials shown';
-for(const c of visible)row('cases',[c.task,c.trial,c.first?'First pass':c.passed?'Recovered':'Failed',c.tests+'/6',c.reason||'—']);
+el('shown').textContent=lang==='fr'?'Essais affichés · '+visible.length+' sur '+outcomes.length:visible.length+' of '+outcomes.length+' trials shown';
+for(const c of visible)row('cases',[c.task,c.trial,c.first?'First pass':c.passed?'Recovered':'Failed',c.tests+'/6',reason(c.reason)]);
 if(!visible.length){
   const cell=el('cases').insertRow().insertCell();
   cell.colSpan=5;
   cell.className='empty';
-  cell.textContent='No failed trials.';
+  cell.textContent=t('No failed trials.');
   const reset=document.createElement('button');
-  reset.textContent='Show all trials';
+  reset.textContent=t('Show all trials');
   reset.onclick=()=>{el('miss').checked=false;show();el('miss').focus()};
   cell.append(reset);
 }
 }
-fetch('results.json').then(r=>r.json()).then(data=>{
+fetch('results.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
  groups=data;
  const tasks=[...new Set(groups.flatMap(g=>g.cases.map(c=>c.task)))].sort();
  for(const task of tasks)el('task').add(new Option(task,task));
  show();
- document.addEventListener('change',show);
-}).catch(()=>el('desc').textContent='Results unavailable.');
+ for(const id of ['group','sort','task','miss'])el(id).onchange=show;
+}).catch(()=>{
+ groups=[];
+ el('desc').textContent=t('Results unavailable.');
+ const retry=document.createElement('button');
+ retry.type='button';
+ const update=()=>retry.textContent=lang==='fr'?'Réessayer':'Retry';
+ localize.push(update);
+ update();
+ retry.onclick=()=>location.reload();
+ el('desc').after(retry);
+ for(const id of ['group','sort','task','miss'])el(id).disabled=true;
+});
 function updateLocation(){
 const hash=location.hash||'#overview'
 document.querySelectorAll('aside a[href^="#"]').forEach(a=>{if(a.hash===hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
