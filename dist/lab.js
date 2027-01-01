@@ -147,17 +147,19 @@ export async function lab(argv) {
             local: { type: "string" },
             port: { type: "string" },
             export: { type: "boolean" },
+            compare: { type: "string" },
         },
     });
     const flags = {
         arena: ["repeat", "adapter", "json", "standard"],
         standard: ["example"],
         session: ["json"],
-        history: ["json", "export"],
+        history: ["json", "export", "compare"],
         optimize: ["local", "json"],
         studio: ["port", "local"],
     };
-    if (positionals.length > (cmd === "standard" ? 1 : 0) || Object.keys(v).some((k) => !flags[cmd]?.includes(k)))
+    if (positionals.length > (cmd === "standard" || (cmd === "history" && v.compare !== undefined) ? 1 : 0) ||
+        Object.keys(v).some((k) => !flags[cmd]?.includes(k)))
         throw Error("Unsupported arguments for " + cmd + ". See --help.");
     const print = (obj, text) => process.stdout.write((v.json ? JSON.stringify(obj, null, 2) : text) + "\n");
     if (cmd === "studio") {
@@ -200,6 +202,14 @@ export async function lab(argv) {
         return run.ranking.some((r) => r.rate < threshold) ? 1 : 0;
     }
     if (cmd === "history") {
+        if (v.compare !== undefined) {
+            if (v.export || !v.compare || !positionals[0])
+                throw Error("Usage: agent-parity history --compare base.json candidate.json [--json]");
+            const { compareRuns, readRun, formatDiff } = await import("./arena-diff.js");
+            const result = compareRuns(readRun(v.compare), readRun(positionals[0]));
+            print(result, formatDiff(result));
+            return result.regressions ? 1 : 0;
+        }
         if (v.export && v.json)
             throw Error("Choose either --export or --json.");
         const runs = history(dir);

@@ -82,6 +82,26 @@ Node.js 20 ou plus récent · Aucune dépendance d’exécution · Aucune clé A
 
 Lancez `agent-parity observe claude` pour observer le démarrage ou `agent-parity probe codex` pour examiner une requête locale. Les deux commandes utilisent des projets temporaires. Pour comparer des réponses réelles par paires, exécutez `agent-parity bench --local NAME=PORT --json` avec votre serveur de modèles local. [Consulter le protocole et les adaptateurs](docs/evaluation.md).
 
+### Repérer une régression dans Arena malgré un score global stable
+
+**Disponible uniquement depuis les sources.** Dans un nouveau clone du dépôt, lancez deux fois les programmes de référence déterministes. La comparaison doit renvoyer le code `0`. Retirez le dernier `--json` pour lire le résumé dans le terminal.
+
+```bash
+npm ci
+npm run build
+node dist/cli.js arena --json > base.json
+node dist/cli.js arena --json > candidate.json
+node dist/cli.js history --compare base.json candidate.json --json
+```
+
+Pour évaluer une modification, créez `base.json` avant le changement et `candidate.json` après. Utilisez uniquement des adaptateurs de confiance. Chaque fichier doit contenir le résultat d’une seule exécution de `arena --json`. Pour chaque agent et chaque tâche, la commande compte les essais réussis qui respectent les règles configurées.
+
+- `0` — Aucune régression observée.
+- `1` — Au moins un agent a réussi moins d’essais sur une tâche, même si un progrès ailleurs compense cette baisse.
+- `2` — Fichier invalide ou résultats incompatibles. Vérifiez la suite de tests, les agents, les consignes, la norme et le nombre de répétitions.
+
+La commande signale les baisses observées sans évaluer leur signification statistique.
+
 ## Tester les instructions des agents comme du code
 
 Claude Code et Codex trouveront-ils tous les deux AGENTS.md en modifiant la page de connexion ? Choisissez un fichier existant et lancez la commande à la racine du projet.
