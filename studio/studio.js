@@ -14,6 +14,7 @@ function tr(key){return lang==='fr'&&Object.hasOwn(french,key)?french[key]:key}
 function message(key){return web&&!data.imported?tr(key):key}
 function eventText(key){return web?tr(key).split(' · ').map(x=>tr(x)).join(' · ').replace(/^(.+) results$/,(_,n)=>n+' '+tr('results')):key}
 function guideLinks(){
+ by('dev100Link').href=(web?'../dev100/':'https://ramivzn06.github.io/agent-parity/dev100/')+'?lang='+lang;
  by('styleLink').href=(web?'../styles.html':'https://ramivzn06.github.io/agent-parity/styles.html')+'?lang='+lang;
  for(const link of document.querySelectorAll('a[href$="tutorial.html"],a[href$="tutorial-en.html"]'))
  link.href=link.getAttribute('href').replace(/tutorial(-en)?\.html$/,lang==='fr'?'tutorial.html':'tutorial-en.html');
