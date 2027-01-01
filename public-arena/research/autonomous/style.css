@@ -1,0 +1,159 @@
+:focus-visible {
+  outline: 3px solid #0064d5;
+  outline-offset: 3px;
+}
+#intro {
+  font-size: 16px;
+  max-width: 79ch;
+}
+section {
+  margin: 24px 0;
+}
+section h2 {
+  margin: 0;
+}
+#catalog {
+  border-top: 1px solid #dfe3ea;
+  padding-top: 26px;
+  margin-top: 30px;
+}
+#catalog p {
+  max-width: none;
+  margin: 8px 0 16px;
+}
+#q {
+  width: 380px;
+  flex: 1;
+  min-width: 170px;
+}
+#runs p {
+  max-width: none;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+article {
+  border: 1px solid #dce1e8;
+  border-radius: 8px;
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+h3 {
+  font-size: 17px;
+  margin: 0;
+}
+.bad,
+.good {
+  font-weight: 600;
+  font-size: 13px;
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+.bad {
+  background: #fff1ec;
+}
+.good {
+  background: #e5f7f0;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 18px 0;
+}
+dt {
+  color: #50596a;
+  font-size: 13px;
+}
+dd {
+  font-size: 18px;
+  margin: 2px 0;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+dd small {
+  font-size: 14px;
+}
+progress {
+  accent-color: #0767d4;
+  display: block;
+  width: 94%;
+  height: 10px;
+}
+article footer {
+  border-top: 1px solid #dfe3ea;
+  padding-top: 12px;
+}
+article p,
+footer {
+  font-size: 14px;
+}
+#list {
+  margin: 10px 0;
+}
+#list .line {
+  display: grid;
+  grid-template-columns: 1.6fr 0.7fr 1fr 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#list .line:first-child {
+  background: #f6f7fa;
+  color: #50596a;
+  font-weight: 550;
+}
+#list .line:last-child {
+  border-bottom: 0;
+}
+#list .mobile {
+  display: none;
+}
+#count {
+  font-size: 14px;
+  color: #4d586b;
+}
+@media (max-width: 740px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  article {
+    padding: 14px;
+  }
+  #list .line {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  #list .line:first-child {
+    display: none;
+  }
+  #list .mobile {
+    display: inline;
+  }
+  #list .line span:last-child {
+    grid-column: 1/-1;
+  }
+  #q {
+    width: 100%;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 365px) {
+  header .wrap {
+    gap: 6px;
+  }
+  header img {
+    width: 96px;
+  }
+}
+article details {
+  margin-bottom: 14px;
+}
+article summary {
+  font-size: 14px;
+  color: #005bc7;
+}
