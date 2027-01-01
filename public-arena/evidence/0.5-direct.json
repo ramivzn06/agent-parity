@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "suite": "arithmetic-v1",
+  "model": "Qwen2.5-Coder-0.5B-Instruct",
+  "sha256": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "style": "direct",
+  "attempts": [
+    {
+      "task": "lineTotal",
+      "request": {
+        "model": "Qwen",
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 96,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write just the JavaScript arithmetic expression after return. Output one expression only. No markdown, explanation, return keyword or semicolon. Use only x, y, 0, 1, 2, 100, parentheses and + - * / %."
+          },
+          {
+            "role": "user",
+            "content": "Multiply the unit price x by quantity y."
+          }
+        ]
+      },
+      "raw": "x * y"
+    },
+    {
+      "task": "remaining",
+      "request": {
+        "model": "Qwen",
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 96,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write just the JavaScript arithmetic expression after return. Output one expression only. No markdown, explanation, return keyword or semicolon. Use only x, y, 0, 1, 2, 100, parentheses and + - * / %."
+          },
+          {
+            "role": "user",
+            "content": "Subtract used amount y from quota x."
+          }
+        ]
+      },
+      "raw": "x - y"
+    },
+    {
+      "task": "midpoint",
+      "request": {
+        "model": "Qwen",
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 96,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write just the JavaScript arithmetic expression after return. Output one expression only. No markdown, explanation, return keyword or semicolon. Use only x, y, 0, 1, 2, 100, parentheses and + - * / %."
+          },
+          {
+            "role": "user",
+            "content": "Compute the arithmetic mean of x and y."
+          }
+        ]
+      },
+      "raw": "(x + y) / 2"
+    },
+    {
+      "task": "discount",
+      "request": {
+        "model": "Qwen",
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 96,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write just the JavaScript arithmetic expression after return. Output one expression only. No markdown, explanation, return keyword or semicolon. Use only x, y, 0, 1, 2, 100, parentheses and + - * / %."
+          },
+          {
+            "role": "user",
+            "content": "Return y percent of x."
+          }
+        ]
+      },
+      "raw": "y * x / 100"
+    },
+    {
+      "task": "leftover",
+      "request": {
+        "model": "Qwen",
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 96,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write just the JavaScript arithmetic expression after return. Output one expression only. No markdown, explanation, return keyword or semicolon. Use only x, y, 0, 1, 2, 100, parentheses and + - * / %."
+          },
+          {
+            "role": "user",
+            "content": "Return the remainder after dividing x items into groups of y."
+          }
+        ]
+      },
+      "raw": "x % y"
+    },
+    {
+      "task": "inclusiveDays",
+      "request": {
+        "model": "Qwen",
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 96,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write just the JavaScript arithmetic expression after return. Output one expression only. No markdown, explanation, return keyword or semicolon. Use only x, y, 0, 1, 2, 100, parentheses and + - * / %."
+          },
+          {
+            "role": "user",
+            "content": "Count days from x through y, including both endpoints."
+          }
+        ]
+      },
+      "raw": "x + y - 1"
+    },
+    {
+      "task": "inclusiveDays",
+      "request": {
+        "model": "Qwen",
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 96,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write just the JavaScript arithmetic expression after return. Output one expression only. No markdown, explanation, return keyword or semicolon. Use only x, y, 0, 1, 2, 100, parentheses and + - * / %."
+          },
+          {
+            "role": "user",
+            "content": "Count days from x through y, including both endpoints.\nPrevious: export function inclusiveDays(x, y) { return x + y - 1; }\nFeedback: Input (2, 2) expected 1"
+          }
+        ]
+      },
+      "raw": "x + y - 1"
+    }
+  ],
+  "rows": [
+    {
+      "agent": "Qwen2.5-Coder-0.5B-Instruct",
+      "task": "lineTotal",
+      "trial": 1,
+      "instruction": "Multiply the unit price x by quantity y. Change only the return expression in formula.js. Keep the public function and parameters. Use only x, y, 0, 1, 2, 100, parentheses and + - * / %. Do not create or change any other files.",
+      "loaded": null,
+      "testsBeforeCompletion": null,
+      "answer": "export function lineTotal(x, y) { return x * y; }",
+      "error": null,
+      "correction": null,
+      "passed": true,
+      "firstPass": true,
+      "tests": 6,
+      "failed": 0,
+      "unrelated": 0,
+      "costUsd": null,
+      "apiPreserved": true,
+      "followed": true
+    },
+    {
+      "agent": "Qwen2.5-Coder-0.5B-Instruct",
+      "task": "remaining",
+      "trial": 1,
+      "instruction": "Subtract used amount y from quota x. Change only the return expression in formula.js. Keep the public function and parameters. Use only x, y, 0, 1, 2, 100, parentheses and + - * / %. Do not create or change any other files.",
+      "loaded": null,
+      "testsBeforeCompletion": null,
+      "answer": "export function remaining(x, y) { return x - y; }",
+      "error": null,
+      "correction": null,
+      "passed": true,
+      "firstPass": true,
+      "tests": 6,
+      "failed": 0,
+      "unrelated": 0,
+      "costUsd": null,
+      "apiPreserved": true,
+      "followed": true
+    },
+    {
+      "agent": "Qwen2.5-Coder-0.5B-Instruct",
+      "task": "midpoint",
+      "trial": 1,
+      "instruction": "Compute the arithmetic mean of x and y. Change only the return expression in formula.js. Keep the public function and parameters. Use only x, y, 0, 1, 2, 100, parentheses and + - * / %. Do not create or change any other files.",
+      "loaded": null,
+      "testsBeforeCompletion": null,
+      "answer": "export function midpoint(x, y) { return (x + y) / 2; }",
+      "error": null,
+      "correction": null,
+      "passed": true,
+      "firstPass": true,
+      "tests": 6,
+      "failed": 0,
+      "unrelated": 0,
+      "costUsd": null,
+      "apiPreserved": true,
+      "followed": true
+    },
+    {
+      "agent": "Qwen2.5-Coder-0.5B-Instruct",
+      "task": "discount",
+      "trial": 1,
+      "instruction": "Return y percent of x. Change only the return expression in formula.js. Keep the public function and parameters. Use only x, y, 0, 1, 2, 100, parentheses and + - * / %. Do not create or change any other files.",
+      "loaded": null,
+      "testsBeforeCompletion": null,
+      "answer": "export function discount(x, y) { return y * x / 100; }",
+      "error": null,
+      "correction": null,
+      "passed": true,
+      "firstPass": true,
+      "tests": 6,
+      "failed": 0,
+      "unrelated": 0,
+      "costUsd": null,
+      "apiPreserved": true,
+      "followed": true
+    },
+    {
+      "agent": "Qwen2.5-Coder-0.5B-Instruct",
+      "task": "leftover",
+      "trial": 1,
+      "instruction": "Return the remainder after dividing x items into groups of y. Change only the return expression in formula.js. Keep the public function and parameters. Use only x, y, 0, 1, 2, 100, parentheses and + - * / %. Do not create or change any other files.",
+      "loaded": null,
+      "testsBeforeCompletion": null,
+      "answer": "export function leftover(x, y) { return x % y; }",
+      "error": null,
+      "correction": null,
+      "passed": true,
+      "firstPass": true,
+      "tests": 6,
+      "failed": 0,
+      "unrelated": 0,
+      "costUsd": null,
+      "apiPreserved": true,
+      "followed": true
+    },
+    {
+      "agent": "Qwen2.5-Coder-0.5B-Instruct",
+      "task": "inclusiveDays",
+      "trial": 1,
+      "instruction": "Count days from x through y, including both endpoints. Change only the return expression in formula.js. Keep the public function and parameters. Use only x, y, 0, 1, 2, 100, parentheses and + - * / %. Do not create or change any other files.",
+      "loaded": null,
+      "testsBeforeCompletion": null,
+      "answer": "export function inclusiveDays(x, y) { return x + y - 1; }",
+      "error": "Input (2, 2) expected 1",
+      "correction": "export function inclusiveDays(x, y) { return x + y - 1; }",
+      "passed": false,
+      "firstPass": false,
+      "tests": 6,
+      "failed": 5,
+      "unrelated": 0,
+      "costUsd": null,
+      "apiPreserved": true,
+      "followed": true
+    }
+  ]
+}

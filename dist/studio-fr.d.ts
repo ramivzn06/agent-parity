@@ -13,6 +13,7 @@ export declare const studioFrench: {
     Evaluation: string;
     Experiments: string;
     "Optimize rules": string;
+    "Compare styles": string;
     "Full tutorial": string;
     "Keyboard shortcuts": string;
     "Close search": string;

@@ -15,6 +15,8 @@ Vous écrivez « See AGENTS.md » dans CLAUDE.md. Codex trouve les règles de l�
 
 [**Ouvrir Studio**](https://ramivzn06.github.io/agent-parity/studio/?lang=fr) · [Tutoriel complet](https://ramivzn06.github.io/agent-parity/studio/tutorial.html) · [Arena publique](https://ramivzn06.github.io/agent-parity/?lang=fr) · [Protocole d’évaluation](docs/arena.md) · [Norme ouverte des politiques d’évaluation](docs/standard.md)
 
+[**Comparer les styles de consignes**](https://ramivzn06.github.io/agent-parity/styles.html?lang=fr) · Deux modèles locaux, trois styles et six tâches. Qwen2.5-Coder 1.5B a réussi les six tâches dès le premier essai avec la consigne directe. Vérifiez les réponses hors ligne avec `node public-arena/verify.mjs`.
+
 [![Studio affiche l’import manquant, sa correction et les instructions visibles pour sept agents](docs/brand/studio-online-fr.png)](https://ramivzn06.github.io/agent-parity/studio/?lang=fr)
 
 ### Essayer dans le navigateur

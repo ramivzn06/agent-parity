@@ -79,6 +79,7 @@ npx agent-parity standard
 npx agent-parity arena --standard agent-parity.yaml</pre>
 <p>Un seuil non atteint peut entraîner un code 1 même si le calcul se termine normalement. Comparez toujours la même suite et le même nombre d’essais.</p>
 <p><code>npx agent-parity session</code> utilise les clients compatibles installés sur des projets synthétiques. Ces observations concernent uniquement les sessions de test. <b>Optimiser les règles</b> en ligne présente des formulations possibles. Pour mesurer leur effet avec votre propre serveur local, suivez le <a href="https://github.com/ramivzn06/agent-parity/blob/v4.0.0-rc.4/docs/optimize.md">guide d’évaluation</a>. Exécutez uniquement des adaptateurs de confiance.</p>
+<p><a href="../styles.html?lang=fr">Comparer les styles de consignes</a> · Deux modèles locaux, trois styles et six tâches. Qwen2.5-Coder 1.5B a réussi les six tâches dès le premier essai avec la consigne directe. Vérifiez les réponses hors ligne avec <code>node public-arena/verify.mjs</code>.</p>
 <h2 id="help">Dépannage</h2>
 <details><summary>Studio refuse mon fichier</summary>Utilisez le JSON du scan, avec le schéma 1, jusqu’à 1 000 signalements et 32 agents. Les exports SARIF et JSONL ont une autre structure. Pour un gros dépôt, analysez un sous-projet et tenez compte du changement de racine.</details>
 <details><summary>La commande studio est inconnue</summary>Dans parity-lab, contrôlez la version avec <code>./node_modules/.bin/agent-parity --version</code>. Si nécessaire, reprenez l’installation de l’étape 04.</details>
