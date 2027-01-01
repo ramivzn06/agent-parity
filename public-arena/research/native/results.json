@@ -1,0 +1,164 @@
+[
+  {
+    "model": "gpt-6.3-astra",
+    "ticket": "clsx",
+    "repeat": 1,
+    "status": "passed",
+    "durationMs": 3383,
+    "tokens": 31525,
+    "proof": "reports/gpt-6.3-astra-clsx-1.json"
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "ticket": "clsx",
+    "repeat": 2,
+    "status": "passed",
+    "durationMs": 3367,
+    "tokens": 31521,
+    "proof": "reports/gpt-6.3-astra-clsx-2.json"
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "ticket": "clsx",
+    "repeat": 3,
+    "status": "passed",
+    "durationMs": 3201,
+    "tokens": 31521,
+    "proof": "reports/gpt-6.3-astra-clsx-3.json"
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "ticket": "ms",
+    "repeat": 1,
+    "status": "passed",
+    "durationMs": 3029,
+    "tokens": 32275,
+    "proof": "reports/gpt-6.3-astra-ms-1.json"
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "ticket": "ms",
+    "repeat": 2,
+    "status": "passed",
+    "durationMs": 3079,
+    "tokens": 32277,
+    "proof": "reports/gpt-6.3-astra-ms-2.json"
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "ticket": "ms",
+    "repeat": 3,
+    "status": "passed",
+    "durationMs": 4125,
+    "tokens": 32276,
+    "proof": "reports/gpt-6.3-astra-ms-3.json"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "ticket": "clsx",
+    "repeat": 1,
+    "status": "passed",
+    "durationMs": 3381,
+    "tokens": 31525,
+    "proof": "reports/gpt-6.2-astra-clsx-1.json"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "ticket": "clsx",
+    "repeat": 2,
+    "status": "passed",
+    "durationMs": 2871,
+    "tokens": 31527,
+    "proof": "reports/gpt-6.2-astra-clsx-2.json"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "ticket": "clsx",
+    "repeat": 3,
+    "status": "passed",
+    "durationMs": 3151,
+    "tokens": 31525,
+    "proof": "reports/gpt-6.2-astra-clsx-3.json"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "ticket": "ms",
+    "repeat": 1,
+    "status": "passed",
+    "durationMs": 3062,
+    "tokens": 32275,
+    "proof": "reports/gpt-6.2-astra-ms-1.json"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "ticket": "ms",
+    "repeat": 2,
+    "status": "passed",
+    "durationMs": 2831,
+    "tokens": 32273,
+    "proof": "reports/gpt-6.2-astra-ms-2.json"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "ticket": "ms",
+    "repeat": 3,
+    "status": "passed",
+    "durationMs": 3079,
+    "tokens": 32275,
+    "proof": "reports/gpt-6.2-astra-ms-3.json"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "ticket": "clsx",
+    "repeat": 1,
+    "status": "passed",
+    "durationMs": 2805,
+    "tokens": 37167,
+    "proof": "reports/gpt-6.2-sol-clsx-1.json"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "ticket": "clsx",
+    "repeat": 2,
+    "status": "passed",
+    "durationMs": 2551,
+    "tokens": 37167,
+    "proof": "reports/gpt-6.2-sol-clsx-2.json"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "ticket": "clsx",
+    "repeat": 3,
+    "status": "passed",
+    "durationMs": 3413,
+    "tokens": 37167,
+    "proof": "reports/gpt-6.2-sol-clsx-3.json"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "ticket": "ms",
+    "repeat": 1,
+    "status": "passed",
+    "durationMs": 2308,
+    "tokens": 37918,
+    "proof": "reports/gpt-6.2-sol-ms-1.json"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "ticket": "ms",
+    "repeat": 2,
+    "status": "passed",
+    "durationMs": 2387,
+    "tokens": 37920,
+    "proof": "reports/gpt-6.2-sol-ms-2.json"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "ticket": "ms",
+    "repeat": 3,
+    "status": "passed",
+    "durationMs": 5130,
+    "tokens": 37918,
+    "proof": "reports/gpt-6.2-sol-ms-3.json"
+  }
+]

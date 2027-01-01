@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="../../studio/logo.svg" />
+    <title>Agent Parity · GPT</title>
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./view.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a href="../../"><img src="../../studio/logo.svg" alt="Agent Parity" width="154" /></a>
+        <a href="../../">Arena</a><a href="../../studio/">Studio</a>
+        <select id="lang" aria-label="Language">
+          <option value="fr">FR</option>
+          <option value="en">EN</option>
+        </select>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav>
+        <a href="../">Dev1000</a><a href="../autonomous/">Autonomous Arena</a
+        ><a href="./" id="current" aria-current="page">GPT</a>
+      </nav>
+      <h1 id="title"></h1>
+      <p id="ticket"></p>
+      <div id="context" class="actions"></div>
+      <section aria-labelledby="outcome">
+        <div class="row">
+          <h2 id="outcome"></h2>
+          <a id="raw" href="./results.json"></a>
+        </div>
+        <div id="board" aria-live="polite"></div>
+        <p id="limits"></p>
+      </section>
+      <footer id="docs" class="actions"></footer>
+      <noscript><a href="./results.json">Résultats · Results (JSON)</a></noscript>
+    </main>
+  </body>
+</html>

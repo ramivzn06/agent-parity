@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.2-astra",
+  "ticket": "ms",
+  "repeat": 2,
+  "status": "completed",
+  "tokens": 32273,
+  "modelReported": "gpt-6.2-astra",
+  "answer": "^(-?(?:\\d*\\.)?\\d+)",
+  "durationMs": 2831,
+  "grade": {
+    "passed": true,
+    "edited": true,
+    "acceptance": 3,
+    "regressions": 0,
+    "diff": "--- a/index.js\n+++ b/index.js\n@@ -50,7 +50,7 @@\n   if (str.length > 100) {\n     return;\n   }\n-  var match = /^((?:\\d+)?\\-?\\d?\\.?\\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(\n+  var match = /^(-?(?:\\d*\\.)?\\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(\n     str\n   );\n   if (!match) {\n",
+    "failed": []
+  }
+}
