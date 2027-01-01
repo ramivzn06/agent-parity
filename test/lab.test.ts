@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { Script } from "node:vm";
 import { it, expect } from "vitest";
 import { startStudio } from "../src/studio.js";
@@ -39,6 +40,12 @@ it("serves only authorized local sessions, never executes adapters from HTTP and
     const page = await html.text();
     expect(page).toContain("Agent Parity Studio");
     expect(page).toContain("Quick search");
+    for (const mode of ["light", "dark"]) {
+      const svg = fs.readFileSync("docs/brand/logo-" + mode + ".svg", "utf8").trim();
+      expect(page).toContain(Buffer.from(svg).toString("base64"));
+    }
+    expect(page).not.toContain("How to investigate");
+    expect(page).toContain("Copy command");
     const client = page.match(/<script nonce="[^"]+">([\s\S]*?)<\/script>/);
     expect(client).not.toBeNull();
     expect(() => new Script(client![1]!)).not.toThrow();

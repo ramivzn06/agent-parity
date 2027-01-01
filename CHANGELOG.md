@@ -2,6 +2,11 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 4.0.0-rc.3
+
+- Restore the original Agent Parity wordmark and simplify project and leaderboard views.
+- Open findings and attempts in a detail panel. Copy commands, collapse navigation and customize single-key shortcuts.
+
 ## 4.0.0-rc.2
 
 - Navigate Studio using the sidebar and keyboard search. Switch between light and dark mode and inspect first-pass, recovered and failed tasks separately.

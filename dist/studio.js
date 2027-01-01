@@ -17,7 +17,16 @@ export async function startStudio(root, port = 0, local, dir = storage(root)) {
         return {
             project: path.basename(root),
             score: report.score,
-            findings: report.findings.map(({ id, file, severity, message }) => ({ id, file, severity, message })),
+            findings: report.findings.map(({ id, file, severity, message, agents_affected, line, detail, fix }) => ({
+                id,
+                file,
+                severity,
+                message,
+                line,
+                detail,
+                agents: agents_affected.map((id) => PROFILES[id].label),
+                preview: !!fix && fix.kind !== "manual",
+            })),
             agents: Object.entries(report.agents).map(([id, a]) => ({
                 name: PROFILES[id].label,
                 instructions: a.instructions,
