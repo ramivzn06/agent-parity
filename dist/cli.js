@@ -249,6 +249,12 @@ function parseFailOn(value) {
 function helpText() {
     return `agent-parity — see whether coding agents load the same repo instructions, skills, and MCP servers
 
+Start here
+  agent-parity --demo             Try a sample without changing files
+  agent-parity                    Find the first issue in this project
+  agent-parity doctor             Preview repairs before writing
+  agent-parity --html             Save a searchable offline report
+
 Usage:
   agent-parity verify [--json]
   agent-parity verify --init <file> [--agents claude,codex] [--require AGENTS.md]
@@ -276,6 +282,7 @@ init and sync are dry-run by default. They write only with --write.
 mcp starts a read-only stdio MCP server.
 
 Options:
+  --details           Include evidence and documentation links
   --json              Machine-readable report, including detail and docs URL
   --conflicts         Flag opposite directives (experimental, advisory only)
   --semantic          Include offline English/French paraphrases in conflicts
@@ -325,7 +332,7 @@ Examples:
 
 Paths may use Windows or POSIX separators. Reported file paths use /.
 Optional config: agent-parity.config.json
-Each finding prints a short explanation and the official doc for that loading rule.
+Use --details to see the evidence and documentation for a finding.
 `;
 }
 export async function main(argv = process.argv.slice(2)) {
@@ -612,7 +619,7 @@ export async function main(argv = process.argv.slice(2)) {
     else if (args.markdown)
         process.stdout.write(formatMarkdown(report));
     else
-        process.stdout.write(formatText(report));
+        process.stdout.write(formatText(report, { details: !!args.details }));
     const failOn = args.failOn ?? config.failOn ?? "error";
     return shouldFail(report.findings, failOn) ? 1 : 0;
 }

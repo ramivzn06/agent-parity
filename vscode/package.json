@@ -3,7 +3,7 @@
   "displayName": "Agent Parity",
   "description": "See which agents can read the rules for the current file. Inspect conflicts and preview fixes without leaving the editor.",
   "publisher": "ramivzn06",
-  "version": "2.0.0",
+  "version": "2.1.1",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -53,6 +53,12 @@
         "title": "Inspect Current File",
         "category": "Agent Parity",
         "icon": "$(list-tree)"
+      },
+      {
+        "command": "agentParity.verify",
+        "title": "Run Visibility Tests",
+        "category": "Agent Parity",
+        "icon": "$(beaker)"
       }
     ],
     "views": {
@@ -76,6 +82,11 @@
           "command": "agentParity.refresh",
           "when": "view == agentParity.inspector",
           "group": "navigation@2"
+        },
+        {
+          "command": "agentParity.verify",
+          "when": "view == agentParity.inspector",
+          "group": "navigation@3"
         }
       ],
       "editor/title": [

@@ -14,3 +14,19 @@ it("escapes untrusted findings without embedding instruction bodies", () => {
   expect(html).not.toContain("PRIVATE_TEST_LINE");
   expect(html).toContain("Content-Security-Policy");
 });
+it("prioritizes repairs and provides scoped filters with a reset", () => {
+  const root = tempRepo();
+  write(root, "AGENTS.md", "Always use pnpm.");
+  write(root, "CLAUDE.md", "See AGENTS.md\nNever use pnpm.");
+  const report = analyze(root, { conflicts: true }).report;
+  report.findings.reverse();
+  const html = formatHtml(report);
+  expect(html.indexOf("INS02")).toBeLessThan(html.indexOf("CON01"));
+  expect(html).toContain("agent-parity doctor");
+  expect(html).toContain("Reset filters");
+  expect(html).toContain('aria-live="polite"');
+  expect(html).not.toContain("unsafe-inline");
+});
+it("suggests the read-only setup preview for a blank project", () => {
+  expect(formatHtml(analyze(tempRepo(), {}).report)).toContain("agent-parity init");
+});

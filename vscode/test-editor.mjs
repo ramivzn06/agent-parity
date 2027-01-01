@@ -14,6 +14,10 @@ try {
   fs.mkdirSync(project);
   for (const [name, text] of [
     ["index.ts", ""],
+    [
+      "agent-parity.tests.json",
+      JSON.stringify({ tests: [{ file: "index.ts", agents: ["claude", "codex"], require: ["AGENTS.md"] }] }),
+    ],
     ["AGENTS.md", "Always use pnpm."],
     ["CLAUDE.md", "See AGENTS.md\nNever use pnpm."],
   ])

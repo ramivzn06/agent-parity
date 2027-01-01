@@ -25,6 +25,7 @@ interface Args {
     markdown: boolean;
     updateBaseline: boolean;
     changed: string | null;
+    details?: boolean;
     conflicts?: boolean;
     semantic?: boolean;
     html?: string;

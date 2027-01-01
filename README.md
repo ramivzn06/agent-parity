@@ -7,9 +7,22 @@
 
 # agent-parity
 
-**Same repo. Different AI agents. Different rules.**
+**Test your AI instructions like code.**
 
-Point agent-parity at your repo. See which instructions, skills and MCP servers each coding agent can find, and how to fix a missing import.
+Find the rule one agent misses, preview the fix and keep it from breaking again. Run this in your repository. It reads local files without calling a model.
+
+```bash
+npx --yes agent-parity
+```
+
+| Goal                             | Command                      |
+| -------------------------------- | ---------------------------- |
+| Understand the first error       | `npx agent-parity --details` |
+| Preview a repair                 | `npx agent-parity doctor`    |
+| Explore a report in your browser | `npx agent-parity --html`    |
+| Try a sample without a project   | `npx agent-parity --demo`    |
+
+For a side-by-side comparison, choose two agents.
 
 ```bash
 npx --yes agent-parity compare claude codex
@@ -35,7 +48,7 @@ Node.js 20+ · Zero runtime dependencies · No API key · No model calls
 
 ## Test your agent instructions like code
 
-Will Claude Code and Codex both find AGENTS.md when editing your login page? In the local 2.1 build, choose a real file and run this from your project root.
+Will Claude Code and Codex both find AGENTS.md when editing your login page? Choose a real file and run this from your project root.
 
 ```bash
 agent-parity verify --init src/auth/login.ts
@@ -59,7 +72,7 @@ Choose existing files and exact project-relative instruction or rule paths. Chan
 
 ## Follow one file from diagnosis to repair
 
-With the local build installed, run these from your project root. Replace the example file with one of yours.
+With the CLI installed, run these from your project root. Replace the example file with one of yours.
 
 ```bash
 agent-parity trace src/auth/login.ts --explain
@@ -73,7 +86,7 @@ Trace explains the likely sources for a saved file. A question mark means the cl
 - Preview restoration with `agent-parity undo --dry-run`, then run `agent-parity undo`. It restores the last doctor backup for this path and refuses to overwrite subsequent edits. Backups under `~/.agent-parity/undo` can contain private text. Other commands do not make these backups.
 - Run `agent-parity context` to estimate tokens from UTF-8 bytes divided by four and see repeated passages. Conditional rules and chat history are excluded.
 - Run `agent-parity diff origin/main HEAD --fail-on warn` to check two commits. Omit HEAD to compare the working tree. See [CI setup](docs/github-action.md).
-- [Inspect a saved file in VS Code](vscode/README.md) and preview fixes without applying edits.
+- [Inspect a saved file in VS Code](https://github.com/ramivzn06/agent-parity/tree/main/vscode) and preview fixes without applying edits.
 
 ## Quick start
 
@@ -112,37 +125,38 @@ Before using `sync --mcp --from claude --write`, review the preview without `--w
 
 ## Example output
 
-![agent-parity run on ollama/ollama at 9ef7066](docs/demo.svg)
+A project with a broken import shows the next step before the agent table.
 
-Real run on [ollama/ollama](https://github.com/ollama/ollama) at `9ef7066`:
+```text
+agent-parity · example @ 6f6d21311
+Action needed  ·  Score 80/100
+1 error · 0 warnings · 0 info
 
+Review first
+ERROR INS02  CLAUDE.md
+  Claude Code
+  CLAUDE.md points at AGENTS.md in prose. Claude Code does not load AGENTS.md from a plain
+  reference; use @AGENTS.md or a symlink.
+  fix: add @AGENTS.md to CLAUDE.md
+
+Next step in this project
+  agent-parity doctor   (preview only)
+
+Project sources · static estimate
+Agent           Instructions            Skills  MCP
+Claude Code     ✓ CLAUDE.md             –       –
+Codex           ✓ AGENTS.md             –       –
+Cursor          ✓ AGENTS.md             –       –
+GitHub Copilot  ✓ AGENTS.md             –       –
+Gemini CLI      ✗ none                  –       –
+OpenCode        ✓ AGENTS.md             –       –
+Windsurf        ✓ AGENTS.md, CLAUDE.md  –       –
+
+– = none detected
+Add --details for evidence and documentation.
 ```
-agent-parity · ollama @ 9ef7066
 
-                 Instructions           Skills   MCP
-Claude Code      ✓ CLAUDE.md            –        –
-Codex            ✓ AGENTS.md            –        –
-Cursor           ✓ AGENTS.md            –        –
-GitHub Copilot   ✓ AGENTS.md            –        –
-Gemini CLI       ✗ none                 –        –
-OpenCode         ✓ AGENTS.md            –        –
-Windsurf         ✓ AGENTS.md, CLAUDE.md –        –
-
-✗ INS02  CLAUDE.md points at AGENTS.md in prose. Claude Code does not load AGENTS.md from a plain reference; use @AGENTS.md or a symlink.
-         CLAUDE.md
-         A sentence that mentions AGENTS.md is not an import. Claude Code expands @AGENTS.md, and a symlink makes both names the same file.
-         docs: https://code.claude.com/docs/en/memory
-         fix: add @AGENTS.md to CLAUDE.md   (--fix --dry-run to preview)
-! INS04  cmd/tui/chat/AGENTS.md has no CLAUDE.md beside it, and a CLAUDE.md exists above. Claude Code reads a nested AGENTS.md only when that directory has no CLAUDE.md of its own and, by default, only when no CLAUDE.md exists above.
-         cmd/tui/chat/AGENTS.md
-         By default Claude Code reads a nested AGENTS.md only when no CLAUDE.md, .claude/CLAUDE.md, or CLAUDE.local.md exists in that directory or above it.
-         docs: https://code.claude.com/docs/en/memory
-         fix: add @AGENTS.md to cmd/tui/chat/CLAUDE.md   (--fix --dry-run to preview)
-
-Score 75/100 · 1 error · 1 warning
-```
-
-`CLAUDE.md` says to see `AGENTS.md`. Claude Code does not treat that sentence as an import. Gemini CLI shows no instructions because its default context file is `GEMINI.md`.
+The score counts reported issues. It cannot certify what a running model received. Use `--details` for evidence or `--json` for integrations. [Download the VS Code extension](https://github.com/ramivzn06/agent-parity/releases/latest) to inspect a saved file in the editor.
 
 ## Supported agents
 
@@ -256,12 +270,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ramivzn06/agent-parity@v1
+      - uses: ramivzn06/agent-parity@v2
         with:
           fail-on: error
 ```
 
-`@v1` follows the latest v1 release. Pin a full release commit SHA for reproducible builds.
+`@v2` follows the latest v2 release. Pin a full release commit SHA for reproducible builds.
 
 ## Pre-commit
 
@@ -270,7 +284,7 @@ Run the check before each commit with [pre-commit](https://pre-commit.com/), Lef
 ```yaml
 repos:
   - repo: https://github.com/ramivzn06/agent-parity
-    rev: 6e1c0061cff83d83461a778c5bcb622c2b00ac8c # v1.3.0
+    rev: v2.1.1
     hooks:
       - id: agent-parity
 ```

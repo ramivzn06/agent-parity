@@ -54,6 +54,7 @@ function activate(context) {
     result.iconPath = new vscode.ThemeIcon(icon);
     result.description = description;
     result.tooltip = tooltip;
+    result.accessibilityInformation = { label: [label, description, tooltip].filter(Boolean).join(". ") };
     result.children = children || [];
     return result;
   }
@@ -62,11 +63,18 @@ function activate(context) {
     leaf.command = { command: "agentParity.open", title: "Go to source", arguments: [root, file, line] };
     return leaf;
   }
+  function action(label, icon, command, detail) {
+    const row = item(label, icon, undefined, detail);
+    row.command = { command: "agentParity." + command, title: label };
+    return row;
+  }
   function render(root, { trace, issues }) {
     view.description = path.basename(trace.file);
     const rows = [];
     const diagnostics = new Map();
     const seen = new Map();
+    const priority = { error: 0, warn: 1, info: 2 };
+    issues.sort((a, b) => priority[a.severity] - priority[b.severity]);
     for (const issue of issues) {
       const { id, file, line = 1, message, severity, preview } = issue;
       const icon = severity === "warn" ? "warning" : severity;
@@ -75,7 +83,7 @@ function activate(context) {
         file,
         line,
         icon,
-        id + " · " + message,
+        severity.toUpperCase() + " · " + id + " · " + message,
         file + ":" + line,
         message + (preview ? "\nPreview available from the view title." : ""),
       );
@@ -103,6 +111,27 @@ function activate(context) {
     }
     problems.set([...diagnostics]);
     const result = [];
+    const matched = trace.agents.filter((agent) => agent.entries.some((entry) => entry.status === "loaded")).length;
+    const total = trace.agents.length;
+    const possible = trace.agents.filter((agent) => agent.entries.some((entry) => entry.status === "uncertain")).length;
+    const hint =
+      matched === 0
+        ? "No confirmed match. Expand an agent to check its sources."
+        : "Expand an agent to see its sources.";
+    const description =
+      matched +
+      " of " +
+      total +
+      " agents match at least one source." +
+      (possible ? " " + possible + " with conditional sources." : "");
+    if (issues.some((issue) => issue.preview))
+      result.push(
+        action("Preview fixes", "diff", "preview", "Review suggested changes in Output. No files are edited."),
+      );
+    if (fs.existsSync(path.join(root, "agent-parity.tests.json")))
+      result.push(
+        action("Run visibility tests", "beaker", "verify", "Check the project’s required and forbidden sources."),
+      );
     if (rows.length) {
       const group = item(
         "Project findings",
@@ -111,14 +140,14 @@ function activate(context) {
         "All findings for this workspace folder",
         rows,
       );
-      group.collapsibleState = vscode.TreeItemCollapsibleState.Expanded;
+      if (rows.length <= 3) group.collapsibleState = vscode.TreeItemCollapsibleState.Expanded;
       result.push(group);
     }
     for (const agent of trace.agents) {
       const count = (state) => agent.entries.filter((e) => e.status === state).length;
       const uncertain = count("uncertain");
       const summary = [
-        count("loaded") + " loaded",
+        count("loaded") + " matched",
         uncertain && uncertain + " possible",
         count("skipped") && count("skipped") + " skipped",
       ]
@@ -131,7 +160,7 @@ function activate(context) {
           1,
           { loaded: "check", skipped: "circle-slash", uncertain: "question" }[entry.status],
           entry.path,
-          entry.status,
+          { loaded: "Matched", skipped: "Skipped", uncertain: "Possible" }[entry.status],
           entry.reason,
         ),
       );
@@ -145,15 +174,15 @@ function activate(context) {
         ),
       );
     }
-    update(result);
+    update(result, description + " " + hint + " Static estimate from saved files.");
   }
-  function run(preview = false) {
+  function run(preview = false, verify = false) {
     stop();
     const current = target();
     view.description = undefined;
     if (!current) {
       const info = "Open a saved file in a trusted, local workspace folder.";
-      if (preview) vscode.window.showInformationMessage(info);
+      if (preview || verify) vscode.window.showInformationMessage(info);
       update([], info);
       return;
     }
@@ -162,19 +191,30 @@ function activate(context) {
     const fail = (err) => {
       if (token !== revision) return;
       update([], err.message + "\nCorrect the problem and select Refresh.");
-      if (preview) vscode.window.showErrorMessage(err.message);
+      if (preview || verify) vscode.window.showErrorMessage(err.message);
     };
     try {
-      worker = new Worker(path.join(__dirname, "analyze.mjs"), { workerData: { ...current, preview } });
+      worker = new Worker(path.join(__dirname, "analyze.mjs"), { workerData: { ...current, preview, verify } });
       worker.once("error", fail);
       worker.once("message", (result) => {
         if (token !== revision) return;
         worker = undefined;
         if (result.error) return fail(new Error(result.error));
+        if (verify) {
+          output.clear();
+          output.appendLine("Visibility tests · " + current.root);
+          output.appendLine(result.verification);
+          output.show(true);
+          if (view.visible) run();
+          return;
+        }
         if (preview) {
           output.clear();
           output.appendLine("Preview only · " + current.root);
           output.appendLine(result.diff);
+          output.appendLine(
+            "No files changed. Run agent-parity doctor --write from the project root to review and confirm repairs.",
+          );
           output.show(true);
           if (view.visible) run();
           return;
@@ -205,6 +245,7 @@ function activate(context) {
     run();
   });
   register("refresh", () => run());
+  register("verify", () => run(false, true));
   register("preview", () => run(true));
   context.subscriptions.push(
     view,

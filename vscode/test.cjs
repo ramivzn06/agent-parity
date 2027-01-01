@@ -18,9 +18,11 @@ function fixture(t) {
   fs.cpSync(path.join(__dirname, "../dist"), path.join(base, "dist"), { recursive: true });
   fs.writeFileSync(path.join(base, "package.json"), JSON.stringify(meta));
   fs.writeFileSync(path.join(base, "dist", "package.json"), '{"type":"module"}');
-  const run = (preview = false, source = file) =>
+  const run = (preview = false, source = file, verify = false) =>
     new Promise((resolve, reject) => {
-      const worker = new Worker(path.join(base, "analyze.mjs"), { workerData: { root, file: source, preview } });
+      const worker = new Worker(path.join(base, "analyze.mjs"), {
+        workerData: { root, file: source, preview, verify },
+      });
       worker.once("error", reject);
       worker.once("message", resolve);
       worker.once("exit", () => reject(new Error("No worker response")));
@@ -60,4 +62,20 @@ test("rejects out-of-folder targets and recovers after a config edit", async (t)
   assert.match((await run()).error, /agent-parity.config/);
   fs.writeFileSync(config, "{}");
   assert.equal((await run()).trace.file, "index.ts");
+});
+
+test("visibility tests identify failure, invalid suite and recovery", async (t) => {
+  const { root, run } = fixture(t);
+  const suite = path.join(root, "agent-parity.tests.json");
+  const check = () => run(false, undefined, true);
+  assert.match((await check()).error, /verify --init/);
+  fs.writeFileSync(suite, "{}");
+  assert.match((await check()).error, /tests/);
+  fs.writeFileSync(
+    suite,
+    JSON.stringify({ tests: [{ file: "index.ts", agents: ["claude", "codex"], require: ["AGENTS.md"] }] }),
+  );
+  assert.match((await check()).verification, /MISSING/);
+  fs.writeFileSync(path.join(root, "CLAUDE.md"), "@AGENTS.md");
+  assert.equal((await check()).passed, true);
 });

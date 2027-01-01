@@ -28,6 +28,17 @@ exports.run = async function () {
         .some((i) => i.code === "CON01"),
     "No Agent Parity diagnostics received",
   );
+  await vscode.commands.executeCommand("agentParity.verify");
+  await until(
+    () =>
+      vscode.workspace.textDocuments.some(
+        (doc) =>
+          doc.uri.scheme === "output" &&
+          doc.getText().includes("1/2 visibility checks passed") &&
+          doc.getText().includes("MISSING"),
+      ),
+    "Visibility test report unavailable",
+  );
   await vscode.commands.executeCommand("agentParity.preview");
   await until(
     () =>
