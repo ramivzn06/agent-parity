@@ -109,11 +109,17 @@ export function compareRuns(base: unknown, candidate: unknown) {
   };
 }
 export function formatDiff(d: ReturnType<typeof compareRuns>) {
+  const count = (n: number, name: string) => n + " " + name + (n === 1 ? "" : "s");
   return [
-    "Arena · " + d.suite + " · compliant passes per task · " + d.repetitions + " trial(s)",
+    "Arena · " + d.suite + " · compliant passes per task · " + count(d.repetitions, "trial"),
     ...d.changes.map(
       (c) => (c.delta < 0 ? "DROP" : "GAIN") + "  " + c.agent + " / " + c.task + "  " + c.before + " → " + c.after,
     ),
-    d.regressions + " regressions · " + d.improvements + " improvements · " + d.unchanged + " unchanged",
+    count(d.regressions, "regression") +
+      " · " +
+      count(d.improvements, "improvement") +
+      " · " +
+      d.unchanged +
+      " unchanged",
   ].join("\n");
 }
