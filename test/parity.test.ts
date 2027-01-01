@@ -329,3 +329,122 @@ describe("cli", () => {
     }
   });
 });
+
+describe("Claude import targets", () => {
+  it("resolves imports from the declaring file in init and fix", async () => {
+    const { planInit } = await import("../src/init.js");
+    const { applyFixes } = await import("../src/fix.js");
+    const root = repo();
+    const rel = ".claude/CLAUDE.md";
+    write(root, "AGENTS.md", "Use pnpm.\n");
+    write(root, rel, "See AGENTS.md\n");
+    const plan = planInit(root, ["claude"]).find((op) => op.path === rel);
+    expect(plan?.contents).toBe("@../AGENTS.md\n\nSee AGENTS.md\n");
+    const findings = analyze(root).report.findings;
+    expect(findings.find((f) => f.id === "INS02")?.fix?.diff).toContain("+@../AGENTS.md");
+    await applyFixes(root, findings, true);
+    expect(fs.readFileSync(path.join(root, rel), "utf8")).toBe(plan?.contents);
+    expect(ids(root).filter((id) => id.startsWith("INS"))).toEqual([]);
+    expect(planInit(root, ["claude"]).find((op) => op.path === rel)?.kind).toBe("skip");
+  });
+
+  it("rejects unrelated namesakes and more than four hops", () => {
+    const root = repo();
+    write(root, "AGENTS.md", "Use pnpm.\n");
+    write(root, "docs/AGENTS.md", "Read docs.\n");
+    write(root, "CLAUDE.md", "@docs/AGENTS.md\n");
+    expect(ids(root)).toContain("INS01");
+    write(root, "CLAUDE.md", "@a.md");
+    write(root, "a.md", "@b.md");
+    write(root, "b.md", "@c.md");
+    write(root, "c.md", "@d.md");
+    write(root, "d.md", "@AGENTS.md");
+    expect(ids(root)).toContain("INS01");
+    write(root, "c.md", "@AGENTS.md");
+    expect(ids(root)).not.toContain("INS01");
+  });
+});
+
+describe("why and discovery", () => {
+  it("loads CLAUDE.local.md alongside project instructions", async () => {
+    const { explainPath } = await import("../src/why.js");
+    const root = repo();
+    write(root, "CLAUDE.md", "Project");
+    write(root, "CLAUDE.local.md", "Local");
+    expect(explainPath(root, "CLAUDE.local.md", ["claude"])[0]?.loaded).toBe(true);
+    expect(analyze(root).report.agents.claude?.instructions).toContain("CLAUDE.local.md");
+  });
+
+  it("does not mistake a configured Codex fallback for a selected file", async () => {
+    const { explainPath } = await import("../src/why.js");
+    const root = repo();
+    write(root, ".codex/config.toml", 'project_doc_fallback_filenames = ["CLAUDE.md"]');
+    const selected = () => explainPath(root, "CLAUDE.md", ["codex"])[0]?.loaded;
+    expect(selected()).toBe(false);
+    write(root, "CLAUDE.md", "");
+    expect(selected()).toBe(false);
+    write(root, "CLAUDE.md", "Fallback");
+    expect(selected()).toBe(true);
+    write(root, "AGENTS.md", "Shared");
+    expect(selected()).toBe(false);
+    write(root, "AGENTS.override.md", "Override");
+    expect(selected()).toBe(false);
+  });
+});
+
+describe("Claude migration safeguards", () => {
+  it.each(["init", "fix"])("repairs a legacy broken import exactly once with %s", async (mode) => {
+    const root = repo();
+    const rel = ".claude/CLAUDE.md";
+    write(root, "AGENTS.md", "Project\n");
+    write(root, rel, "Intro\r\n@AGENTS.md\r\nEnd\r\n");
+    const findings = analyze(root).report.findings.filter((f) => f.id === "INS06");
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.fix?.diff).toContain("-@AGENTS.md\n+@../AGENTS.md");
+    const command = mode === "fix" ? [root, "--fix", "--yes"] : ["init", root, "--write", "--agents", "claude"];
+    for (let i = 0; i < 2; i++) {
+      expect(await main(command)).toBe(0);
+      expect(fs.readFileSync(path.join(root, rel), "utf8")).toBe("Intro\r\n@../AGENTS.md\r\nEnd\r\n");
+      expect(ids(root)).not.toContain("INS06");
+    }
+  });
+
+  it("reports an unresolved import even when a valid one is present", async () => {
+    const { planInit } = await import("../src/init.js");
+    const root = repo();
+    write(root, "AGENTS.md", "Project");
+    write(root, ".claude/CLAUDE.md", "@../AGENTS.md\n@AGENTS.md\n");
+    const op = planInit(root, ["claude"]).find((x) => x.path === ".claude/CLAUDE.md");
+    expect(op?.kind).toBe("skip");
+    expect(op?.detail).toContain("broken import");
+  });
+
+  it("uses the project directory when explaining .claude/CLAUDE.md", async () => {
+    const { explainPath } = await import("../src/why.js");
+    const root = repo();
+    write(root, ".claude/CLAUDE.md", "Project");
+    expect(explainPath(root, ".claude/CLAUDE.md", ["claude", "opencode"]).map((a) => a.loaded)).toEqual([true, false]);
+    write(root, "CLAUDE.md", "Root");
+    expect(explainPath(root, "CLAUDE.md", ["opencode"])[0]?.loaded).toBe(true);
+  });
+
+  it.each([".claude/CLAUDE.md", "CLAUDE.local.md"])("applies the Claude limit to %s", async (rel) => {
+    const { explainPath } = await import("../src/why.js");
+    const root = repo();
+    const limit = 4 * 1024 * 1024;
+    write(root, rel, "x".repeat(limit));
+    expect(explainPath(root, rel, ["claude"])[0]?.loaded).toBe(true);
+    write(root, rel, "x".repeat(limit + 1));
+    expect(explainPath(root, rel, ["claude"])[0]?.loaded).toBe(false);
+  });
+});
+
+it("does not copy a pending shared import into AGENTS.md", async () => {
+  const { planInit, applyInit } = await import("../src/init.js");
+  const root = repo();
+  write(root, ".claude/CLAUDE.md", "@../AGENTS.md\n");
+  applyInit(root, planInit(root, ["claude"]));
+  expect(fs.readFileSync(path.join(root, "AGENTS.md"), "utf8")).not.toContain("@../AGENTS.md");
+  expect(fs.readFileSync(path.join(root, ".claude/CLAUDE.md"), "utf8")).toBe("@../AGENTS.md\n");
+  expect(ids(root)).not.toContain("INS06");
+});

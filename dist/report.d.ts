@@ -4,6 +4,7 @@ export interface AnalyzeOptions {
     ignore?: string[];
     instructionTokenBudget?: number;
     severity?: Record<string, "error" | "warn" | "info" | "off">;
+    conflicts?: boolean;
     baseline?: boolean;
     changed?: Set<string>;
 }

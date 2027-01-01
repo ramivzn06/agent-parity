@@ -1,3 +1,5 @@
+import { VERSION } from "./version.js";
+import { conflicts } from "./conflicts.js";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { applyBaseline, applySeverity, filterChanged, loadBaseline, suppressed } from "./adopt.js";
@@ -12,6 +14,7 @@ import { CHECK_DOCS, decorateFinding } from "./docs.js";
 import { helpUri } from "./rules.js";
 import { ignored } from "./fsutil.js";
 import {
+  agentsImport,
   claudeBlocksAgents,
   claudeFile,
   importsAgents,
@@ -29,6 +32,7 @@ export interface AnalyzeOptions {
   ignore?: string[];
   instructionTokenBudget?: number;
   severity?: Record<string, "error" | "warn" | "info" | "off">;
+  conflicts?: boolean;
   baseline?: boolean;
   changed?: Set<string>;
 }
@@ -65,6 +69,7 @@ export function scoreOf(findings: Finding[]): number {
   let warns = 0;
   let infos = 0;
   for (const finding of findings) {
+    if (finding.id === "CON01") continue;
     switch (finding.severity) {
       case "error":
         errors++;
@@ -108,8 +113,7 @@ function mcpLabel(scan: ScanResult, agent: AgentId): string {
   return servers.join(", ");
 }
 
-function instructionLabel(scan: ScanResult, agent: AgentId): string {
-  const info = loadDir(scan.root, ".");
+function instructionLabel(scan: ScanResult, agent: AgentId, info: ReturnType<typeof loadDir>): string {
   const geminiNames = scan.geminiContextFiles ?? ["GEMINI.md"];
   const files = isExtendedAgent(agent)
     ? extendedInstructionFiles(scan.root, agent)
@@ -178,6 +182,7 @@ export function analyze(root: string, options: AnalyzeOptions = {}): { report: R
   const agents = options.agents && options.agents.length > 0 ? options.agents : [...AGENT_IDS, ...detected];
   const ignore = options.ignore ?? [];
   let findings: Finding[] = [
+    ...(options.conflicts ? conflicts(scan, agents, ignore, options.changed) : []),
     ...checkInstructions(scan),
     ...checkSkills(scan),
     ...checkMcp(scan),
@@ -194,7 +199,10 @@ export function analyze(root: string, options: AnalyzeOptions = {}): { report: R
     .filter((finding) => !ignored(finding.file, ignore))
     .filter((finding) => !suppressed(root, finding));
 
-  findings = applySeverity(findings, options.severity ?? {});
+  // Experimental suggestions are always advisory, even under strict CI policies.
+  findings = applySeverity(findings, options.severity ?? {}).map((finding) =>
+    finding.id === "CON01" ? { ...finding, severity: "info" as const } : finding,
+  );
   if (options.changed) findings = filterChanged(findings, options.changed);
 
   findings = findings
@@ -224,10 +232,11 @@ export function analyze(root: string, options: AnalyzeOptions = {}): { report: R
   }
 
   const columns: Record<string, AgentColumn> = {};
+  const rootInfo = loadDir(scan.root, ".");
   for (const agent of agents) {
     const counts = skillCounts(scan, agent);
     columns[agent] = {
-      instructions: instructionLabel(scan, agent),
+      instructions: instructionLabel(scan, agent, rootInfo),
       skills: counts.total === 0 ? "–" : `${counts.visible}/${counts.total}`,
       mcp: mcpLabel(scan, agent),
     };
@@ -258,10 +267,8 @@ export function analyze(root: string, options: AnalyzeOptions = {}): { report: R
   return { report, scan };
 }
 
-const useColor = process.stdout.isTTY && !process.env.NO_COLOR;
-
 function paint(code: string, text: string): string {
-  if (!useColor) return text;
+  if (!process.stdout.isTTY || process.env.NO_COLOR !== undefined) return text;
   return `\u001b[${code}m${text}\u001b[0m`;
 }
 
@@ -294,9 +301,11 @@ export function formatText(report: Report): string {
     if (finding.fix && finding.fix.kind === "symlink" && finding.fix.path && finding.fix.target) {
       lines.push(`         fix: ln -s ${finding.fix.target} ${finding.fix.path}   (--fix --dry-run to preview)`);
     } else if (finding.fix && finding.fix.kind === "import" && finding.fix.path) {
-      lines.push(`         fix: add @AGENTS.md to ${finding.fix.path}   (--fix --dry-run to preview)`);
+      lines.push(
+        `         fix: ${finding.id === "INS06" ? "repair import in" : "add " + agentsImport(finding.fix.path) + " to"} ${finding.fix.path}   (--fix --dry-run to preview)`,
+      );
     } else if (finding.fix?.kind === "manual") {
-      lines.push(`         fix: ${manualFixHint(finding.id)}`);
+      lines.push(`         fix: ${manualFixHint(finding.id, finding.file)}`);
     }
   }
   const errors = report.findings.filter((finding) => finding.severity === "error").length;
@@ -332,7 +341,7 @@ export function formatJson(report: Report): string {
   return `${JSON.stringify(
     {
       schemaVersion: 1,
-      version: "1.3.0",
+      version: VERSION,
       root: report.root,
       label: report.label,
       score: report.score,
@@ -355,7 +364,7 @@ export function formatJson(report: Report): string {
               path: finding.fix.path,
               target: finding.fix.target,
               diff: finding.fix.diff,
-              hint: finding.fix.kind === "manual" ? manualFixHint(finding.id) : undefined,
+              hint: finding.fix.kind === "manual" ? manualFixHint(finding.id, finding.file) : undefined,
             }
           : undefined,
       })),
@@ -365,7 +374,9 @@ export function formatJson(report: Report): string {
   )}\n`;
 }
 
-function manualFixHint(id: string): string {
+function manualFixHint(id: string, file: string): string {
+  if ((id === "INS01" || id === "INS02") && agentsImport(file) === "@../AGENTS.md")
+    return "Review " + file + " and import @../AGENTS.md if this file should share the parent instructions.";
   switch (id) {
     case "INS01":
       return "link CLAUDE.md to AGENTS.md with a symlink or an @AGENTS.md import, or state that the files are agent-specific";
@@ -468,7 +479,7 @@ export function formatSarif(report: Report): string {
           tool: {
             driver: {
               name: "agent-parity",
-              version: "1.3.0",
+              version: VERSION,
               informationUri: "https://github.com/ramivzn06/agent-parity",
               rules,
             },
@@ -483,6 +494,7 @@ export function formatSarif(report: Report): string {
 }
 
 export function shouldFail(findings: Finding[], failOn: "error" | "warn" | "none"): boolean {
+  findings = findings.filter((finding) => finding.id !== "CON01");
   switch (failOn) {
     case "none":
       return false;

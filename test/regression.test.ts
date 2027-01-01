@@ -1,3 +1,4 @@
+import { VERSION } from "../src/version.js";
 import fs from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -290,7 +291,7 @@ describe("fix, paths, and help", () => {
     }) as typeof process.stdout.write;
     try {
       expect(await main(["--version"])).toBe(0);
-      expect(chunks.join("")).toContain("1.3.0");
+      expect(chunks.join("")).toContain(VERSION);
     } finally {
       process.stdout.write = writeOut;
     }

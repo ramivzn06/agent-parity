@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { compareAgents, formatComparison } from "./compare.js";
+import { VERSION } from "./version.js";
 import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
@@ -59,11 +61,30 @@ export function parseArgs(argv) {
         changed: null,
         noBaseline: false,
     };
+    if (argv.includes("--help") || argv.includes("-h"))
+        return { ...args, command: "help" };
+    if (argv.includes("--version") || argv.includes("-v"))
+        return { ...args, command: "version" };
+    if (argv[0] === "compare" || (argv[0] === "--json" && argv[1] === "compare")) {
+        const parts = argv.slice(argv[0] === "compare" ? 1 : 2).filter((t) => t !== "--json");
+        const [left, right, dir = "."] = parts;
+        if (!left || !right || parts.length > 3 || parts.some((t) => t.startsWith("-") || t.includes(",") || t === "all"))
+            throw new Error("Usage: agent-parity compare claude codex [directory] [--json]");
+        return {
+            ...args,
+            command: "compare",
+            agents: parseAgents(left + "," + right),
+            explainDir: normalizeUserPath(dir),
+            json: argv.includes("--json"),
+        };
+    }
     const rest = [];
     for (let i = 0; i < argv.length; i++) {
         const token = argv[i] ?? "";
         if (token === "--json")
             args.json = true;
+        else if (token === "--conflicts")
+            args.conflicts = true;
         else if (token === "--sarif")
             args.sarif = true;
         else if (token === "--badge")
@@ -135,10 +156,12 @@ export function parseArgs(argv) {
         }
         else if (token === "explain") {
             args.command = "explain";
-            args.explainDir = argv[++i] ?? ".";
+            args.explainDir = argv[i + 1]?.startsWith("-") ? "." : (argv[++i] ?? ".");
         }
         else if (token === "why") {
             args.command = "why";
+            if (!argv[i + 1] || argv[i + 1]?.startsWith("-"))
+                throw new Error("why requires a path. Example: why CLAUDE.md --agent claude");
             args.whyPath = argv[++i] ?? "";
         }
         else if (token === "rules") {
@@ -158,6 +181,10 @@ export function parseArgs(argv) {
         else
             rest.push(token);
     }
+    if (rest.length > 1)
+        throw new Error("Expected one repository path. See --help.");
+    if (args.dryRun && args.updateBaseline)
+        throw new Error("--update-baseline writes a file. Remove --dry-run to confirm.");
     if (rest[0])
         args.target = normalizeUserPath(rest[0]);
     if (args.explainDir)
@@ -194,6 +221,8 @@ function helpText() {
     return `agent-parity — see whether coding agents load the same repo instructions, skills, and MCP servers
 
 Usage:
+  agent-parity --demo                         See a built-in example
+  agent-parity compare claude codex [dir] [--json]
   agent-parity [path] [options]
   agent-parity explain <dir> [options]
   agent-parity init [path] [--write]
@@ -212,12 +241,13 @@ mcp starts a read-only stdio MCP server.
 
 Options:
   --json              Machine-readable report, including detail and docs URL
+  --conflicts         Experimental package manager conflicts (advisory only)
   --sarif             SARIF 2.1.0 for code scanning
   --badge             Print a markdown badge snippet for the current score
   --matrix            Same as explain .
   --fix --dry-run     Print safe link/import diffs without writing
   --fix               Apply safe links and @AGENTS.md imports after confirmation
-  --fix-mcp --from <agent>
+  --fix-mcp --from <agent> [--dry-run | --yes]
                       Add missing MCP servers from one client config. Copies
                       command, args, and URL only. Never copies env or headers
   --yes               Apply fixes without prompting. Required when stdin is not a TTY
@@ -244,9 +274,10 @@ Examples:
   agent-parity
   agent-parity ./path/to/repo --fail-on warn
   agent-parity explain packages/cli
-  agent-parity init --write
+  agent-parity init
   agent-parity sync --mcp --from claude
   agent-parity --fix --dry-run
+  agent-parity --conflicts --agents claude,codex
   agent-parity --badge
   agent-parity --json --ignore "fixtures/**"
   agent-parity why CLAUDE.md --agent claude
@@ -259,6 +290,18 @@ Each finding prints a short explanation and the official doc for that loading ru
 `;
 }
 export async function main(argv = process.argv.slice(2)) {
+    if (argv[0] === "--demo") {
+        if (argv.length > 1) {
+            process.stderr.write("Run agent-parity --demo on its own. It uses a built-in example.\n");
+            return 2;
+        }
+        const example = fileURLToPath(new URL("../dist/demo/", import.meta.url));
+        const show = () => formatComparison(compareAgents(example, ".", ["claude", "codex"]));
+        process.stdout.write("Example repository · your files are untouched\n\n" +
+            show() +
+            "\nA sentence saying “See AGENTS.md” does not import the file.\n\nTry in your repo: agent-parity compare claude codex\n");
+        return 0;
+    }
     let args;
     try {
         args = parseArgs(argv);
@@ -273,7 +316,7 @@ export async function main(argv = process.argv.slice(2)) {
         return 0;
     }
     if (args.command === "version") {
-        process.stdout.write("1.3.0\n");
+        process.stdout.write(VERSION + "\n");
         return 0;
     }
     if (args.command === "rules") {
@@ -289,6 +332,21 @@ export async function main(argv = process.argv.slice(2)) {
     }
     let root = path.resolve(args.target);
     let explainTarget = args.explainDir ?? ".";
+    if (args.command === "compare") {
+        try {
+            const abs = path.resolve(explainTarget);
+            if (!fs.existsSync(abs) || !fs.statSync(abs).isDirectory())
+                throw new Error("Directory not found: " + explainTarget);
+            const located = locateRepo(abs);
+            const result = compareAgents(located.root, located.dir, args.agents ?? []);
+            process.stdout.write(args.json ? JSON.stringify(result, null, 2) + "\n" : formatComparison(result));
+            return 0;
+        }
+        catch (error) {
+            process.stderr.write((error instanceof Error ? error.message : String(error)) + "\n");
+            return 2;
+        }
+    }
     if (args.command === "explain") {
         const explained = path.isAbsolute(explainTarget) ? path.resolve(explainTarget) : path.resolve(root, explainTarget);
         if (fs.existsSync(explained) &&
@@ -356,20 +414,26 @@ export async function main(argv = process.argv.slice(2)) {
     if (args.command === "init" || args.command === "sync") {
         try {
             const write = args.write && !args.dryRun;
+            const syncMcp = args.command === "sync" && args.mcp;
+            if (syncMcp && !args.from)
+                throw new Error("sync --mcp requires --from <agent>");
+            const plans = syncMcp && args.from ? planMcpSync(root, scanRepo(root), args.from, selected) : null;
+            if (plans && !plans.some((plan) => plan.added.length)) {
+                process.stdout.write(renderMcpSync(plans));
+                return 0;
+            }
             const ops = planInit(root, selected);
             process.stdout.write(renderInit(ops, write));
-            if (write)
-                process.stdout.write(`${applyInit(root, ops).join("\n")}\n`);
-            if (args.command === "sync" && args.mcp) {
-                if (!args.from) {
-                    process.stderr.write("sync --mcp requires --from <agent>\n");
-                    return 2;
-                }
-                const scan = scanRepo(root);
-                const plans = planMcpSync(root, scan, args.from, selected);
+            if (plans)
                 process.stdout.write(renderMcpSync(plans));
-                if (write)
-                    process.stdout.write(`${applyMcpSync(root, plans).join("\n")}\n`);
+            if (write) {
+                const initialize = () => {
+                    process.stdout.write(`${applyInit(root, ops).join("\n")}\n`);
+                };
+                if (plans)
+                    process.stdout.write(`${applyMcpSync(root, plans, initialize).join("\n")}\n`);
+                else
+                    initialize();
             }
             return 0;
         }
@@ -395,6 +459,7 @@ export async function main(argv = process.argv.slice(2)) {
             ignore,
             ...(config.instructionTokenBudget ? { instructionTokenBudget: config.instructionTokenBudget } : {}),
             ...(config.severity ? { severity: config.severity } : {}),
+            conflicts: !!args.conflicts,
             baseline: !args.noBaseline && !args.updateBaseline,
             ...(changed ? { changed } : {}),
         }));
@@ -409,18 +474,28 @@ export async function main(argv = process.argv.slice(2)) {
             process.stderr.write("--fix-mcp requires --from <agent>\n");
             return 2;
         }
-        const scan = scanRepo(root);
-        const plans = planMcpSync(root, scan, args.from, selected);
-        if (args.dryRun || !args.yes) {
-            process.stdout.write(renderMcpSync(plans));
-            if (!args.dryRun && !args.yes) {
-                process.stderr.write("Refusing to write MCP configs without --yes. Re-run with --dry-run to preview.\n");
-                return 2;
+        try {
+            const scan = scanRepo(root);
+            const plans = planMcpSync(root, scan, args.from, selected);
+            if (!plans.some((plan) => plan.added.length)) {
+                process.stdout.write(renderMcpSync(plans));
+                return 0;
             }
+            if (args.dryRun || !args.yes) {
+                process.stdout.write(renderMcpSync(plans));
+                if (!args.dryRun && !args.yes) {
+                    process.stderr.write("Refusing to write MCP configs without --yes. Re-run with --dry-run to preview.\n");
+                    return 2;
+                }
+                return 0;
+            }
+            process.stdout.write(`${applyMcpSync(root, plans).join("\n")}\n`);
             return 0;
         }
-        process.stdout.write(`${applyMcpSync(root, plans).join("\n")}\n`);
-        return 0;
+        catch (err) {
+            process.stderr.write(`${err instanceof Error ? err.message : String(err)}\n`);
+            return 2;
+        }
     }
     if (args.fix && args.dryRun) {
         process.stdout.write(renderFixDiffs(report.findings));
@@ -439,7 +514,13 @@ export async function main(argv = process.argv.slice(2)) {
         }
     }
     if (args.updateBaseline) {
-        writeBaseline(root, report.findings);
+        try {
+            writeBaseline(root, report.findings);
+        }
+        catch (error) {
+            process.stderr.write(String(error) + "\n");
+            return 2;
+        }
         process.stdout.write(`Wrote .agent-parity-baseline.json with ${report.findings.length} finding(s).\n`);
         return 0;
     }

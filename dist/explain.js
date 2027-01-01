@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { markdownImports } from "./parse.js";
 import { claudeBlocksAgents, claudeFile, loadDir, loadedInstructionFiles, sameTarget } from "./instructions.js";
@@ -5,7 +6,7 @@ import { ignoreSummary } from "./ignore.js";
 import { discoverExtensions } from "./extensions.js";
 import { extendedInstructionFiles, isExtendedAgent } from "./extended.js";
 import { PROFILES, skillVisibleTo } from "./profiles.js";
-import { scanRepo } from "./scan.js";
+import { copilotCliMcp, scanRepo } from "./scan.js";
 import { AGENT_IDS } from "./types.js";
 import { isFile, readText, relPosix } from "./fsutil.js";
 /** Rough token estimate: UTF-8 bytes / 4. Not a tokenizer. */
@@ -13,8 +14,13 @@ export function estimateTokens(bytes) {
     return Math.ceil(bytes / 4);
 }
 function fileSize(root, rel) {
-    const text = readText(path.join(root, rel));
-    return text ? Buffer.byteLength(text) : 0;
+    try {
+        const st = fs.statSync(path.join(root, rel));
+        return st.isFile() ? st.size : 0;
+    }
+    catch {
+        return 0;
+    }
 }
 function explainFile(root, rel, role, reason) {
     const bytes = fileSize(root, rel);
@@ -42,8 +48,8 @@ function claudeAncestor(root, dir) {
     }
     return false;
 }
-function expandImports(root, rel, depth, seen) {
-    if (depth > 4)
+function expandImports(root, rel, depth, seen, limit) {
+    if (depth >= limit)
         return [];
     const abs = path.join(root, rel);
     const text = readText(abs);
@@ -59,7 +65,7 @@ function expandImports(root, rel, depth, seen) {
             continue;
         seen.add(child);
         out.push(explainFile(root, child, "import", `imported from ${rel}`));
-        out.push(...expandImports(root, child, depth + 1, seen));
+        out.push(...expandImports(root, child, depth + 1, seen, limit));
     }
     return out;
 }
@@ -74,6 +80,8 @@ function rulesFor(scan, agent, root) {
             case "copilot":
                 return rule.kind === "copilot-path";
             case "windsurf":
+                if (rule.rel === ".windsurf/global_rules.md" && scan.rules.some((r) => r.rel === ".devin/global_rules.md"))
+                    return false;
                 return (rule.kind === "windsurfrules" ||
                     rule.kind === "windsurf-rule" ||
                     rule.kind === "devin-rule" ||
@@ -176,7 +184,7 @@ export function explainReport(root, target, agents = [...AGENT_IDS]) {
         const loaded = [];
         const seen = new Set();
         let budget = agent === "codex" ? scan.codexDocMaxBytes : Number.POSITIVE_INFINITY;
-        for (const current of chain) {
+        for (const current of agent === "opencode" ? [...chain].reverse() : chain) {
             const info = loadDir(root, current);
             const files = isExtendedAgent(agent)
                 ? current === "."
@@ -197,11 +205,16 @@ export function explainReport(root, target, agents = [...AGENT_IDS]) {
                         loaded.push({ ...entry, role: "ignored", reason: "over Codex project_doc_max_bytes budget" });
                         continue;
                     }
+                    if (entry.bytes > budget) {
+                        entry.reason = "Codex budget includes only the first " + budget + " of " + entry.bytes + " bytes";
+                        entry.bytes = budget;
+                        entry.tokens = estimateTokens(budget);
+                    }
                     budget -= entry.bytes;
                 }
                 loaded.push(entry);
                 if (agent === "claude" || agent === "gemini") {
-                    for (const imported of expandImports(root, file, 0, seen))
+                    for (const imported of expandImports(root, file, 0, seen, agent === "claude" ? 4 : 5))
                         loaded.push(imported);
                 }
             }
@@ -230,8 +243,18 @@ export function explainReport(root, target, agents = [...AGENT_IDS]) {
         const mcp = scan.mcp
             .filter((source) => source.agents.includes(agent))
             .map((source) => ({ file: source.file, servers: source.servers }));
-        const bytes = [...loaded, ...rules.filter((rule) => rule.role === "loaded")].reduce((sum, file) => sum + file.bytes, 0);
+        const bytes = [...loaded, ...rules.filter((rule) => rule.role === "loaded")].reduce((sum, file) => sum + (file.role === "ignored" ? 0 : file.bytes), 0);
+        let copilotCli;
+        if (agent === "copilot") {
+            try {
+                copilotCli = { servers: copilotCliMcp(root, dir) };
+            }
+            catch (error) {
+                copilotCli = { servers: [], error: error instanceof Error ? error.message : "Cannot resolve CLI servers" };
+            }
+        }
         result.push({
+            ...(copilotCli ? { copilotCli } : {}),
             id: agent,
             label: PROFILES[agent].label,
             instructions: [...loaded, ...shadowed],
@@ -285,6 +308,10 @@ export function formatExplain(report) {
             for (const source of agent.mcp) {
                 lines.push(`  mcp: ${source.file} → ${source.servers.join(", ") || "(none)"}`);
             }
+        }
+        if (agent.copilotCli && (agent.mcp.length || agent.copilotCli.servers.length || agent.copilotCli.error)) {
+            const sources = agent.copilotCli.servers.map(({ name, file }) => name + " (" + file + ")");
+            lines.push("  Copilot CLI MCP: " + (agent.copilotCli.error || sources.join(", ") || "(none)"));
         }
         lines.push(`  ignore: ${agent.ignore}`);
         lines.push(`  extensions: ${agent.extensions.length ? agent.extensions.join(", ") : "(none)"}`);

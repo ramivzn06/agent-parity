@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline";
-import { lexists, readText, readlinkOrNull } from "./fsutil.js";
+import { checkWriteTarget, lexists, readText, readlinkOrNull } from "./fsutil.js";
+import { legacyImportRepair } from "./instructions.js";
+import { readInstruction } from "./scan.js";
 export function renderFixDiffs(findings) {
     const chunks = [];
     for (const finding of findings) {
@@ -34,17 +36,25 @@ function applyOne(root, finding) {
     if (fix.kind === "import") {
         if (fix.contents === undefined)
             return null;
+        if (finding.id === "INS06") {
+            const repair = legacyImportRepair(root, readInstruction(root, fix.path));
+            if (!repair || repair.contents !== fix.contents)
+                return `skip ${fix.path}: file changed since scan`;
+            fs.writeFileSync(dest, repair.contents);
+            return `wrote ${fix.path}`;
+        }
         if (lexists(dest)) {
-            const current = readText(dest) ?? "";
-            if (current.includes("@AGENTS.md"))
-                return `skip ${fix.path}: already imports AGENTS.md`;
+            if (readlinkOrNull(dest))
+                return `skip ${fix.path}: symbolic link`;
+            const current = readText(dest);
             if (finding.id !== "INS02" && finding.id !== "INS03") {
                 return `skip ${fix.path}: already exists`;
             }
-            const next = current.startsWith("@AGENTS.md") ? current : `@AGENTS.md\n\n${current}`;
-            if (next === current)
-                return `skip ${fix.path}: already imports AGENTS.md`;
-            fs.writeFileSync(dest, next);
+            const directive = fix.contents.split("\n", 1)[0];
+            if (current === null || fix.contents !== `${directive}\n\n${current}`) {
+                return `skip ${fix.path}: file changed since scan`;
+            }
+            fs.writeFileSync(dest, fix.contents);
             return `wrote ${fix.path}`;
         }
         fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -70,6 +80,11 @@ export async function applyFixes(root, findings, yes) {
             return ["No changes applied."];
     }
     const log = [];
+    for (const { fix } of applicable) {
+        if (!fix?.path || (fix.kind === "symlink" && lexists(path.join(root, fix.path))))
+            continue;
+        checkWriteTarget(root, fix.path);
+    }
     const seen = new Set();
     for (const finding of applicable) {
         const key = `${finding.fix?.kind}:${finding.fix?.path}`;

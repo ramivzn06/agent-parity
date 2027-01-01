@@ -7,54 +7,70 @@
 
 # agent-parity
 
-Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode, and Windsurf do not load the same files.
-agent-parity prints which of those agents see which instructions, skills, rules, and MCP servers in a repository.
-The default command only reads the repository.
+**Why does Claude miss a rule that Codex follows?**
+
+Point agent-parity at your repo. See which instructions, skills and MCP servers each coding agent can find, and how to fix a missing import.
+
+```bash
+npx --yes agent-parity compare claude codex
+```
+
+```text
+Claude Code skips AGENTS.md because CLAUDE.md is present.
+To share the rules, review CLAUDE.md and import @AGENTS.md.
+
+Instructions
+  Claude Code only: CLAUDE.md
+  Codex only: AGENTS.md
+```
+
+This example comes from `npx --yes agent-parity --demo`. Try it anywhere. It reads a bundled example and leaves your files alone.
+
+Node.js 20+ · Zero runtime dependencies · No API key · No model calls
 
 [![CI](https://github.com/ramivzn06/agent-parity/actions/workflows/ci.yml/badge.svg)](https://github.com/ramivzn06/agent-parity/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/ramivzn06/agent-parity)](https://github.com/ramivzn06/agent-parity/blob/main/LICENSE)
 [![npm version](https://img.shields.io/npm/v/agent-parity)](https://www.npmjs.com/package/agent-parity)
 [![npm downloads](https://img.shields.io/npm/dm/agent-parity)](https://www.npmjs.com/package/agent-parity)
 
-Source: [github.com/ramivzn06/agent-parity](https://github.com/ramivzn06/agent-parity). Package: [npmjs.com/package/agent-parity](https://www.npmjs.com/package/agent-parity).
-
-![agent-parity run on ollama/ollama at 9ef7066](docs/demo.svg)
-
 ## Quick start
 
-Node.js 20 or newer. Nothing to configure.
+From your repository root, scan all supported tools or compare two in a package.
 
 ```bash
-npx agent-parity ./path/to/repo
-```
-
-To add it to a project instead:
-
-```bash
-npm i -D agent-parity
 npx agent-parity
+npx agent-parity compare cursor codex packages/api
+npx agent-parity --fix --dry-run
 ```
+
+The preview shows the exact changes before you decide whether to run `--fix`. Review the target of every import. To install locally, run `npm i -D agent-parity`.
+
+The scan estimates file visibility from project configuration. It cannot tell whether a model followed a rule. The comparison groups instructions by file target, separates conditional rules and compares skills and MCP servers by name. Use `--json` for the load traces. A successful comparison exits 0 even when the agents differ. For a CI threshold use the default scan.
+
+| What you want to check                 | Command after installation                  |
+| -------------------------------------- | ------------------------------------------- |
+| Is Claude reading this file?           | `agent-parity why AGENTS.md --agent claude` |
+| Which instructions apply in a package? | `agent-parity explain packages/api`         |
+| What would the tool change?            | `agent-parity --fix --dry-run`              |
+| Should CI block this change?           | `agent-parity --fail-on error --json`       |
+
+### Catch opposite instructions
+
+Two agents can read different instructions about the same tool. Find both lines before deciding which to keep.
 
 ```bash
-npx agent-parity --json
-npx agent-parity --sarif
-npx agent-parity --badge
-npx agent-parity explain packages/cli
-npx agent-parity --fix --dry-run
-npx agent-parity init
-npx agent-parity sync --mcp --from claude
-npx agent-parity mcp
+npx agent-parity --conflicts
 ```
 
-`--fix` applies safe symlinks and `@AGENTS.md` imports after confirmation. A second `--fix` run makes no further change. `--fix --dry-run` prints the diffs and writes nothing.
+If AGENTS.md says “Always use pnpm.” and CLAUDE.md says “Never use pnpm.”, [CON01](docs/checks/CON01.md) points to both lines. This experimental check only recognizes explicit English requirements and bans for npm, pnpm, yarn and bun. It never changes your score or exit status. Check the scope before editing either file.
 
-`init` and `sync` are dry-run by default. `--write` creates `AGENTS.md` when it is missing and adds `@AGENTS.md` to `CLAUDE.md` and `GEMINI.md`. `sync --mcp --from claude` adds missing MCP servers from Claude Code's `.mcp.json`. It copies command, args, and URL only. See [docs/init.md](docs/init.md).
+`explain packages/api --agents copilot` now separates Copilot CLI servers from the project inventory and shows which config supplied each name. The read-only CLI view does not change sync destinations.
 
-Paths may use Windows or POSIX separators. Reported paths use `/`.
-
-Exit code `1` means at least one error. Change that with `--fail-on warn` or `--fail-on none`.
+Before using `sync --mcp --from claude --write`, review the preview without `--write`. JSON with comments or trailing commas requires a manual merge. Changes across multiple files are not transactional. See [init and sync](docs/init.md).
 
 ## Example output
+
+![agent-parity run on ollama/ollama at 9ef7066](docs/demo.svg)
 
 Real run on [ollama/ollama](https://github.com/ollama/ollama) at `9ef7066`:
 
@@ -113,6 +129,7 @@ Each check has a page with the rationale and the fix. See [docs/checks.md](docs/
 
 | ID    | What it means                                                               | Severity |
 | ----- | --------------------------------------------------------------------------- | -------- |
+| CON01 | Opposite package manager instructions with `--conflicts` (experimental)     | info     |
 | INS01 | `CLAUDE.md` and `AGENTS.md` diverge, with no symlink or `@AGENTS.md` import | error    |
 | INS02 | A Claude instruction file points at `AGENTS.md` in prose only               | error    |
 | INS03 | Identical or near-copy instruction files that are not linked                | warn     |
@@ -192,8 +209,6 @@ on:
   pull_request:
 permissions:
   contents: read
-  security-events: write
-  pull-requests: write
 jobs:
   parity:
     runs-on: ubuntu-latest
@@ -202,12 +217,9 @@ jobs:
       - uses: ramivzn06/agent-parity@v1
         with:
           fail-on: error
-          sarif-file: agent-parity.sarif
-          upload-sarif: "true"
-          comment-pr: "true"
 ```
 
-`@v1` follows the latest v1 release. Until the first release is published, pin a full commit sha of `main` instead.
+`@v1` follows the latest v1 release. Pin a full release commit SHA for reproducible builds.
 
 ## Pre-commit
 
@@ -216,7 +228,7 @@ Run the check before each commit with [pre-commit](https://pre-commit.com/), Lef
 ```yaml
 repos:
   - repo: https://github.com/ramivzn06/agent-parity
-    rev: 1da4feebcabe78ac13f00d29f9a246d2fbe426f3 # commit on main; there is no release tag yet
+    rev: 6e1c0061cff83d83461a778c5bcb622c2b00ac8c # v1.3.0
     hooks:
       - id: agent-parity
 ```
@@ -225,6 +237,8 @@ repos:
 
 ```
 agent-parity [path]
+agent-parity --demo
+agent-parity compare <left> <right> [directory] [--json]
 agent-parity explain <dir>
 agent-parity init [path] [--write]
 agent-parity sync [path] [--write] [--mcp --from <agent>]
@@ -233,26 +247,27 @@ agent-parity why <path> [--agent <id>]
 agent-parity rules [CODE]
 ```
 
-| Option                                                          | Meaning                                                                          |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `--json`                                                        | Machine-readable report, including the explanation and docs URL                  |
-| `--sarif`                                                       | SARIF 2.1.0 for GitHub code scanning                                             |
-| `--badge`                                                       | Markdown badge snippet for the current score                                     |
-| `--matrix`                                                      | Same as `explain .`                                                              |
-| `init` / `sync`                                                 | Plan an `AGENTS.md` source of truth. Dry-run unless `--write`                    |
-| `sync --mcp --from <agent>`                                     | Add missing MCP servers from one client. Never copies secrets                    |
-| `mcp`                                                           | Read-only stdio MCP server. See [docs/mcp-server.md](docs/mcp-server.md)         |
-| `--fix --dry-run`                                               | Print safe diffs                                                                 |
-| `--fix`                                                         | Apply safe links and imports after confirmation (`--yes` skips the prompt)       |
-| `--agents claude,codex,cursor,copilot,gemini,opencode,windsurf` | Limit the matrix and findings                                                    |
-| `--fail-on error\|warn\|none`                                   | Exit code threshold. Default `error`                                             |
-| `--ignore <glob>`                                               | Drop findings whose file matches. Repeatable                                     |
-| `--changed [ref]`                                               | Keep findings for files changed versus a git ref                                 |
-| `--update-baseline`                                             | Write `.agent-parity-baseline.json`. Later runs hide those findings              |
-| `--github` / `--junit` / `--markdown`                           | Extra reporters                                                                  |
-| `--no-color`                                                    | Disable colour. Colour is also off when stdout is not a TTY or `NO_COLOR` is set |
+| Option                                                          | Meaning                                                                              |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `--conflicts`                                                   | Experimental, advisory check for opposite package manager directives                 |
+| `--json`                                                        | Machine-readable report, including the explanation and docs URL                      |
+| `--sarif`                                                       | SARIF 2.1.0 for GitHub code scanning                                                 |
+| `--badge`                                                       | Markdown badge snippet for the current score                                         |
+| `--matrix`                                                      | Same as `explain .`                                                                  |
+| `init` / `sync`                                                 | Plan an `AGENTS.md` source of truth. Dry-run unless `--write`                        |
+| `sync --mcp --from <agent>`                                     | Add missing MCP servers from one client. Review command, args and URL before writing |
+| `mcp`                                                           | Read-only stdio MCP server. See [docs/mcp-server.md](docs/mcp-server.md)             |
+| `--fix --dry-run`                                               | Print safe diffs                                                                     |
+| `--fix`                                                         | Apply safe links and imports after confirmation (`--yes` skips the prompt)           |
+| `--agents claude,codex,cursor,copilot,gemini,opencode,windsurf` | Limit the matrix and findings                                                        |
+| `--fail-on error\|warn\|none`                                   | Exit code threshold. Default `error`                                                 |
+| `--ignore <glob>`                                               | Drop findings whose file matches. Repeatable                                         |
+| `--changed [ref]`                                               | Keep findings for files changed versus a git ref                                     |
+| `--update-baseline`                                             | Write `.agent-parity-baseline.json`. Later runs hide those findings                  |
+| `--github` / `--junit` / `--markdown`                           | Extra reporters                                                                      |
+| `--no-color`                                                    | Disable colour. Colour is also off when stdout is not a TTY or `NO_COLOR` is set     |
 
-Score starts at 100, minus 20 per error, 5 per warning (warning penalty capped at 40), and 1 per info finding (capped at 5). `--json` includes `schemaVersion`, `version`, `root`, `label`, `summary`, `helpUri`, and each finding's fix path. The schema is `schema/report.schema.json`.
+CON01 is excluded from scoring. Score starts at 100, minus 20 per error, 5 per warning (warning penalty capped at 40), and 1 per info finding (capped at 5). `--json` includes `schemaVersion`, `version`, `root`, `label`, `summary`, `helpUri`, and each finding's fix path. The schema is `schema/report.schema.json`.
 
 Config lives in `agent-parity.config.json` or the `agent-parity` key in `package.json`: `agents`, `failOn`, `ignore`, `severity`, and `instructionTokenBudget`. An inline comment `agent-parity-disable INS02` suppresses that code in the file.
 
@@ -261,7 +276,7 @@ An invalid `agent-parity.config.json` exits 2. Unknown `--agents` values also ex
 ## FAQ
 
 **Does the default command change my repository?**
-No. `--fix`, `init --write`, and `sync --write` are the commands that write.
+No. `--update-baseline`, `--fix-mcp --yes`, `--fix`, `init --write`, and `sync --write` are the commands that write.
 
 **Why does Gemini CLI show no instructions when the repo has `AGENTS.md`?**
 Gemini CLI reads `GEMINI.md` unless `context.fileName` lists another name. See [docs/agents/gemini-cli.md](docs/agents/gemini-cli.md).
@@ -273,7 +288,7 @@ By default Claude Code reads `AGENTS.md` only when no `CLAUDE.md`, `.claude/CLAU
 Yes. A stated decision such as `agent-specific` leaves that split alone.
 
 **Is `npx agent-parity` available?**
-Yes. `agent-parity` is published on npm, and `npx agent-parity` runs it without installing.
+Yes. `agent-parity` is published on npm, and `npx agent-parity` can cache it without adding a project dependency.
 
 **Where do I report a false positive?**
 Open a false-positive issue and include the finding id, the file, and the loading rule that makes the finding wrong.

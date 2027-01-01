@@ -16,7 +16,8 @@ export interface McpSyncPlan {
 }
 export declare function planMcpSync(root: string, scan: ScanResult, from: AgentId, agents: AgentId[]): McpSyncPlan[];
 export declare function renderMcpSync(plans: McpSyncPlan[]): string;
-export declare function applyMcpSync(root: string, plans: McpSyncPlan[]): string[];
+/** Stage all bytes before init. Each replacement is atomic, not the entire batch. */
+export declare function applyMcpSync(root: string, plans: McpSyncPlan[], beforeCommit?: () => void): string[];
 export declare function parseFromAgent(value: string): AgentId;
 export declare function destExists(root: string, agent: AgentId): boolean;
 //# sourceMappingURL=mcp.d.ts.map

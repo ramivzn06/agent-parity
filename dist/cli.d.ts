@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import type { AgentId, FailOn } from "./types.js";
 interface Args {
-    command: "diagnose" | "explain" | "init" | "sync" | "mcp" | "why" | "rules" | "help" | "version";
+    command: "compare" | "diagnose" | "explain" | "init" | "sync" | "mcp" | "why" | "rules" | "help" | "version";
     target: string;
     explainDir: string | null;
     whyPath: string | null;
@@ -25,6 +25,7 @@ interface Args {
     markdown: boolean;
     updateBaseline: boolean;
     changed: string | null;
+    conflicts?: boolean;
     noBaseline: boolean;
 }
 export declare function parseArgs(argv: string[]): Args;

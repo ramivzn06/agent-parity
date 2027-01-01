@@ -258,7 +258,7 @@ function readMcpFile(root, rel, agents, mode) {
         if (rel === ".gemini/settings.json" && servers.length === 0 && !hasMcpKey(parsed))
             return null;
         const details = jsonMcpDetails(parsed, ["mcpServers", "servers"]);
-        const bare = servers.length === 0 && parsed && typeof parsed === "object" && !Array.isArray(parsed)
+        const bare = servers.length === 0 && !hasMcpKey(parsed) && parsed && typeof parsed === "object" && !Array.isArray(parsed)
             ? Object.keys(parsed).filter((key) => key !== "$schema")
             : [];
         const names = servers.length > 0 ? servers : bare.sort();
@@ -477,5 +477,36 @@ export function readInstruction(root, rel) {
         text: text ?? "",
         bytes: text ? Buffer.byteLength(text) : 0,
     };
+}
+export function copilotCliMcp(root, dir) {
+    const relative = path.relative(path.resolve(root), path.resolve(root, dir));
+    if (relative === ".." || relative.startsWith(".." + path.sep) || path.isAbsolute(relative))
+        throw new Error("Directory outside the project");
+    const canonicalRoot = fs.realpathSync(root);
+    const winners = new Map();
+    let current = relative.split(path.sep).join("/") || ".";
+    for (;;) {
+        for (const file of [".mcp.json", ".github/mcp.json"]) {
+            const rel = path.posix.join(current, file);
+            const actual = realpathOrNull(path.join(root, rel));
+            if (!actual)
+                continue;
+            const inside = path.relative(canonicalRoot, actual);
+            if (path.isAbsolute(inside) || inside.split(path.sep)[0] === "..")
+                throw new Error("Linked MCP file outside the project: " + rel);
+            const source = readMcpFile(root, rel, ["copilot"], "json");
+            if (!source)
+                continue;
+            if (source.parseError)
+                throw new Error("Invalid MCP configuration in " + rel);
+            for (const name of source.servers)
+                if (!winners.has(name))
+                    winners.set(name, rel);
+        }
+        if (current === ".")
+            break;
+        current = path.posix.dirname(current);
+    }
+    return Array.from(winners, ([name, file]) => ({ name, file }));
 }
 //# sourceMappingURL=scan.js.map

@@ -16,6 +16,8 @@ export declare function applyBaseline(findings: Finding[], baseline: Set<string>
     hidden: number;
 };
 export declare function suppressed(root: string, finding: Finding): boolean;
+export declare function fileSuppressed(lines: string[], id: string): boolean;
+export declare function lineSuppressed(lines: string[], id: string, lineNumber?: number): boolean;
 export declare function applySeverity(findings: Finding[], overrides: Record<string, Severity | "off">): Finding[];
 export declare function changedFiles(root: string, ref: string): Set<string> | null;
 export declare function filterChanged(findings: Finding[], changed: Set<string>): Finding[];

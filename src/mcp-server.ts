@@ -1,3 +1,4 @@
+import { VERSION } from "./version.js";
 import { explainReport } from "./explain.js";
 import { renderFixDiffs } from "./fix.js";
 import { analyze, formatText } from "./report.js";
@@ -82,7 +83,7 @@ export function handleMcpMessage(message: JsonRpc, root: string): unknown | null
       result: {
         protocolVersion: "2024-11-05",
         capabilities: { tools: {} },
-        serverInfo: { name: "agent-parity", version: "1.3.0" },
+        serverInfo: { name: "agent-parity", version: VERSION },
       },
     };
   }

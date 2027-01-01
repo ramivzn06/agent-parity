@@ -16,6 +16,13 @@ export interface ExplainAgent {
         file: string;
         servers: string[];
     }[];
+    copilotCli?: {
+        servers: {
+            name: string;
+            file: string;
+        }[];
+        error?: string;
+    };
     ignore: string;
     bytes: number;
     tokens: number;

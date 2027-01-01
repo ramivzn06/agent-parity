@@ -4,13 +4,16 @@ function xml(text: string): string {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 }
 
+function escapeCommand(value: string): string {
+  return value.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
+}
 export function formatGithub(report: Report): string {
   const lines: string[] = [];
   for (const finding of report.findings) {
     const level = finding.severity === "error" ? "error" : finding.severity === "warn" ? "warning" : "notice";
-    const file = finding.file.replaceAll("\\", "/");
+    const file = escapeCommand(finding.file.replaceAll("\\", "/")).replaceAll(":", "%3A").replaceAll(",", "%2C");
     const line = finding.line && finding.line > 0 ? `,line=${finding.line}` : "";
-    lines.push(`::${level} file=${file}${line},title=${finding.id}::${finding.message}`);
+    lines.push(`::${level} file=${file}${line},title=${finding.id}::${escapeCommand(finding.message)}`);
   }
   return `${lines.join("\n")}${lines.length ? "\n" : ""}`;
 }

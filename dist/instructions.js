@@ -1,6 +1,6 @@
 import path from "node:path";
-import { markdownImports } from "./parse.js";
-import { isFile, realpathOrNull } from "./fsutil.js";
+import { looksIntentional, markdownImports } from "./parse.js";
+import { isFile, lexists, readlinkOrNull, realpathOrNull } from "./fsutil.js";
 import { readInstruction } from "./scan.js";
 export function loadDir(root, dir) {
     const prefix = dir === "." ? "" : `${dir}/`;
@@ -42,24 +42,30 @@ export function sameTarget(a, b) {
     const rb = realpathOrNull(b.abs);
     return ra !== null && rb !== null && ra === rb;
 }
-export function importsAgents(root, file, depth = 0, seen = new Set()) {
-    if (!file.exists || depth > 4)
+export function agentsImport(rel) {
+    return path.posix.basename(path.posix.dirname(rel)) === ".claude" ? "@../AGENTS.md" : "@AGENTS.md";
+}
+export function importsAgents(root, file) {
+    const expected = realpathOrNull(path.resolve(path.dirname(file.abs), agentsImport(file.rel).slice(1)));
+    if (!expected)
         return false;
-    const real = realpathOrNull(file.abs) ?? file.abs;
-    if (seen.has(real))
-        return false;
-    seen.add(real);
-    for (const imp of markdownImports(file.text)) {
-        const resolved = path.resolve(path.dirname(file.abs), imp.path);
-        if (path.basename(resolved) === "AGENTS.md" && isFile(resolved))
-            return true;
-        if (isFile(resolved)) {
-            const nested = readInstruction(root, path.relative(root, resolved));
-            if (importsAgents(root, nested, depth + 1, seen))
+    const seen = new Map();
+    const visit = (current, depth) => {
+        if (!current.exists || depth >= 4 || (seen.get(current.abs) ?? Infinity) <= depth)
+            return false;
+        seen.set(current.abs, depth);
+        for (const imp of markdownImports(current.text)) {
+            const resolved = path.resolve(path.dirname(current.abs), imp.path);
+            if (!isFile(resolved))
+                continue;
+            if (realpathOrNull(resolved) === expected)
+                return true;
+            if (depth < 3 && visit(readInstruction(root, path.relative(root, resolved)), depth + 1))
                 return true;
         }
-    }
-    return false;
+        return false;
+    };
+    return visit(file, 0);
 }
 export function brokenImports(root, file) {
     if (!file.exists)
@@ -84,6 +90,31 @@ export function brokenImports(root, file) {
     void root;
     return broken;
 }
+/** Only repair the exact standalone directive written by 1.3.0. */
+export function legacyImportRepair(root, file) {
+    if (file.rel !== ".claude/CLAUDE.md" || file.symlink || looksIntentional(file.text))
+        return null;
+    if (readlinkOrNull(path.join(root, ".claude")) || lexists(path.join(root, ".claude/AGENTS.md")))
+        return null;
+    const shared = readInstruction(root, "AGENTS.md");
+    if (!shared.exists || looksIntentional(shared.text) || sameTarget(file, shared) || importsAgents(root, file))
+        return null;
+    const imports = markdownImports(file.text).filter((i) => path.posix.basename(i.path) === "AGENTS.md");
+    const imp = imports[0];
+    if (imports.length !== 1 || !imp || imp.path !== "AGENTS.md")
+        return null;
+    const lines = file.text.split("\n");
+    const line = lines[imp.line - 1];
+    if (line !== "@AGENTS.md" && line !== "@AGENTS.md\r")
+        return null;
+    lines[imp.line - 1] = line.replace("@AGENTS.md", "@../AGENTS.md");
+    return {
+        kind: "import",
+        path: file.rel,
+        contents: lines.join("\n"),
+        diff: `--- a/${file.rel}\n+++ b/${file.rel}\n@@ -${imp.line} +${imp.line} @@\n-@AGENTS.md\n+@../AGENTS.md\n`,
+    };
+}
 export function prosePointsAtAgents(file) {
     if (!file.exists)
         return false;
@@ -98,11 +129,11 @@ export function loadedInstructionFiles(agent, info, opts) {
     switch (agent) {
         case "claude": {
             // https://code.claude.com/docs/en/memory
-            if (claude?.exists)
-                files.push(claude.rel);
-            else if (info.claudeLocal.exists)
-                files.push(info.claudeLocal.rel);
-            else if (!opts.claudeAncestor) {
+            for (const file of [claude, info.claudeLocal]) {
+                if (file?.exists && file.bytes <= 4 * 1024 * 1024)
+                    files.push(file.rel);
+            }
+            if (!claudeBlocksAgents(info) && !opts.claudeAncestor) {
                 if (info.agents.exists)
                     files.push(info.agents.rel);
                 if (info.agentsDot?.exists)
@@ -117,8 +148,8 @@ export function loadedInstructionFiles(agent, info, opts) {
                 files.push(info.agentsOverride.rel);
             else if (instructionNonEmpty(info.agents))
                 files.push(info.agents.rel);
-            else if (claude?.exists && opts.codexFallbacks.includes("CLAUDE.md"))
-                files.push(claude.rel);
+            else if (instructionNonEmpty(info.claude) && opts.codexFallbacks.includes("CLAUDE.md"))
+                files.push(info.claude.rel);
             break;
         }
         case "cursor": {
@@ -144,13 +175,14 @@ export function loadedInstructionFiles(agent, info, opts) {
         case "gemini": {
             // Default filename is GEMINI.md unless .gemini/settings.json sets context.fileName.
             // https://geminicli.com/docs/cli/gemini-md/
-            for (const name of opts.geminiNames) {
-                if (name === "GEMINI.md" && info.gemini.exists)
-                    files.push(info.gemini.rel);
-                if (name === "AGENTS.md" && info.agents.exists)
-                    files.push(info.agents.rel);
-                if (name === "CLAUDE.md" && claude?.exists)
-                    files.push(claude.rel);
+            const dir = path.dirname(info.gemini.abs);
+            for (const name of new Set(opts.geminiNames)) {
+                if (!name || name === "." || name === ".." || /[\\/:\0]/.test(name))
+                    continue;
+                const candidate = path.join(dir, name);
+                if (isFile(candidate) && path.dirname(realpathOrNull(candidate) ?? "") === realpathOrNull(dir)) {
+                    files.push(path.posix.join(info.dir, name));
+                }
             }
             break;
         }
@@ -158,8 +190,8 @@ export function loadedInstructionFiles(agent, info, opts) {
             // https://opencode.ai/docs/instructions/
             if (info.agents.exists)
                 files.push(info.agents.rel);
-            else if (claude?.exists)
-                files.push(claude.rel);
+            else if (info.claude.exists)
+                files.push(info.claude.rel);
             break;
         }
         case "windsurf": {
