@@ -24,6 +24,8 @@ try {
   assert.match(run("--demo"), /CLAUDE.md/);
   assert.deepEqual(JSON.parse(run("compare", "claude", "codex", "--json")).instructions.shared, []);
   assert.match(run(), /Score 100/);
+  assert.match(run(), /agent-parity init/);
+  assert.match(run("compare", "claude", "codex"), /agent-parity init/);
   assert.equal(JSON.parse(run("--json")).version, pkg.version);
   assert.deepEqual(fs.readdirSync(cwd), []);
   assert.match(run("rules", "CON01"), /CON01/);

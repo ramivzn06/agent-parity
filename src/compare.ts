@@ -103,7 +103,11 @@ export function formatComparison(report: Comparison): string {
       : ([right, group.rightOnly] as const);
     lines.push(label + " · only " + owner.label + ": " + only[0]);
   } else {
-    lines.push("No differences in the listed file and name sets.");
+    if (categories.every(([, group]) => group.shared.length === 0))
+      lines.push(
+        "Neither agent has project context listed here. Preview a shared setup: agent-parity init (no files written)",
+      );
+    else lines.push("No differences in the listed file and name sets.");
   }
   for (const [label, group] of categories) {
     if (!group.shared.length && !group.leftOnly.length && !group.rightOnly.length) continue;

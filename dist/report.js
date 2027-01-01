@@ -265,6 +265,10 @@ export function formatText(report) {
     lines.push("");
     if (report.findings.length === 0) {
         lines.push("No parity findings.");
+        if (agents.length && agents.every((agent) => report.agents[agent]?.instructions === "✗ none")) {
+            lines.push("No root instructions detected for these agents. The score only counts reported issues.");
+            lines.push("Preview a shared setup: agent-parity init (no files written)");
+        }
     }
     for (const finding of report.findings) {
         const mark = finding.severity === "error" ? "✗" : finding.severity === "warn" ? "!" : "·";
