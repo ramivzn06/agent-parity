@@ -13,6 +13,7 @@ export const studioFrench = {
     Evaluation: "Évaluation",
     Experiments: "Expériences",
     "Optimize rules": "Optimiser les règles",
+    "Compare styles": "Comparer les styles",
     "Full tutorial": "Tutoriel complet",
     "Keyboard shortcuts": "Raccourcis clavier",
     "Close search": "Fermer la recherche",

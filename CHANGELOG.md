@@ -4,6 +4,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Compare three prompt styles on two local models and replay all 36 task outcomes offline.
+
 - Compare two Arena JSON reports with `history --compare base.json candidate.json [--json]`. A drop in compliant successes for any agent and task returns exit code 1, even when the overall score stays flat.
 
 ## 4.0.0-rc.4
