@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Agent Parity Arena · Prompt styles</title>
+<style>
+*{box-sizing:border-box}
+:root{--line:#dce1e8;--blue:#0055bd;--muted:#525e70;--light:#f6f8fa;color:#19212d;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body,h1,h2,p{margin:0}body{overflow-wrap:anywhere}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #377adb;outline-offset:3px}
+nav,.row,.links,.legend,.controls,summary,.score{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,.row,summary{justify-content:space-between}
+nav{padding:9px 3%;border-bottom:1px solid var(--line)}nav img{display:block;width:148px;height:auto}
+main{width:min(94%,1100px);margin:30px auto 70px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-.04em;margin:10px 0}
+h2{font-size:19px;letter-spacing:-.02em}
+p,.hint,small,.rank{color:var(--muted)}p{max-width:90ch;margin:6px 0}
+button,select{font:inherit;background:#fff;color:inherit;padding:7px 10px;border:1px solid #bac2ce;border-radius:6px;max-width:100%;cursor:pointer}
+button:hover,select:hover,summary:hover{background:#f2f6fb}
+section{margin-top:30px}
+.panel{border:1px solid var(--line);border-radius:8px;margin-top:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:11px 16px;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:600;background:var(--light)}tbody tr:last-child td{border:0}
+.rank{width:3%;text-align:right;padding-right:2px}
+.style{font-weight:600}small{display:block;font-size:13px}
+.score b{white-space:nowrap;min-width:42px}
+.meter{flex:1;display:flex;min-width:90px;max-width:350px;height:12px;gap:2px}
+.meter i{flex:1;border-radius:2px}
+.first{--key:#166ed2}.retry{--key:#f38424}.fail{--key:#cdd4df}
+.meter i,.legend span:before{background:var(--key)}
+.legend{font-size:13px;color:var(--muted);gap:8px 18px}.legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.controls{align-items:flex-end;margin:17px 0;gap:12px}
+label{flex:1;min-width:0;font-weight:600}
+label select{display:block;width:100%;margin-top:6px;font-weight:400}
+#modelLabel{flex:1.4}
+#delta{font-size:15px;font-weight:600;color:#1b324d}
+details+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;display:grid;grid-template-columns:1.2fr 1fr 1fr 18px;gap:6px;padding:12px 16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:20px;line-height:1;color:var(--muted)}
+details[open] summary{background:var(--light)}
+details[open] summary:after{content:'−'}
+.badge{width:fit-content;padding:3px 8px;border-radius:5px;font-size:13px;font-weight:600}
+.badge.first{background:#e5f1ff;color:#0053a9}.badge.retry{background:#fff1df;color:#874500}.badge.fail{background:#fce9e7;color:#9e2922}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:16px}
+.pair>div{min-width:0}
+pre{margin:5px 0 12px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menlo,monospace;background:#172335;color:#fcfdff;border-radius:5px}
+#tasks .row{padding:13px 16px;background:var(--light)}
+#tasks .row span{flex:1}
+#resources{padding-top:20px;border-top:1px solid var(--line)}
+#resources .links{margin-top:12px}
+@media(max-width:720px){
+ main{margin-top:20px;width:94%}nav img{width:122px}
+ td,th{padding:10px 8px}td{font-size:13px}
+ #modelLabel{flex-basis:100%}.controls{gap:8px}.controls label:not(#modelLabel){flex:1 1 36%}
+ select,button{padding:7px 5px}
+ .pair{grid-template-columns:1fr}summary{grid-template-columns:1fr 1fr 16px;padding:10px}
+ summary strong{grid-column:span 2}summary:after{grid-column:3;grid-row:1}
+ .score{gap:4px}small,.badge{font-size:12px}
+}
+@media(max-width:520px){.meter{flex:none;width:54px;min-width:0;height:8px}.score{flex-direction:column;align-items:flex-start}.rank{padding-left:5px}.links{gap:9px}.codefile{font-size:11px;white-space:nowrap}.style{min-width:82px}.style small{font-size:11px}.row{gap:6px}th,td{padding:9px 4px}nav img{width:108px}#swap{padding:7px 4px}.controls{gap:5px}}
+</style></head>
+<body>
+<nav><a id="home" href="./"><img src="./studio/logo.svg" alt="agent-parity" width="160" height="40"></a><div class="links"><a id="arena" href="./">Arena</a><a id="studio" href="./studio/">Studio</a><select id="lang" aria-label="Language"><option lang="en" value="en">EN</option><option lang="fr" value="fr">FR</option></select></div></nav>
+<main>
+<header><div class="hint">Arena &nbsp; / &nbsp; arithmetic-v1</div><h1 id="title"></h1><p id="intro"></p></header>
+<p id="status" role="status"></p><button id="refresh" hidden></button>
+<div id="content" hidden>
+<section><div class="row"><h2 id="rankTitle"></h2><div class="legend" id="legend"></div></div>
+<div class="panel"><table aria-labelledby="rankTitle"><thead><tr id="head"></tr></thead><tbody id="rank"></tbody></table></div>
+<p id="scope"></p></section>
+<section id="compare"><h2 id="compareTitle"></h2><p id="instructions"></p>
+<div class="controls"><label id="modelLabel"><span id="modelCaption"></span><select id="model"></select></label><label><span id="leftCaption"></span><select id="left"></select></label><button id="swap">⇄</button><label><span id="rightCaption"></span><select id="right"></select></label></div>
+<div id="delta" role="status"></div><div class="panel" id="tasks"></div></section>
+</div>
+<section id="resources"><h2 id="proof"></h2><p id="how"></p><div class="links"><a href="./reproduce.md" id="method"></a><a href="./styles.json" download>styles.json ↓</a><a href="./verify.mjs" download>verify.mjs ↓</a></div></section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let saved;
+try{saved=localStorage.getItem('parity-lang')}catch{}
+let lang=[new URL(location.href).searchParams.get('lang'),saved,navigator.language.split('-')[0]].find(x=>x==='fr'||x==='en')||'en';
+const t=(en,fr)=>lang==='fr'?fr:en;
+const styleName=s=>({direct:t('Direct','Directe'),examples:t('With examples','Avec exemples'),structured:t('Structured','Structurée')})[s]||s;
+const result=r=>!r.passed?'fail':r.firstPass?'first':'retry';
+const label=k=>({first:t('First pass','Du premier coup'),retry:t('After retry','Après correction'),fail:t('Failed','Échec')})[k];
+const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const count=r=>r.rows.filter(x=>x.passed).length;
+const first=r=>r.rows.filter(x=>x.passed&&x.firstPass).length;
+function option(id,entries,selected){$(id).replaceChildren(...entries.map(([key,name])=>new Option(name,key)));$(id).value=selected}
+let models=[],index=0,left='',right='',failed=false;
+function localize(){
+ document.documentElement.lang=lang;
+ $('lang').value=lang;
+ try{localStorage.setItem('parity-lang',lang)}catch{}
+ for(const id of ['arena','home','studio'])$(id).href=(id==='studio'?'./studio/':'./')+'?lang='+lang;
+ $('lang').ariaLabel=t('Language','Langue');
+ $('swap').title=$('swap').ariaLabel=t('Swap styles','Inverser les styles');
+ const strings={
+ title:t('Prompt styles','Styles de consignes'),
+ intro:t('How does the same model respond when you change the instructions? Compare local model runs on six JavaScript repairs.','Comment un même modèle réagit-il quand la consigne change ? Comparez ses réponses sur six corrections JavaScript exécutées en local.'),
+ rankTitle:t('Model and style ranking','Classement par modèle et par style'),
+ scope:t('One trial per task, with one retry after a failed attempt. Ties are broken by first-pass successes. This small pilot cannot establish general model quality.','Un essai par tâche et une seconde tentative en cas d’échec. En cas d’égalité, les réussites du premier coup départagent les résultats. Ces six tâches ne suffisent pas à évaluer la qualité générale d’un modèle.'),
+ compareTitle:t('Compare answers','Comparer les réponses'),
+ instructions:t('Direct uses the goal and output constraints. “With examples” adds two input-output pairs. “Structured” adds a checklist to those examples. Open a task to inspect both answers.','La consigne directe précise le but et le format attendu. La deuxième ajoute deux exemples et la troisième, une liste de contrôle en plus des exemples. Ouvrez une tâche pour comparer les réponses.'),
+ modelCaption:t('Model','Modèle'),leftCaption:t('Style A','Style A'),rightCaption:t('Style B','Style B'),
+ proof:t('Verify the ranking','Vérifier le classement'),
+ how:t('Download the run records from the table. Follow the reproduction guide to check the scores and rerun the experiment.','Téléchargez les rapports du tableau. Suivez le guide pour vérifier les scores et reproduire l’expérience.'),
+ method:t('Reproduction guide →','Guide de reproduction →'),
+ refresh:t('Retry','Réessayer')
+ };
+ for(const [id,value] of Object.entries(strings))$(id).textContent=value;
+ document.title='Agent Parity Arena · '+strings.title;
+ $('legend').replaceChildren(...['first','retry','fail'].map(k=>node('span',label(k),k)));
+ $('head').replaceChildren(...['#',t('Style and model','Style et modèle'),t('Passed','Réussites'),t('First pass','1er essai'),t('Record','Rapport')].map(x=>node('th',x)));
+ if(models.length){leaderboard();compare()}else state();
+}
+function leaderboard(){
+ const all=models.flatMap(m=>m.runs.map(r=>({name:m.name,r}))).sort((a,b)=>count(b.r)-count(a.r)||first(b.r)-first(a.r));
+ $('rank').replaceChildren();
+ let rank=0;
+ for(const [i,{name,r}] of all.entries()){
+  const prev=all[i-1]?.r;
+  if(!prev||count(prev)!==count(r)||first(prev)!==first(r))rank=i+1;
+  const row=node('tr'),style=node('td',styleName(r.style),'style'),score=node('td'),box=node('div',undefined,'score'),meter=node('div',undefined,'meter');
+  style.append(node('small',name));
+  const outcomes=r.rows.map(result);
+  meter.setAttribute('aria-hidden','true');
+  for(const k of ['first','retry','fail'])for(const x of outcomes.filter(y=>y===k))meter.append(node('i',undefined,x));
+  box.append(node('b',count(r)+' / 6'),meter);score.append(box);
+  const proof=node('td'),link=node('a','JSON ↓','codefile');link.href='./'+r.file;link.download=r.file.split('/').pop();link.ariaLabel=name+' · '+styleName(r.style)+' JSON';proof.append(link);
+  row.append(node('td',rank,'rank'),style,score,node('td',first(r)+' / 6'),proof);$('rank').append(row);
+ }
+}
+function compare(){
+ const model=models[index],runs=model.runs;
+ const options=runs.map(r=>[r.style,styleName(r.style)]);
+ if(!runs.some(r=>r.style===left))left=runs[0].style;
+ if(!runs.some(r=>r.style===right)||right===left)right=runs.filter(r=>r.style!==left).at(-1).style;
+ option('model',models.map((m,i)=>[i,m.name]),index);option('left',options,left);option('right',options,right);
+ const a=runs.find(r=>r.style===left),b=runs.find(r=>r.style===right);
+ const open=[...document.querySelectorAll('details[open]')].map(e=>e.dataset.task);
+ const tasks=$('tasks');tasks.replaceChildren();
+ let gains=0,losses=0;
+ for(const x of a.rows){
+  const y=b.rows.find(r=>r.task===x.task);
+  if(!x.passed&&y.passed)gains++;
+  if(x.passed&&!y.passed)losses++;
+  const item=node('details'),head=node('summary'),pair=node('div',undefined,'pair');
+  item.dataset.task=x.task;item.open=open.includes(x.task);
+  head.append(node('strong',x.task));
+  for(const [r,s,k] of [[x,left,'A'],[y,right,'B']]){
+   const badge=node('span',k+' · '+label(result(r)),'badge '+result(r));head.append(badge);
+   const answer=node('div');answer.append(node('strong',k+' · '+styleName(s)),node('small',t('First submission','Première proposition')),node('pre',r.answer));
+   if(r.correction!==null&&r.correction!==undefined)answer.append(node('small',t('Retry','Seconde tentative')),node('pre',r.correction));
+   if(r.error)answer.append(node('small',t('Evaluator output','Message de l’évaluateur')),node('code',r.error));
+   pair.append(answer);
+  }
+  item.append(head,pair);tasks.append(item);
+ }
+ $('delta').textContent='A → B  ·  '+count(a)+'/6 → '+count(b)+'/6  ·  '+'Gains'+' '+gains+'  ·  '+t('Losses','Pertes')+' '+losses;
+}
+$('model').onchange=()=>{index=Number($('model').value);compare()};
+$('left').onchange=()=>{if($('left').value===right)right=left;left=$('left').value;compare()};
+$('right').onchange=()=>{if($('right').value===left)left=right;right=$('right').value;compare()};
+$('swap').onclick=()=>{[left,right]=[right,left];compare()};
+$('lang').onchange=()=>{lang=$('lang').value;const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);localize()};
+function state(){
+ $('refresh').hidden=!failed;
+ $('content').hidden=!models.length;
+ $('status').textContent=failed?t('The comparison could not be loaded.','Impossible de charger la comparaison.'):models.length?'':t('Loading model results…','Chargement des résultats…');
+}
+async function load(){
+ failed=false;state();
+ try{
+  const res=await fetch('./styles.json');if(!res.ok)throw Error();
+  const data=await res.json();
+  if(data.suite!=='arithmetic-v1'||!Array.isArray(data.models)||!data.models.length)throw Error();
+  const ids=['lineTotal','remaining','midpoint','discount','leftover','inclusiveDays'];
+  for(const m of data.models){
+   if(!m.name||!Array.isArray(m.runs)||m.runs.length<2||new Set(m.runs.map(r=>r.style)).size!==m.runs.length)throw Error();
+   for(const r of m.runs){
+    if(!/^evidence\/[a-zA-Z0-9._-]+\.json$/.test(r.file)||!Array.isArray(r.rows)||r.rows.length!==6||!ids.every(id=>r.rows.some(row=>row.task===id&&typeof row.passed==='boolean'&&typeof row.firstPass==='boolean')))throw Error();
+   }
+  }
+  models=data.models;index=Math.max(0,models.findIndex(m=>m.name.includes('1.5B')));left='direct';right='examples';leaderboard();compare();
+ }catch{models=[];failed=true}
+ state();
+}
+$('refresh').onclick=load;
+localize();load();
+</script>
+</body></html>
