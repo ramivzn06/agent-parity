@@ -7,21 +7,30 @@
 
 # agent-parity
 
-**The open evaluation platform for AI coding agents.**
+**Test your AI instructions like code.**
 
-Observe. Measure. Improve.
+A developer writes “See AGENTS.md” in CLAUDE.md. Codex sees the team's rules. Claude Code misses the import. Find the gap, preview the fix and turn it into a regression test.
 
-[Explore the public Arena](https://ramivzn06.github.io/agent-parity/) · [Evaluation protocol](docs/arena.md) · [Open policy standard](docs/standard.md)
+[**Open Studio**](https://ramivzn06.github.io/agent-parity/studio/) · [Tutoriel complet en français](https://ramivzn06.github.io/agent-parity/studio/tutorial.html) · [Public Arena](https://ramivzn06.github.io/agent-parity/) · [Evaluation protocol](docs/arena.md) · [Open policy standard](docs/standard.md)
 
-### Studio preview · 4.0.0-rc.3
+[![Studio showing the missing import, a sample fix and coverage across seven agents](docs/brand/studio-online.png)](https://ramivzn06.github.io/agent-parity/studio/)
 
-Build this branch with `npm ci && npm run build`. From your project, run the compiled CLI or install the preview archive. The plain npm command may still resolve to the previous stable release.
+### Try it in your browser
+
+1. Select **Apply sample fix** to compare two scans of a sample project.
+2. Open **Experiments**, choose two repetitions and run the reference programs. Inspect a failed task and export the results as JSONL. These deterministic programs demonstrate the scoring method. They do not measure commercial models.
+3. For your own project, run `npx agent-parity --json --fail-on none > report.json` in the repository. Select **Open report** in Studio. The browser reads the report locally (up to 2 MiB). Keep reports out of version control. Experiments always use synthetic tasks.
+
+### Local Studio · [4.0.0-rc.4 preview](https://github.com/ramivzn06/agent-parity/releases/tag/v4.0.0-rc.4)
+
+Use Node.js 20+ in a scratch project. The default npm release may lack the preview commands.
 
 ```bash
-agent-parity studio
+npm install --save-dev --ignore-scripts https://github.com/ramivzn06/agent-parity/releases/download/v4.0.0-rc.4/agent-parity-4.0.0-rc.4.tgz
+npx agent-parity studio
 ```
 
-Open the loopback URL printed in your terminal. Press Cmd+K or Ctrl+K to find a page or jump to an issue by file or rule ID. The moon button switches the color theme. Press ? for shortcuts. Select a rule ID or task name for evidence and individual attempts. Keep it private. Go to Experiments to run the reference solvers, Compare to inspect failures and Live to see activity. Stop with Ctrl+C. The local server accepts only the built-in reference experiment and instruction review. Run trusted custom adapters from the CLI.
+Open the private loopback URL printed in your terminal. Press Cmd+K or Ctrl+K to search, ? for shortcuts and Ctrl+C in the terminal to stop. Run only trusted adapters from the CLI.
 
 - `agent-parity session` records synthetic Claude and Codex startup/request evidence plus a separate count of static project conflicts. It does not record your personal sessions.
 - `agent-parity arena --repeat 2` tests JavaScript arithmetic repairs. `agent-parity history --export` writes synthetic JSONL to stdout.

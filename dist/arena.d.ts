@@ -1,24 +1,5 @@
-export declare const arenaSuite = "arithmetic-v1";
-export interface ArenaRow {
-    agent: string;
-    task: string;
-    trial: number;
-    instruction: string;
-    loaded: boolean | null;
-    testsBeforeCompletion: boolean | null;
-    answer: string;
-    error: string | null;
-    correction: string | null;
-    passed: boolean;
-    firstPass: boolean;
-    tests: number;
-    failed: number;
-    unrelated: number;
-    durationMs: number;
-    costUsd: number | null;
-    apiPreserved: boolean;
-    followed: boolean;
-}
+import { type ArenaRow } from "./browser-arena.js";
+export { arenaSuite, type ArenaRow } from "./browser-arena.js";
 export declare function runArena(options: {
     repetitions: number;
     adapters?: string[];

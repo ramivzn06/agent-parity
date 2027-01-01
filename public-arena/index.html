@@ -13,8 +13,15 @@ article>p{margin:0;padding:13px 20px;font-size:13px;border-top:1px solid var(--b
 @media(max-width:950px){html{scroll-padding-top:65px}aside{position:static;width:auto;display:flex;align-items:center;gap:7px;padding:7px 12px;overflow-x:auto;border:0;border-bottom:1px solid var(--border)}aside a{padding:7px 10px;gap:6px;white-space:nowrap}aside .caption,aside hr{display:none}main{margin:0}nav{padding:0 18px}.tools{gap:10px}}
 @media(max-width:730px){main{padding:18px 14px}nav{padding:0 14px}.brand{font-size:17px}.brand span{padding-left:10px;margin-left:2px}.actions{width:100%}.actions a{flex:auto;justify-content:center}.metrics{grid-template-columns:1fr 1fr}.metrics div:nth-child(3){border-left:0}.metrics div:nth-child(n+3){border-top:1px solid var(--border)}.metrics strong{font-size:23px}.metrics div{padding:11px 14px}.metrics svg{display:block;width:19px;height:19px;bottom:16px}article{margin-top:15px}section{padding:15px}.tools,.tools label{width:100%}.tools label{display:grid;grid-template-columns:48px minmax(0,1fr)}article>p,#desc{padding-left:15px;padding-right:15px}.scroll{overflow:visible}table,tbody,tr{display:block;white-space:normal}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tbody tr{border-top:1px solid var(--border);padding:11px 15px}td,td:first-child{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:3px 0;border:0;text-align:right;overflow-wrap:anywhere}td:not([colspan]):before{content:attr(data-label);font-weight:400;font-family:system-ui,sans-serif;color:var(--muted);font-size:12px;text-align:left}td span{gap:6px}#evidence{padding:15px}footer{gap:4px}progress{width:48px}}
 .brand img{width:156px;height:auto}@media(max-width:550px){.brand img{width:124px}.brand span{display:none}}
+
+.toplinks{display:flex;align-items:center;gap:20px}.toplinks .primary{font-weight:600;white-space:nowrap}.toplinks .primary svg{width:15px;height:15px}.toplinks .gh svg{width:16px}
+#details .tools{flex-wrap:wrap}#details .tools label{display:flex;width:auto}.outcomes{padding:0 20px 18px}.legend{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 11px}.legend b{color:#1d2127;font-weight:600}.legend span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:2px;background:var(--key)}.legend .shown{margin-left:auto}.legend .shown:before{display:none}.first{--key:#2175d9}.retry{--key:#f6821f}.failed{--key:#ccd2db}.meter{display:flex;gap:2px;height:13px}.meter i{flex:1;background:var(--key)}.meter i:first-child{border-radius:4px 0 0 4px}.meter i:last-child{border-radius:0 4px 4px 0}.meter i:only-child{border-radius:4px}
+#details .empty{color:var(--muted);font:14px/1.5 system-ui;text-align:center;padding:20px;white-space:normal}#details .empty button{margin-left:10px}.scroll{scrollbar-color:#b0b8c5 transparent}
+@media(min-width:731px) and (max-width:1150px){#leaderboard td,#leaderboard th{padding:10px 7px;font-size:12px}#rank progress{display:none}}
+@media(max-width:730px){.toplinks{gap:12px}.outcomes{padding:0 15px 15px}.legend{gap:6px 12px;font-size:12px}.legend .shown{margin-left:0;width:100%}#details .tools{justify-content:space-between}#details .tools label:first-child{flex:1;min-width:145px}#details .empty{padding:4px;justify-content:center;flex-wrap:wrap}.toplinks .primary{padding:6px 10px}.toplinks .gh span{display:none}.toplinks .gh svg{width:19px;height:19px}.toplinks .gh{padding:7px}.actions .button{font-size:13px}}
+@media(max-width:370px){nav{padding:0 9px}.toplinks{gap:5px}.toplinks .primary{font-size:13px}.metrics svg{display:none}#details .tools label:first-child{flex-basis:100%}}
 </style></head><body>
-<nav aria-label="Project"><div class="brand"><img class="logo-light" alt="agent-parity" width="160" height="40" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMTYwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjE2MCI+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMjApIj4KICAgIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyQTg2QSIgc3Ryb2tlLXdpZHRoPSI5Ii8+CiAgICA8cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMTJBODZBIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjE2MCIgeT0iMTAyIiBmb250LWZhbWlseT0iSmV0QnJhaW5zIE1vbm8sIERlamFWdSBTYW5zIE1vbm8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSI1NiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE2MTgxRCI+YWdlbnQtcGFyaXR5PC90ZXh0Pgo8L3N2Zz4="><span>Arena</span></div><a href="https://github.com/ramivzn06/agent-parity">GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L9 15M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></svg></a></nav>
+<nav aria-label="Project"><div class="brand"><img class="logo-light" alt="agent-parity" width="160" height="40" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMTYwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjE2MCI+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMjApIj4KICAgIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyQTg2QSIgc3Ryb2tlLXdpZHRoPSI5Ii8+CiAgICA8cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMTJBODZBIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjE2MCIgeT0iMTAyIiBmb250LWZhbWlseT0iSmV0QnJhaW5zIE1vbm8sIERlamFWdSBTYW5zIE1vbm8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSI1NiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE2MTgxRCI+YWdlbnQtcGFyaXR5PC90ZXh0Pgo8L3N2Zz4="><span>Arena</span></div><div class="toplinks"><a class="gh" aria-label="GitHub" href="https://github.com/ramivzn06/agent-parity"><span>GitHub</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L9 15M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></svg></a><a href="./studio/" class="button primary">Open Studio <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></nav>
 <aside aria-label="Arena navigation">
 <div class="caption">Evaluation</div>
 <a href="#overview"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</a>
@@ -26,7 +33,7 @@ article>p{margin:0;padding:13px 20px;font-size:13px;border-top:1px solid var(--b
 <a href="spec.md"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 13h6m-6 4h6"/></svg>Standard v1</a></aside>
 <main id="overview">
 <header><div class="title">Arena <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg> arithmetic-v1 <span class="badge">Pilot</span></div>
-<div class="heading"><h1>Code repair</h1><div class="actions"><a href="method.md" class="button">Methodology</a><a href="results.json" class="button primary" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Results JSON</a></div></div>
+<div class="heading"><h1>Code repair</h1><div class="actions"><a href="method.md" class="button">Methodology</a><a href="results.json" class="button" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Results JSON</a></div></div>
 </header>
 <div class="metrics">
 <div><span>Final outcomes</span><strong>48</strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
@@ -37,7 +44,8 @@ article>p{margin:0;padding:13px 20px;font-size:13px;border-top:1px solid var(--b
 <article id="leaderboard"><section><h2>Repair leaderboard</h2><div class="tools"><label>Group <select id="group"><option value="arena">Reference algorithms</option><option value="qwen">Qwen · prompt comparison</option></select></label><label>Sort by <select id="sort"><option value="passed">Tasks passed</option><option value="firstPass">First attempt</option><option value="recovered">Recoveries</option><option value="durationMs">Elapsed time</option></select></label></div></section><p id="desc"></p>
 <div class="scroll"><table aria-label="Repair leaderboard"><thead><tr><th>Runner</th><th>Pass rate</th><th>First pass</th><th>Recovered</th><th>Checks passed</th><th>Other edits</th><th>Total time</th><th>API cost</th></tr></thead><tbody id="rank"></tbody></table></div>
 </article>
-<article id="details"><section><h2 id="selected"></h2><label><input id="miss" type="checkbox"> Only failures</label></section><div class="scroll"><table aria-label="Task results"><thead><tr><th>Task</th><th>Trial</th><th>Outcome</th><th>Checks</th><th>Failure reason</th></tr></thead><tbody id="cases"></tbody></table></div></article>
+<article id="details"><section><h2 id="selected"></h2><div class="tools"><label>Task <select id="task"><option value="">All tasks</option></select></label><label><input id="miss" type="checkbox"> Only failures</label></div></section>
+<div class="outcomes"><div class="legend" aria-live="polite"><span class="first">First pass <b id="first"></b></span><span class="retry">Recovered <b id="retry"></b></span><span class="failed">Failed <b id="failed"></b></span><span class="shown" id="shown"></span></div><div class="meter" id="meter" aria-hidden="true"></div></div><div class="scroll"><table aria-label="Task results"><thead><tr><th>Task</th><th>Trial</th><th>Outcome</th><th>Checks</th><th>Failure reason</th></tr></thead><tbody id="cases"></tbody></table></div></article>
 <article id="evidence"><h2>Methodology</h2>
 <p>This is a small synthetic study. Repetitions are not independent tasks. The general-purpose model and the hand-built solvers have different capabilities. Compare within each group only. No commercial model was evaluated.</p>
 <details><summary>Reproduction</summary><p>A pass requires the function signature, allowed expression, all checks and no unrelated edits. One retry per failure.</p>
@@ -54,9 +62,41 @@ const g=el("group").value,k=el("sort").value,items=groups.filter(r=>r.family===g
 el('desc').textContent=g==='arena'?'Deterministic solvers · no inference':'Qwen2.5 0.5B · two prompt variants';
 if(!items.includes(active))active=items[0];el('rank').replaceChildren();el('cases').replaceChildren();
 for(const x of items){const b=document.createElement('button');b.textContent=x.agent;b.setAttribute('aria-pressed',String(x===active));b.onclick=()=>{active=x;show();el('rank').querySelector('[aria-pressed=true]').focus()};const s=document.createElement('span'),p=document.createElement('progress');p.setAttribute('aria-label',x.agent+' pass rate');p.value=x.passed;p.max=x.total;s.append(p,' '+x.passed+'/'+x.total+' · '+x.rate.toFixed(1)+'%');row('rank',[b,s,x.firstPass,x.recovered,x.tests-x.failedTests+' / '+x.tests,x.unrelated,x.durationMs.toFixed(1)+' ms',x.costUsd===null?'—':'$'+x.costUsd])}
-el('selected').textContent=active.agent+' · Task results';for(const c of active.cases)if(!el('miss').checked||!c.passed)row('cases',[c.task,c.trial,c.first?'First pass':c.passed?'Recovered':'Failed',c.tests+'/6',c.reason||'—']);if(!el('cases').rows.length){row('cases',['No failures for this runner.']);el('cases').rows[0].cells[0].colSpan=5}
+el('selected').textContent=active.agent+' · Task results';
+const outcomes=active.cases.filter(c=>!el('task').value||c.task===el('task').value);
+const visible=outcomes.filter(c=>!el('miss').checked||!c.passed);
+const first=outcomes.filter(c=>c.first).length;
+const retry=outcomes.filter(c=>c.passed&&!c.first).length;
+const failed=outcomes.length-first-retry;
+el('meter').replaceChildren();
+for(const [kind,count] of Object.entries({first,retry,failed})){
+  el(kind).textContent=count;
+  for(let i=0;i<count;i++){
+    const segment=document.createElement('i');
+    segment.className=kind;
+    el('meter').append(segment);
+  }
 }
-fetch('results.json').then(r=>r.json()).then(data=>{groups=data;show();document.addEventListener('change',show)}).catch(()=>el('desc').textContent='Results unavailable.');
+el('shown').textContent=visible.length+' of '+outcomes.length+' trials shown';
+for(const c of visible)row('cases',[c.task,c.trial,c.first?'First pass':c.passed?'Recovered':'Failed',c.tests+'/6',c.reason||'—']);
+if(!visible.length){
+  const cell=el('cases').insertRow().insertCell();
+  cell.colSpan=5;
+  cell.className='empty';
+  cell.textContent='No failed trials.';
+  const reset=document.createElement('button');
+  reset.textContent='Show all trials';
+  reset.onclick=()=>{el('miss').checked=false;show();el('miss').focus()};
+  cell.append(reset);
+}
+}
+fetch('results.json').then(r=>r.json()).then(data=>{
+ groups=data;
+ const tasks=[...new Set(groups.flatMap(g=>g.cases.map(c=>c.task)))].sort();
+ for(const task of tasks)el('task').add(new Option(task,task));
+ show();
+ document.addEventListener('change',show);
+}).catch(()=>el('desc').textContent='Results unavailable.');
 function updateLocation(){
 const hash=location.hash||'#overview'
 document.querySelectorAll('aside a[href^="#"]').forEach(a=>{if(a.hash===hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})

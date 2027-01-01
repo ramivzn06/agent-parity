@@ -1,3 +1,4 @@
+import { rankRows } from "./browser-arena.js";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
@@ -44,27 +45,7 @@ export function events(dir) {
     }
 }
 export function ranking(rows, spec) {
-    return [...new Set(rows.map((r) => r.agent))]
-        .map((agent) => {
-        const group = rows.filter((r) => r.agent === agent);
-        const passed = group.filter((r) => r.passed && (!spec || !violations(r, spec).length)).length;
-        const sum = (f) => group.reduce((a, r) => a + f(r), 0);
-        return {
-            agent,
-            rate: (100 * passed) / group.length,
-            total: group.length,
-            passed,
-            firstPass: group.filter((r) => r.firstPass).length,
-            recovered: group.filter((r) => !r.firstPass && r.passed).length,
-            failed: group.length - passed,
-            tests: sum((r) => r.tests),
-            failedTests: sum((r) => r.failed),
-            unrelated: sum((r) => r.unrelated),
-            durationMs: sum((r) => r.durationMs),
-            costUsd: group.some((r) => r.costUsd === null) ? null : sum((r) => r.costUsd ?? 0),
-        };
-    })
-        .sort((a, b) => b.rate - a.rate || b.firstPass - a.firstPass || a.unrelated - b.unrelated || a.agent.localeCompare(b.agent));
+    return rankRows(rows, (r) => !spec || !violations(r, spec).length);
 }
 export async function experiment(dir, repetitions, adapters, spec) {
     if (!Number.isInteger(repetitions) || repetitions < 1 || repetitions > 10)

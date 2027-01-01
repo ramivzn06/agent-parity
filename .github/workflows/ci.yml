@@ -20,6 +20,12 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run build
+      - name: Check published Studio assets
+        if: matrix.node == 22
+        run: |
+          node scripts/build-studio.mjs
+          npm run test:site
+          git diff --exit-code -- public-arena/studio
       - run: git diff --exit-code -- dist && test -z "$(git ls-files --others --exclude-standard dist)"
       - run: node scripts/test-action.mjs
       - run: node scripts/test-package.mjs

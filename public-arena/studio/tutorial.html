@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tester ses instructions IA · Tutoriel Agent Parity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#19212b;background:#fff;font:16px/1.65 system-ui,sans-serif}header,main{max-width:1070px;margin:auto;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}header img{display:block;width:155px}header{border-bottom:1px solid #dfe3eb}main{align-items:flex-start;gap:6%;padding-block:46px}nav{width:24%;position:sticky;top:24px;font-size:14px}nav a{display:block;padding:7px 0}article{width:70%;overflow-wrap:anywhere}a{color:#005bc7;text-underline-offset:4px}nav a{text-decoration:none}a:hover{text-decoration:underline}h1,h2{line-height:1.16;letter-spacing:-.03em}h1{font-size:clamp(32px,5vw,47px);margin:14px 0}h2{border-top:1px solid #dee2ea;margin:44px 0 16px;padding-top:28px}code,pre{font:14px/1.65 ui-monospace,monospace;background:#eff3f8;border-radius:5px;padding:2px 4px}pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;background:#182234;color:white}button,.cta{border:0;border-radius:6px;padding:9px 14px;background:#005aca;color:white;cursor:pointer;font:600 14px system-ui;text-decoration:none;display:inline-block}button{float:right;margin:9px 8px 8px 12px;background:#334766}aside{background:#edf8f3;padding:16px;border-left:3px solid #00875b}summary{cursor:pointer;font-weight:600;padding:10px 0}small{color:#526071}h2:target{color:#005aca}
+@media(max-width:740px){main{display:block;padding-top:18px}nav,article{width:100%;position:static}nav{margin-bottom:28px}nav a{display:inline-block;margin-right:14px}header img{width:130px}}
+</style>
+<header><a href="./"><img src="logo.svg" alt="Agent Parity"></a><a href="./">Ouvrir Studio ↗</a></header>
+<main><nav aria-label="Sommaire"><strong>Dans ce guide</strong>
+<a href="#demo">01 · Diagnostic</a><a href="#run">02 · Expérience</a><a href="#report">03 · Votre dépôt</a><a href="#local">04 · Atelier local</a><a href="#fix">05 · Correction</a><a href="#ci">06 · Intégration continue</a><a href="#more">07 · Évaluation</a><a href="#help">Dépannage</a></nav>
+<article><small>AGENT PARITY / TUTORIEL FRANÇAIS</small>
+<h1>Vos agents voient-ils les mêmes règles ?</h1>
+<p>Votre équipe utilise pnpm. La consigne figure dans <code>AGENTS.md</code>. Codex la trouve, mais que se passe-t-il si <code>CLAUDE.md</code> se contente de citer ce fichier ? Reproduisez le problème, corrigez-le et ajoutez un test pour éviter son retour.</p>
+<a class="cta" href="./#overview" target="_blank" rel="noopener">Essayer sans installation ↗</a>
+<h2 id="demo">01 · Repérer l’import manquant</h2>
+<p>Dans <b>Overview</b>, ouvrez <b>INS02</b>. Le projet fictif affiche <code>See AGENTS.md</code>. Dans ce scénario, Claude Code a besoin d’un import explicite <code>@AGENTS.md</code>. Fermez le détail avec Échap.</p>
+<p>Cliquez sur <b>Apply sample fix</b>. Le score passe de 80 à 100 et le signalement disparaît. Revenez à l’état initial avec le même bouton. Studio alterne entre deux analyses préparées du projet exemple. Aucun fichier de votre ordinateur ne change.</p>
+<aside>100/100 signifie que les contrôles de cet exemple ne signalent plus de problème. Pour savoir si un agent suit une consigne, il faut aussi observer son travail.</aside>
+<h2 id="run">02 · Comprendre un échec</h2>
+<p>Ouvrez <a href="./#experiments" target="_blank" rel="noopener">Experiments</a>, choisissez 2 répétitions et lancez le test. Le navigateur exécute deux programmes de référence sur six tâches de calcul JavaScript. Aucun modèle commercial ne participe.</p>
+<p>Vous obtenez 24 résultats. <code>single-edit</code> réussit 6 essais sur 12. <code>repair-search</code> réussit les 12, dont 6 après correction. Filtrez les échecs et ouvrez une tâche. Comparez le code proposé avec le résultat attendu, puis retrouvez la même tâche sans filtre pour lire la seconde tentative de l’autre programme.</p>
+<p><b>Compare agents</b> permet de comparer les résultats. <b>Live activity</b> retrace les événements de l’onglet. Exportez le JSONL avant de recharger la page. Chaque ligne représente un essai. L’export reprend au maximum les 30 dernières exécutions. Répéter ces programmes déterministes vérifie la reproductibilité du calcul.</p>
+<h2 id="report">03 · Examiner votre dépôt</h2>
+<p>Avec Node.js 20 ou plus récent, placez-vous à la racine du dépôt. Cette commande utilise la CLI disponible via npm. Choisissez un nom de sortie libre, car la redirection remplace un fichier existant.</p>
+<pre>npx agent-parity --json --fail-on none &gt; report.json</pre>
+<p>Dans <b>Overview → Open report</b>, sélectionnez <code>report.json</code> (2 Mio maximum). Le fichier reste dans le navigateur. Il peut contenir des chemins privés, gardez-le hors de Git. Inspectez les signalements, puis revenez à l’exemple. Les expériences continuent d’utiliser les tâches de démonstration.</p>
+<h2 id="local">04 · Créer un projet de test</h2>
+<p>Pour la suite, utilisez un dossier neuf et la préversion GitHub. Exécutez les blocs dans l’ordre avec Bash ou Zsh. Vérifiez que la version affichée est <code>4.0.0-rc.4</code>.</p>
+<pre>mkdir parity-lab &amp;&amp; cd parity-lab
+npm init -y
+npm install --save-dev --ignore-scripts https://github.com/ramivzn06/agent-parity/releases/download/v4.0.0-rc.4/agent-parity-4.0.0-rc.4.tgz
+npx agent-parity --version</pre>
+<p>Créez un fichier TypeScript et les deux fichiers de consignes.</p>
+<pre>node -e "const fs=require('node:fs');fs.mkdirSync('src');fs.writeFileSync('src/login.ts','export {}');fs.writeFileSync('AGENTS.md','Use pnpm.\nUse snake_case for variable names.\n');fs.writeFileSync('CLAUDE.md','See AGENTS.md\n')"
+npx agent-parity trace src/login.ts --agents claude,codex</pre>
+<p>Sur la ligne <code>AGENTS.md</code>, cherchez <b>no</b> pour Claude et <b>yes</b> pour Codex. Dans un monorepo, répétez la commande avec un fichier de chaque sous-projet.</p>
+<h2 id="fix">05 · Tester, corriger et annuler</h2>
+<pre>npx agent-parity verify --init src/login.ts</pre>
+<p>La commande crée <code>agent-parity.tests.json</code>. Un seul test sur deux réussit. Le code de sortie 1 est attendu. Examinez la proposition de correction.</p>
+<pre>npx agent-parity doctor</pre>
+<p>Vérifiez que la modification concerne bien le dossier d’essai, puis confirmez avec <code>y</code>.</p>
+<pre>npx agent-parity doctor --write</pre>
+<pre>npx agent-parity verify</pre>
+<aside>Les deux tests doivent réussir. Ouvrez CLAUDE.md pour retrouver la ligne d’import.</aside>
+<p>Pour tester le retour en arrière, vérifiez d’abord ce qui sera restauré.</p>
+<pre>npx agent-parity undo --dry-run</pre>
+<pre>npx agent-parity undo</pre>
+<pre>npx agent-parity verify</pre>
+<p>Le résultat revient à 1/2. Relancez <code>doctor --write</code> puis <code>verify</code> avant de poursuivre.</p>
+<h2 id="ci">06 · Contrôler chaque pull request</h2>
+<p>Dans un dépôt GitHub utilisant la même installation, versionnez le fichier de tests, les consignes, le fichier cible et les deux fichiers npm. Enregistrez ce workflow sous <code>.github/workflows/parity.yml</code>.</p>
+<pre>name: Instruction tests
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: ./node_modules/.bin/agent-parity verify</pre>
+<p>Retirez l’import sur une branche de test. Vérifiez que le contrôle échoue, puis rétablissez-le. Pour rendre ce contrôle obligatoire, ajoutez-le aux règles de protection de la branche.</p>
+<h2 id="more">07 · Aller jusqu’à l’évaluation</h2>
+<p>Pour ouvrir le Studio local, suivez l’adresse affichée et gardez-la privée. Arrêtez le serveur avec Ctrl+C.</p>
+<pre>npx agent-parity studio</pre>
+<p>Pour conserver les essais locaux, lancez le benchmark puis exportez l’historique.</p>
+<pre>npx agent-parity arena --repeat 2 --json
+npx agent-parity history --export &gt; runs.jsonl</pre>
+<p>Pour fixer des seuils, créez un exemple de politique dans le dossier d’essai et lisez-le avant de lancer le benchmark.</p>
+<pre>npx agent-parity standard --example &gt; agent-parity.yaml
+npx agent-parity standard
+npx agent-parity arena --standard agent-parity.yaml</pre>
+<p>Un seuil non atteint peut entraîner un code 1 même si le calcul se termine normalement. Comparez toujours la même suite et le même nombre d’essais.</p>
+<p><code>npx agent-parity session</code> utilise les clients compatibles installés sur des projets synthétiques. Ces observations concernent uniquement les sessions de test. <b>Optimize rules</b> en ligne présente des formulations possibles. Pour mesurer leur effet avec votre propre serveur local, suivez le <a href="https://github.com/ramivzn06/agent-parity/blob/v4.0.0-rc.4/docs/optimize.md">guide d’évaluation</a>. Exécutez uniquement des adaptateurs de confiance.</p>
+<h2 id="help">Dépannage</h2>
+<details><summary>Studio refuse mon fichier</summary>Utilisez le JSON du scan, avec le schéma 1, jusqu’à 1 000 signalements et 32 agents. Les exports SARIF et JSONL ont une autre structure. Pour un gros dépôt, analysez un sous-projet et tenez compte du changement de racine.</details>
+<details><summary>La commande studio est inconnue</summary>Dans parity-lab, contrôlez la version avec <code>./node_modules/.bin/agent-parity --version</code>. Si nécessaire, reprenez l’installation de l’étape 04.</details>
+<details><summary>Le score a changé mais mon agent se trompe encore</summary>Vérifiez le chemin exact avec trace. Démarrez une nouvelle session et testez une consigne observable, par exemple la commande de gestion des paquets. Conservez le résultat et la version de l’agent.</details>
+<p><a href="./">Retour à Studio</a> · <a href="../">Arena publique</a> · <a href="https://github.com/ramivzn06/agent-parity">Code source</a></p>
+</article></main>
+<script>
+for(const block of document.querySelectorAll('pre')){
+ const button=document.createElement('button')
+ button.textContent='Copier'
+ block.before(button)
+ button.onclick=async()=>{try{await navigator.clipboard.writeText(block.textContent);button.textContent='Copié'}catch{const r=document.createRange();r.selectNodeContents(block);const s=getSelection();s.removeAllRanges();s.addRange(r);button.textContent='Ctrl/Cmd+C'}setTimeout(()=>button.textContent='Copier',2000)}
+}
+</script></html>

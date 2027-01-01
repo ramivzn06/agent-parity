@@ -2,6 +2,13 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 4.0.0-rc.4
+
+- Open Studio in a browser, compare sample scans and inspect a local JSON report.
+- Run the shared reference benchmark in memory and export JSONL.
+- Explore Arena by task and follow the French tutorial from diagnosis to CI.
+- Add browser parity checks and contribution templates for reproducible cases.
+
 ## 4.0.0-rc.3
 
 - Restore the original Agent Parity wordmark and simplify project and leaderboard views.

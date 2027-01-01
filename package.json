@@ -1,6 +1,6 @@
 {
   "name": "agent-parity",
-  "version": "4.0.0-rc.3",
+  "version": "4.0.0-rc.4",
   "description": "Read-only diagnosis of whether AI coding agents see the same instructions, skills, and MCP servers in a repository.",
   "license": "MIT",
   "type": "module",
@@ -36,7 +36,9 @@
     "prepublishOnly": "npm run build && npm test",
     "lint": "tsc -p tsconfig.json --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "site": "npm run build && node scripts/build-studio.mjs",
+    "test:site": "node scripts/test-site.mjs"
   },
   "keywords": [
     "agents",

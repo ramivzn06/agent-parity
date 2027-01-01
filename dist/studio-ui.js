@@ -39,17 +39,21 @@ dialog::backdrop{background:#12182050}#inspect{margin:0 0 0 auto;height:100dvh;m
 @media(min-width:851px){body.closed aside{display:none}body.closed{--rail:0px}#menu{display:inline-flex}header{padding-left:12px}.wrap{padding-top:22px}.split{grid-template-columns:1fr 1.15fr}}
 @media(max-width:1180px){.split{grid-template-columns:1fr}}
 @media(max-width:530px){.brand img{width:130px}#inspect{padding:18px}.metric b{font-size:22px}.item .row .issue{margin:0}}
+ .sample{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:20px;background:var(--soft)}.sample .tag{margin-bottom:9px}.sample .actions{margin-top:14px}.sample pre{background:var(--panel);margin:0;border:1px solid var(--line);padding:16px;line-height:1.75}.sample pre b{color:var(--muted);font-weight:500}.added{background:var(--okbg);color:var(--good);display:block}.sample a,.sample button{font-size:13px}.crumb a:not([href]){cursor:default;text-decoration:none}.statusbar{gap:12px}#openReport{font-size:13px}.tutorial{display:inline-flex;gap:6px;align-items:center}.tutorial svg{width:17px;height:17px} .tutorial span{font-size:12px}#app .hero .actions{flex-wrap:wrap}
+@media(max-width:1050px){.sample{grid-template-columns:1fr;gap:14px}.hero .actions{gap:8px}}
+@media(max-width:530px){.sample{padding:14px}.sample pre{font-size:11px;padding:10px}.statusbar a.tutorial{display:flex;font-size:12px}.statusbar #status{display:none}.brand img{width:121px}#app .hero .actions{flex-wrap:wrap}.sample .actions{gap:10px}}
 </style></head>
 <body><header><div class="brand"><button id="menu" title="Toggle sidebar" class="icon" aria-label="Toggle navigation" aria-expanded="false" aria-controls="rail"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><img class="logo-light" alt="agent-parity" width="160" height="40" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMTYwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjE2MCI+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMjApIj4KICAgIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyQTg2QSIgc3Ryb2tlLXdpZHRoPSI5Ii8+CiAgICA8cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMTJBODZBIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjE2MCIgeT0iMTAyIiBmb250LWZhbWlseT0iSmV0QnJhaW5zIE1vbm8sIERlamFWdSBTYW5zIE1vbm8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSI1NiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE2MTgxRCI+YWdlbnQtcGFyaXR5PC90ZXh0Pgo8L3N2Zz4="><img class="logo-dark" alt="agent-parity" width="160" height="40" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMTYwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjE2MCI+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMjApIj4KICAgIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNFRjBBMCIgc3Ryb2tlLXdpZHRoPSI5Ii8+CiAgICA8cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjM0VGMEEwIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjE2MCIgeT0iMTAyIiBmb250LWZhbWlseT0iSmV0QnJhaW5zIE1vbm8sIERlamFWdSBTYW5zIE1vbm8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSI1NiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI0U4RUNFRiI+YWdlbnQtcGFyaXR5PC90ZXh0Pgo8L3N2Zz4="><span>Studio</span></div>
-<div class="statusbar"><a href="https://ramivzn06.github.io/agent-parity/" target="_blank" rel="noreferrer">Public Arena ↗</a><span id="status" role="status">Connecting</span><button class="icon" id="theme" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button></div></header>
-<aside id="rail"><button id="quick" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg>Quick search <kbd>⌘ K</kbd></button><nav aria-label="Studio"><div class="navtitle">Project</div><a href="#overview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Overview</a><a href="#compare"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9h5v11z M15 20V4h5v16z"/></svg>Compare agents</a><a href="#live"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Live activity</a><div class="navtitle">Evaluation</div><a href="#experiments"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8 M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3 M8 14h8"/></svg>Experiments</a><a href="#optimize"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h6m4 0h6M4 16h10m4 0h2M10 6h4v4h-4zM14 14h4v4h-4z"/></svg>Optimize rules</a></nav><div class="external"><button id="hotkeys" class="out">Keyboard shortcuts <kbd>?</kbd></button><a class="out" href="https://github.com/ramivzn06/agent-parity/tree/preview/studio-4/docs" target="_blank" rel="noreferrer">Documentation <span>↗</span></a></div></aside>
+<div class="statusbar"><a class="tutorial" href="https://ramivzn06.github.io/agent-parity/studio/tutorial.html" target="_blank" rel="noreferrer">Tutoriel FR ↗</a><a href="https://ramivzn06.github.io/agent-parity/" target="_blank" rel="noreferrer">Public Arena ↗</a><span id="status" role="status">Connecting</span><button class="icon" id="theme" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button></div></header>
+<aside id="rail"><button id="quick" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg>Quick search <kbd>⌘ K</kbd></button><nav aria-label="Studio"><div class="navtitle">Project</div><a href="#overview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Overview</a><a href="#compare"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9h5v11z M15 20V4h5v16z"/></svg>Compare agents</a><a href="#live"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Live activity</a><div class="navtitle">Evaluation</div><a href="#experiments"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8 M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3 M8 14h8"/></svg>Experiments</a><a href="#optimize"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h6m4 0h6M4 16h10m4 0h2M10 6h4v4h-4zM14 14h4v4h-4z"/></svg>Optimize rules</a></nav><div class="external"><a class="out" target="_blank" rel="noreferrer" href="https://ramivzn06.github.io/agent-parity/studio/tutorial.html">Tutoriel complet <span>↗</span></a><button id="hotkeys" class="out">Keyboard shortcuts <kbd>?</kbd></button><a class="out" href="https://github.com/ramivzn06/agent-parity/tree/preview/studio-4/docs" target="_blank" rel="noreferrer">Documentation <span>↗</span></a></div></aside>
 <dialog id="palette" aria-labelledby="palTitle"><div class="row"><strong id="palTitle">Quick search</strong><button class="icon" id="closeDialog" aria-label="Close search">✕</button></div><input id="lookup" autocomplete="off" type="search" aria-label="Find a page or a finding" placeholder="Search pages, findings or files…"><div id="matches"></div></dialog>
 <dialog id="keys" aria-labelledby="keytitle"><div class="row"><h2 id="keytitle">Keyboard shortcuts</h2><button class="icon" data-close aria-label="Close shortcuts">✕</button></div><div class="row">Quick search <kbd>/</kbd></div><div class="row">Overview <kbd>G H</kbd></div><div class="row">Toggle sidebar <kbd>T S</kbd></div><div class="row">Close panel <kbd>Esc</kbd></div><label><input id="shortcuts" type="checkbox" checked> Single-key shortcuts</label></dialog>
 <dialog id="inspect" aria-labelledby="detailtitle"><div class="row"><h2 id="detailtitle"></h2><button class="icon" data-close aria-label="Close details">✕</button></div><div id="body"></div></dialog>
-<main class="wrap"><div id="error" role="alert" hidden></div><div id="app"><p>Reading local project…</p></div></main>
+<main class="wrap"><input type="file" id="fileReport" accept=".json,application/json" hidden><div id="error" role="alert" hidden></div><div id="app"><p>Reading local project…</p></div></main>
 <footer class="wrap row"><strong>Agent Parity Studio</strong><span>Local workspace</span></footer>
 <script nonce="${nonce}">
 'use strict';
+const web=window.parityOnline;
 const by=id=>document.getElementById(id),app=by('app'),statusEl=by('status');
 const h=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const date=t=>isNaN(Date.parse(t))?h(t):h(new Date(t).toLocaleString());
@@ -60,7 +64,7 @@ const block=(title,subtitle,body,action='')=>'<section class="card"><div class="
 const empty=(title,text,link='')=>'<div class="empty"><h3>'+h(title)+'</h3><p>'+h(text)+'</p>'+link+'</div>';
 const go=(tab,label)=>'<a class="button primary" href="#'+tab+'">'+label+' →</a>';
 const page=(title,text)=>'<h1>'+title+'</h1>';
-const exportLink='<a class="button" download href="export">Export JSONL ↓</a>';
+const exportLink=web?'<button id="exportRecords">Export JSONL ↓</button>':'<a class="button" download href="export">Export JSONL ↓</a>';
 let data=null,current='overview',selected='',reps=1,sort='rate',desc=true,taskFilter='',onlyFailed=false,pending=false,loading=false,snapshot='';
 function distribution(last){
  if(!last)return '';
@@ -72,16 +76,22 @@ function distribution(last){
  }).join('');
  return block('Latest experiment',date(last.time)+' · '+h(last.suite||'Arena'),'<div class="bars">'+bars+'</div><p><a href="#experiments" data-latest>Task results →</a></p>',legend)
 }
+function sample(){
+ if(!web)return '';
+ if(data.imported)return '<div class="card"><div class="row"><div><h2>Report open in this tab</h2><p>No upload · Read-only snapshot · Experiments use separate synthetic tasks</p></div><button id="changeDemo">Close report</button></div></div>';
+ const ok=data.fixed;
+ return '<section class="sample"><div>'+badge('Sample project')+'<h2>'+(ok?'Claude and Codex both find AGENTS.md':'Claude misses a rule Codex can see')+'</h2><p>'+(ok?'The sample import resolves the visibility gap.':'Mentioning AGENTS.md in a sentence does not import it.')+'</p><div class="actions"><button id="changeDemo" class="'+(ok?'':'primary')+'">'+(ok?'Reset example':'Apply sample fix')+'</button><a href="tutorial.html" target="_blank" rel="noreferrer">Tutoriel en français ↗</a></div></div><pre><b>CLAUDE.md</b>\n'+(ok?'<span class="added">+ @AGENTS.md</span>':'')+'  See AGENTS.md\n\n<b>AGENTS.md</b>\n  Use pnpm.\n  Use snake_case for variable names.</pre></section>'
+}
 function overview(){
  const score=Math.min(100,Math.max(0,Number(data.score)||0)),risk=data.findings.filter(f=>f.severity==='error').length;
- const hero='<div class="hero row"><div><h1>Project overview</h1></div><div class="actions"><a class="button" href="#compare">Compare agents</a><a class="button primary" href="#experiments">＋ New experiment</a></div></div>';
+ const hero='<div class="hero row"><div><h1>Project overview</h1></div><div class="actions">'+(web?'<button id="openReport">Open report</button>':'<a class="button" href="#compare">Compare agents</a>')+'<a class="button primary" href="#experiments">＋ New experiment</a></div></div>';
  const findings=data.findings.slice().sort((a,b)=>['error','warn','info'].indexOf(a.severity)-['error','warn','info'].indexOf(b.severity)).map(f=>{
  const id=data.findings.indexOf(f);
  return '<div tabindex="-1" id="finding-'+id+'" class="item"><div class="row">'+badge(f.severity==='error'?'Error':f.severity==='warn'?'Warning':'Info',f.severity==='error'?'error':f.severity==='warn'?'warn':'')+'<code>'+h(f.file)+(f.line?':'+h(f.line):'')+'</code><button class="issue" data-issue="'+id+'" aria-label="Details for '+h(f.id)+'">'+h(f.id)+' ›</button></div><p>'+h(f.message)+'</p></div>'
  }).join('');
  const last=data.runs[0];
  const sources=table(['Agent','Project instructions'],data.agents.map(a=>[h(a.name),h(a.instructions)]));
- return hero+'<div class="metrics">'+metric('Parity score',score+' / 100','Static estimate')+metric('Agents',data.agents.length,'In scope')+metric('Findings',data.findings.length,risk===1?'1 error':risk+' errors')+metric('Experiments',data.runs.length,'In history')+'</div>'+distribution(last)+'<div class="split">'+block('Project findings','',findings||empty('No findings reported','','<a href="#compare">Sources →</a>'))+block('Instruction coverage','Project root',sources,'<a href="#compare">All sources →</a>')+'</div>';
+ return hero+sample()+'<div class="metrics">'+metric('Parity score',score+' / 100','Static estimate')+metric('Agents',data.agents.length,'In scope')+metric('Findings',data.findings.length,risk===1?'1 error':risk+' errors')+metric('Experiments',data.runs.length,'In history')+'</div>'+distribution(last)+'<div class="split">'+block('Project findings','',findings||empty('No findings reported','','<a href="#compare">Sources →</a>'))+block('Instruction coverage','Project root',sources,'<a href="#compare">All sources →</a>')+'</div>';
 }
 function rate(r){const pct=r.total?Math.round(r.passed/r.total*100):0;return '<span class="rate"><progress aria-label="Passed" max="100" value="'+pct+'"></progress>'+pct+'%</span>'}
 function run(){return data.runs.find(r=>r.id===selected)||data.runs[0]}
@@ -105,15 +115,15 @@ function experiments(){
 }
 function optimize(){
  const o=data.optimization,scored=o&&o.mode==='local-model'&&o.totalTrain>0&&o.totalValidation>0;
- return page('Optimize instructions','')+block('Instruction review','AGENTS.md · Package manager and naming conventions','<div class="actions filters"><button class="primary" data-post="optimize" '+(data.busy||pending?'disabled':'')+'>Analyze instructions</button><a href="#live">View activity →</a></div>')+(o?block('Review notes',scored?'Local model evaluation':'Preview only · no model scores',o.issues.map(x=>'<div class="item">'+h(x)+'</div>').join('')||'<p>No issues reported.</p>')+block('Variants',scored?'Selection and validation are scored separately.':'Preview only',o.variants.map(v=>'<div class="item"><div class="row"><strong>'+h(v.name)+'</strong>'+(scored?badge('Selection '+v.train+'/'+o.totalTrain+' · Validation '+v.validation+'/'+o.totalValidation):badge('Not evaluated'))+'</div><pre>'+h(v.text)+'</pre></div>').join('')+'<p>'+h(o.recommendation||'No validated change.')+'</p>'):'');
+ return page('Optimize instructions','')+block('Instruction review',web?'Sample AGENTS.md · template preview only · no model calls':'AGENTS.md · Package manager and naming conventions','<div class="actions filters"><button class="primary" data-post="optimize" '+(data.busy||pending?'disabled':'')+'>Analyze instructions</button><a href="#live">View activity →</a></div>')+(o?block('Review notes',scored?'Local model evaluation':'Preview only · no model scores',o.issues.map(x=>'<div class="item">'+h(x)+'</div>').join('')||'<p>No issues reported.</p>')+block('Variants',scored?'Selection and validation are scored separately.':'Preview only',o.variants.map(v=>'<div class="item"><div class="row"><strong>'+h(v.name)+'</strong>'+(scored?badge('Selection '+v.train+'/'+o.totalTrain+' · Validation '+v.validation+'/'+o.totalValidation):badge('Not evaluated'))+'</div><pre>'+h(v.text)+'</pre></div>').join('')+'<p>'+h(o.recommendation||'No validated change.')+'</p>'):'');
 }
 const views={overview,compare,live,experiments,optimize};
 function render(){
  if(!data)return;
  const active=document.activeElement,focusId=active.id,sortKey=active.dataset.sort;
  const caret=active.id==='search'?active.selectionStart:null;
- app.innerHTML='<div class="crumb"><a href="#overview">Projects</a><span>/</span><b>'+h(data.project)+'</b><span>/</span>'+h(document.querySelector('nav a[aria-current]')?.textContent)+'</div>'+views[current]();
- if(current==='live')app.insertAdjacentHTML('beforeend','<p>Client probes · <code>agent-parity session</code>.</p>');
+ app.innerHTML='<div class="crumb"><a href="#overview">Workspace</a><span>/</span><b>'+h(data.project)+'</b><span>/</span>'+h(document.querySelector('nav a[aria-current]')?.textContent)+'</div>'+views[current]();
+ if(!web&&current==='live')app.insertAdjacentHTML('beforeend','<p>Client probes · <code>agent-parity session</code>.</p>');
  if(by('cases'))cases();
  if(focusId&&by(focusId)){by(focusId).focus({preventScroll:true});if(caret!==null&&focusId==='search')by(focusId).setSelectionRange(caret,caret)}
  else if(sortKey)Array.from(app.querySelectorAll('[data-sort]')).find(x=>x.dataset.sort===sortKey)?.focus({preventScroll:true});
@@ -166,12 +176,12 @@ let offline=false;
 async function sync(){
  if(loading)return;loading=true;
  try{
- const response=await fetch('state',{cache:'no-store'});
+ const response=web?{ok:true,json:web.snapshot}:await fetch('state',{cache:'no-store'});
  if(!response.ok)throw Error();
  const next=await response.json(),key=JSON.stringify(next);
  if(offline){problem('');offline=false}
  statusEl.removeAttribute('data-down');
- statusEl.textContent=next.busy?'Running':'Connected';
+ statusEl.textContent=next.busy?'Running':web?'Browser only':'Connected';
  if(key!==snapshot){
  next.runs.sort((a,b)=>Date.parse(b.time)-Date.parse(a.time));
  data=next;render();snapshot=key;
@@ -180,6 +190,10 @@ async function sync(){
  offline=true;statusEl.dataset.down='';statusEl.textContent='Offline';problem('Studio is disconnected. Check the terminal. Retrying automatically.');
  }finally{loading=false}
 }
+by('fileReport').onchange=async e=>{
+ const f=e.target.files[0];if(!f||!web)return;e.target.value='';
+ try{await web.openReport(f);problem('');await sync()}catch{problem('Invalid file. Open an agent-parity --json report (2 MiB maximum).')}
+};
 app.addEventListener('change',e=>{
  const t=e.target;
  if(t.id==='runId'){selected=t.value;render()}
@@ -190,6 +204,10 @@ app.addEventListener('input',e=>{if(e.target.id==='search'){taskFilter=e.target.
 app.addEventListener('click',async e=>{
  if(e.target.closest('[data-latest]'))selected='';
  const b=e.target.closest('button');if(!b)return;
+ if(web&&b.id==='openReport'){
+ showDetail('Open a local report','<p>Generate a snapshot in your repository. Only the selected JSON is read, in memory. Nothing is uploaded.</p><pre>npx agent-parity --json --fail-on none &gt; report.json</pre><button id="browseFile" class="primary">Choose JSON file</button>');by('browseFile').onclick=()=>{by('inspect').close();by('fileReport').click()};return}
+ if(web&&b.id==='changeDemo'){web.changeDemo();problem('');await sync();by('changeDemo')?.focus();return}
+ if(web&&b.id==='exportRecords'){web.download();return}
  if(b.dataset.issue!==undefined){
  const f=data.findings[Number(b.dataset.issue)];
  showDetail(f.id+' · '+f.file,'<p>'+h(f.message)+'</p>'+detail('Affected agents',f.agents.join(', ')||'Project')+(f.detail?detail('Evidence',f.detail):'')+'<h3>'+(f.preview?'Repair preview':'Rule reference')+'</h3><pre id="command">'+(f.preview?'agent-parity doctor':'agent-parity rules '+h(f.id))+'</pre><button id="copy">Copy command</button>');return
@@ -204,13 +222,14 @@ app.addEventListener('click',async e=>{
  if(!b.dataset.post||pending||data.busy)return;
  const action=b.dataset.post;pending=true;b.disabled=true;b.textContent='Starting…';problem('');
  try{
+ if(web){await new Promise(r=>setTimeout(r,20));web.execute(action,reps);if(action==='run'){selected='';onlyFailed=false;taskFilter=''}return}
  const response=await fetch(action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(action==='run'?{repetitions:reps}:{})});
  if(!response.ok)throw Error();
  if(action==='run')selected=''
  }catch{problem('Could not start this job. Check live activity and retry when Studio is idle.')}
  finally{pending=false;snapshot='';await sync();render()}
 });
-window.addEventListener('hashchange',route);route();sync();setInterval(sync,1600);
+window.addEventListener('hashchange',route);route();sync();if(!web)setInterval(sync,1600);
 </script></body></html>`;
 }
 //# sourceMappingURL=studio-ui.js.map
