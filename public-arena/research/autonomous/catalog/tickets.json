@@ -1,0 +1,3002 @@
+[
+  {
+    "base_commit": "d16bfe05a744909de4b27f5875fe0d4ed41ce607",
+    "fail_to_pass": 2,
+    "instance_id": "astropy__astropy-12907",
+    "issue_url": "https://github.com/astropy/astropy/issues/12906",
+    "pass_to_pass": 13,
+    "pr_url": "https://github.com/astropy/astropy/pull/12907",
+    "repo": "astropy/astropy",
+    "title": "Modeling's `separability_matrix` does not compute separability correctly for nested CompoundModels"
+  },
+  {
+    "base_commit": "a5917978be39d13cd90b517e1de4e7a539ffaa48",
+    "fail_to_pass": 1,
+    "instance_id": "astropy__astropy-14182",
+    "issue_url": "https://github.com/astropy/astropy/issues/14181",
+    "pass_to_pass": 9,
+    "pr_url": "https://github.com/astropy/astropy/pull/14182",
+    "repo": "astropy/astropy",
+    "title": "Please support header rows in RestructuredText output"
+  },
+  {
+    "base_commit": "7269fa3e33e8d02485a647da91a5a2a60a06af61",
+    "fail_to_pass": 1,
+    "instance_id": "astropy__astropy-14365",
+    "issue_url": "https://github.com/astropy/astropy/issues/14363",
+    "pass_to_pass": 8,
+    "pr_url": "https://github.com/astropy/astropy/pull/14365",
+    "repo": "astropy/astropy",
+    "title": "ascii.qdp Table format assumes QDP commands are upper case"
+  },
+  {
+    "base_commit": "b16c7d12ccbc7b2d20364b89fb44285bcbfede54",
+    "fail_to_pass": 1,
+    "instance_id": "astropy__astropy-14995",
+    "issue_url": "https://github.com/astropy/astropy/issues/14978",
+    "pass_to_pass": 179,
+    "pr_url": "https://github.com/astropy/astropy/pull/14995",
+    "repo": "astropy/astropy",
+    "title": "In v5.3, NDDataRef mask propagation fails when one of the operand does not have a mask"
+  },
+  {
+    "base_commit": "c76af9ed6bb89bfba45b9f5bc1e635188278e2fa",
+    "fail_to_pass": 2,
+    "instance_id": "astropy__astropy-6938",
+    "issue_url": null,
+    "pass_to_pass": 11,
+    "pr_url": "https://github.com/astropy/astropy/pull/6938",
+    "repo": "astropy/astropy",
+    "title": "Possible bug in io.fits related to D exponents"
+  },
+  {
+    "base_commit": "d5bd3f68bb6d5ce3a61bdce9883ee750d1afade5",
+    "fail_to_pass": 1,
+    "instance_id": "astropy__astropy-7746",
+    "issue_url": null,
+    "pass_to_pass": 56,
+    "pr_url": "https://github.com/astropy/astropy/pull/7746",
+    "repo": "astropy/astropy",
+    "title": "Issue when passing empty lists/arrays to WCS transformations"
+  },
+  {
+    "base_commit": "e7fd69d051eaa67cb17f172a39b57253e9cb831a",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-10914",
+    "issue_url": "https://code.djangoproject.com/ticket/30004",
+    "pass_to_pass": 98,
+    "pr_url": "https://github.com/django/django/pull/10914",
+    "repo": "django/django",
+    "title": "Set default FILE_UPLOAD_PERMISSION to 0o644."
+  },
+  {
+    "base_commit": "bceadd2788dc2dad53eba0caae172bd8522fd483",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-10924",
+    "issue_url": "https://code.djangoproject.com/ticket/29529",
+    "pass_to_pass": 1,
+    "pr_url": "https://github.com/django/django/pull/10924",
+    "repo": "django/django",
+    "title": "Allow FilePathField path to accept a callable."
+  },
+  {
+    "base_commit": "ef082ebb84f00e38af4e8880d04e8365c2766d34",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-11001",
+    "issue_url": "https://code.djangoproject.com/ticket/29692",
+    "pass_to_pass": 118,
+    "pr_url": "https://github.com/django/django/pull/11001",
+    "repo": "django/django",
+    "title": "Incorrect removal of order_by clause created as multiline RawSQL"
+  },
+  {
+    "base_commit": "93e892bb645b16ebaf287beb5fe7f3ffe8d10408",
+    "fail_to_pass": 16,
+    "instance_id": "django__django-11019",
+    "issue_url": "https://code.djangoproject.com/ticket/30179",
+    "pass_to_pass": 58,
+    "pr_url": "https://github.com/django/django/pull/11019",
+    "repo": "django/django",
+    "title": "Merging 3 or more media objects can throw unnecessary MediaOrderConflictWarnings"
+  },
+  {
+    "base_commit": "d5276398046ce4a102776a1e67dcac2884d80dfe",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-11039",
+    "issue_url": "https://code.djangoproject.com/ticket/30189",
+    "pass_to_pass": 88,
+    "pr_url": "https://github.com/django/django/pull/11039",
+    "repo": "django/django",
+    "title": "sqlmigrate wraps it's outpout in BEGIN/COMMIT even if the database doesn't support transactional DDL"
+  },
+  {
+    "base_commit": "17455e924e243e7a55e8a38f45966d8cbb27c273",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-11049",
+    "issue_url": "https://code.djangoproject.com/ticket/30232",
+    "pass_to_pass": 8,
+    "pr_url": "https://github.com/django/django/pull/11049",
+    "repo": "django/django",
+    "title": "Correct expected format in invalid DurationField error message"
+  },
+  {
+    "base_commit": "d26b2424437dabeeca94d7900b37d2df4410da0c",
+    "fail_to_pass": 3,
+    "instance_id": "django__django-11099",
+    "issue_url": "https://code.djangoproject.com/ticket/30257",
+    "pass_to_pass": 19,
+    "pr_url": "https://github.com/django/django/pull/11099",
+    "repo": "django/django",
+    "title": "UsernameValidator allows trailing newline in usernames"
+  },
+  {
+    "base_commit": "879cc3da6249e920b8d54518a0ae06de835d7373",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-11133",
+    "issue_url": "https://code.djangoproject.com/ticket/30294",
+    "pass_to_pass": 64,
+    "pr_url": "https://github.com/django/django/pull/11133",
+    "repo": "django/django",
+    "title": "HttpResponse doesn't handle memoryview objects"
+  },
+  {
+    "base_commit": "19fc6376ce67d01ca37a91ef2f55ef769f50513a",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-11179",
+    "issue_url": "https://code.djangoproject.com/ticket/30330",
+    "pass_to_pass": 40,
+    "pr_url": "https://github.com/django/django/pull/11179",
+    "repo": "django/django",
+    "title": "delete() on instances of models without any dependencies doesn't clear PKs."
+  },
+  {
+    "base_commit": "08a4ee06510ae45562c228eefbdcaac84bd38c7a",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-11283",
+    "issue_url": "https://code.djangoproject.com/ticket/30351",
+    "pass_to_pass": 8,
+    "pr_url": "https://github.com/django/django/pull/11283",
+    "repo": "django/django",
+    "title": "Migration auth.0011_update_proxy_permissions fails for models recreated as a proxy."
+  },
+  {
+    "base_commit": "df46b329e0900e9e4dc1d60816c1dce6dfc1094e",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-11422",
+    "issue_url": "https://code.djangoproject.com/ticket/30479",
+    "pass_to_pass": 46,
+    "pr_url": "https://github.com/django/django/pull/11422",
+    "repo": "django/django",
+    "title": "Autoreloader with StatReloader doesn't track changes in manage.py."
+  },
+  {
+    "base_commit": "580e644f24f1c5ae5b94784fb73a9953a178fd26",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-11564",
+    "issue_url": "https://code.djangoproject.com/ticket/25598",
+    "pass_to_pass": 174,
+    "pr_url": "https://github.com/django/django/pull/11564",
+    "repo": "django/django",
+    "title": "Add support for SCRIPT_NAME in STATIC_URL and MEDIA_URL"
+  },
+  {
+    "base_commit": "60dc957a825232fdda9138e2f8878b2ca407a7c9",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-11583",
+    "issue_url": "https://code.djangoproject.com/ticket/30506",
+    "pass_to_pass": 50,
+    "pr_url": "https://github.com/django/django/pull/11583",
+    "repo": "django/django",
+    "title": "Auto-reloading with StatReloader very intermittently throws \"ValueError: embedded null byte\"."
+  },
+  {
+    "base_commit": "514efa3129792ec2abb2444f3e7aeb3f21a38386",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-11620",
+    "issue_url": "https://code.djangoproject.com/ticket/29008",
+    "pass_to_pass": 66,
+    "pr_url": "https://github.com/django/django/pull/11620",
+    "repo": "django/django",
+    "title": "When DEBUG is True, raising Http404 in a path converter's to_python method does not result in a technical response"
+  },
+  {
+    "base_commit": "65e86948b80262574058a94ccaae3a9b59c3faea",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-11630",
+    "issue_url": "https://code.djangoproject.com/ticket/30673",
+    "pass_to_pass": 16,
+    "pr_url": "https://github.com/django/django/pull/11630",
+    "repo": "django/django",
+    "title": "Django throws error when different apps with different models have the same name table name."
+  },
+  {
+    "base_commit": "fee75d2aed4e58ada6567c464cfd22e89dc65f4a",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-11742",
+    "issue_url": "https://code.djangoproject.com/ticket/30757",
+    "pass_to_pass": 43,
+    "pr_url": "https://github.com/django/django/pull/11742",
+    "repo": "django/django",
+    "title": "Add check to ensure max_length fits longest choice."
+  },
+  {
+    "base_commit": "3346b78a8a872286a245d1e77ef4718fc5e6be1a",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-11797",
+    "issue_url": "https://code.djangoproject.com/ticket/30771",
+    "pass_to_pass": 38,
+    "pr_url": "https://github.com/django/django/pull/11797",
+    "repo": "django/django",
+    "title": "Filtering on query result overrides GROUP BY of internal query"
+  },
+  {
+    "base_commit": "e02f67ef2d03d48128e7a118bf75f0418e24e8ac",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-11815",
+    "issue_url": "https://code.djangoproject.com/ticket/30774",
+    "pass_to_pass": 44,
+    "pr_url": "https://github.com/django/django/pull/11815",
+    "repo": "django/django",
+    "title": "Migrations uses value of enum object instead of its name."
+  },
+  {
+    "base_commit": "f0adf3b9b7a19cdee05368ff0c0c2d087f011180",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-11848",
+    "issue_url": "https://code.djangoproject.com/ticket/28690",
+    "pass_to_pass": 43,
+    "pr_url": "https://github.com/django/django/pull/11848",
+    "repo": "django/django",
+    "title": "django.utils.http.parse_http_date two digit year check is incorrect"
+  },
+  {
+    "base_commit": "2f72480fbd27896c986c45193e1603e35c0b19a7",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-11905",
+    "issue_url": "https://code.djangoproject.com/ticket/30841",
+    "pass_to_pass": 38,
+    "pr_url": "https://github.com/django/django/pull/11905",
+    "repo": "django/django",
+    "title": "Prevent using __isnull lookup with non-boolean value."
+  },
+  {
+    "base_commit": "d232fd76a85870daf345fd8f8d617fe7802ae194",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-11910",
+    "issue_url": "https://code.djangoproject.com/ticket/30868",
+    "pass_to_pass": 110,
+    "pr_url": "https://github.com/django/django/pull/11910",
+    "repo": "django/django",
+    "title": "ForeignKey's to_field parameter gets the old field's name when renaming a PrimaryKey."
+  },
+  {
+    "base_commit": "fc2b1cc926e34041953738e58fa6ad3053059b22",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-11964",
+    "issue_url": "https://code.djangoproject.com/ticket/30902",
+    "pass_to_pass": 15,
+    "pr_url": "https://github.com/django/django/pull/11964",
+    "repo": "django/django",
+    "title": "The value of a TextChoices/IntegerChoices field has a differing type"
+  },
+  {
+    "base_commit": "84633905273fc916e3d17883810d9969c03f73c2",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-11999",
+    "issue_url": "https://code.djangoproject.com/ticket/30931",
+    "pass_to_pass": 30,
+    "pr_url": "https://github.com/django/django/pull/11999",
+    "repo": "django/django",
+    "title": "Cannot override get_FOO_display() in Django 2.2+."
+  },
+  {
+    "base_commit": "62254c5202e80a68f4fe6572a2be46a3d953de1a",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-12113",
+    "issue_url": "https://code.djangoproject.com/ticket/30413",
+    "pass_to_pass": 0,
+    "pr_url": "https://github.com/django/django/pull/12113",
+    "repo": "django/django",
+    "title": "admin_views.test_multidb fails with persistent test SQLite database."
+  },
+  {
+    "base_commit": "89d41cba392b759732ba9f1db4ff29ed47da6a56",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-12125",
+    "issue_url": "https://code.djangoproject.com/ticket/27914",
+    "pass_to_pass": 45,
+    "pr_url": "https://github.com/django/django/pull/12125",
+    "repo": "django/django",
+    "title": "makemigrations produces incorrect path for inner classes"
+  },
+  {
+    "base_commit": "5d674eac871a306405b0fbbaeb17bbeba9c68bf3",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-12184",
+    "issue_url": "https://code.djangoproject.com/ticket/31061",
+    "pass_to_pass": 25,
+    "pr_url": "https://github.com/django/django/pull/12184",
+    "repo": "django/django",
+    "title": "Optional URL params crash some view functions."
+  },
+  {
+    "base_commit": "c5e373d48cbdd923575956fed477b63d66d9603f",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-12284",
+    "issue_url": "https://code.djangoproject.com/ticket/31124",
+    "pass_to_pass": 31,
+    "pr_url": "https://github.com/django/django/pull/12284",
+    "repo": "django/django",
+    "title": "Model.get_FOO_display() does not work correctly with inherited choices."
+  },
+  {
+    "base_commit": "979f61abd322507aafced9627702362e541ec34e",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-12286",
+    "issue_url": "https://code.djangoproject.com/ticket/31141",
+    "pass_to_pass": 7,
+    "pr_url": "https://github.com/django/django/pull/12286",
+    "repo": "django/django",
+    "title": "translation.E004 shouldn't be raised on sublanguages when a base language is available."
+  },
+  {
+    "base_commit": "2e0f04507b17362239ba49830d26fec504d46978",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-12308",
+    "issue_url": "https://code.djangoproject.com/ticket/31157",
+    "pass_to_pass": 20,
+    "pr_url": "https://github.com/django/django/pull/12308",
+    "repo": "django/django",
+    "title": "JSONField are not properly displayed in admin when they are readonly."
+  },
+  {
+    "base_commit": "b330b918e979ea39a21d47b61172d112caf432c3",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-12453",
+    "issue_url": "https://code.djangoproject.com/ticket/26552",
+    "pass_to_pass": 5,
+    "pr_url": "https://github.com/django/django/pull/12453",
+    "repo": "django/django",
+    "title": "`TransactionTestCase.serialized_rollback` fails to restore objects due to ordering constraints"
+  },
+  {
+    "base_commit": "142ab6846ac09d6d401e26fc8b6b988a583ac0f5",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-12470",
+    "issue_url": "https://code.djangoproject.com/ticket/31285",
+    "pass_to_pass": 33,
+    "pr_url": "https://github.com/django/django/pull/12470",
+    "repo": "django/django",
+    "title": "Inherited model doesn't correctly order by \"-pk\" when specified on Parent.Meta.ordering"
+  },
+  {
+    "base_commit": "a4881f5e5d7ee38b7e83301331a0b4962845ef8a",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-12497",
+    "issue_url": "https://code.djangoproject.com/ticket/31310",
+    "pass_to_pass": 82,
+    "pr_url": "https://github.com/django/django/pull/12497",
+    "repo": "django/django",
+    "title": "Wrong hint about recursive relationship."
+  },
+  {
+    "base_commit": "895f28f9cbed817c00ab68770433170d83132d90",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-12589",
+    "issue_url": "https://code.djangoproject.com/ticket/31377",
+    "pass_to_pass": 66,
+    "pr_url": "https://github.com/django/django/pull/12589",
+    "repo": "django/django",
+    "title": "Django 3.0: \"GROUP BY\" clauses error with tricky field annotation"
+  },
+  {
+    "base_commit": "d51c50d836c5cf8db5566da17963f871be554615",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-12700",
+    "issue_url": "https://code.djangoproject.com/ticket/31451",
+    "pass_to_pass": 77,
+    "pr_url": "https://github.com/django/django/pull/12700",
+    "repo": "django/django",
+    "title": "Settings are cleaned insufficiently."
+  },
+  {
+    "base_commit": "447980e72ac01da1594dd3373a03ba40b7ee6f80",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-12708",
+    "issue_url": "https://code.djangoproject.com/ticket/29224",
+    "pass_to_pass": 101,
+    "pr_url": "https://github.com/django/django/pull/12708",
+    "repo": "django/django",
+    "title": "Migration crashes deleting an index_together if there is a unique_together on the same fields"
+  },
+  {
+    "base_commit": "c86201b6ed4f8256b0a0520c08aa674f623d4127",
+    "fail_to_pass": 3,
+    "instance_id": "django__django-12747",
+    "issue_url": "https://code.djangoproject.com/ticket/31474",
+    "pass_to_pass": 49,
+    "pr_url": "https://github.com/django/django/pull/12747",
+    "repo": "django/django",
+    "title": "QuerySet.Delete - inconsistent result when zero objects deleted"
+  },
+  {
+    "base_commit": "8328811f048fed0dd22573224def8c65410c9f2e",
+    "fail_to_pass": 3,
+    "instance_id": "django__django-12856",
+    "issue_url": "https://code.djangoproject.com/ticket/31410",
+    "pass_to_pass": 78,
+    "pr_url": "https://github.com/django/django/pull/12856",
+    "repo": "django/django",
+    "title": "Add check for fields of UniqueConstraints."
+  },
+  {
+    "base_commit": "49ae7ce50a874f8a04cd910882fb9571ff3a0d7a",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-12908",
+    "issue_url": "https://code.djangoproject.com/ticket/31580",
+    "pass_to_pass": 25,
+    "pr_url": "https://github.com/django/django/pull/12908",
+    "repo": "django/django",
+    "title": "Union queryset should raise on distinct()."
+  },
+  {
+    "base_commit": "4652f1f0aa459a7b980441d629648707c32e36bf",
+    "fail_to_pass": 3,
+    "instance_id": "django__django-12915",
+    "issue_url": "https://code.djangoproject.com/ticket/31594",
+    "pass_to_pass": 8,
+    "pr_url": "https://github.com/django/django/pull/12915",
+    "repo": "django/django",
+    "title": "Add get_response_async for ASGIStaticFilesHandler"
+  },
+  {
+    "base_commit": "3bc4240d979812bd11365ede04c028ea13fdc8c6",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-12983",
+    "issue_url": "https://code.djangoproject.com/ticket/28694",
+    "pass_to_pass": 15,
+    "pr_url": "https://github.com/django/django/pull/12983",
+    "repo": "django/django",
+    "title": "Make django.utils.text.slugify() strip dashes and underscores"
+  },
+  {
+    "base_commit": "78ad4b4b0201003792bfdbf1a7781cbc9ee03539",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-13028",
+    "issue_url": "https://code.djangoproject.com/ticket/31664",
+    "pass_to_pass": 276,
+    "pr_url": "https://github.com/django/django/pull/13028",
+    "repo": "django/django",
+    "title": "Queryset raises NotSupportedError when RHS has filterable=False attribute."
+  },
+  {
+    "base_commit": "a59de6e89e8dc1f3e71c9a5a5bbceb373ea5247e",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-13033",
+    "issue_url": "https://code.djangoproject.com/ticket/31657",
+    "pass_to_pass": 26,
+    "pr_url": "https://github.com/django/django/pull/13033",
+    "repo": "django/django",
+    "title": "Self referencing foreign key doesn't correctly order by a relation \"_id\" field."
+  },
+  {
+    "base_commit": "7af8f4127397279d19ef7c7899e93018274e2f9b",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-13158",
+    "issue_url": "https://code.djangoproject.com/ticket/31767",
+    "pass_to_pass": 29,
+    "pr_url": "https://github.com/django/django/pull/13158",
+    "repo": "django/django",
+    "title": "QuerySet.none() on combined queries returns all results."
+  },
+  {
+    "base_commit": "16218c20606d8cd89c5393970c83da04598a3e04",
+    "fail_to_pass": 4,
+    "instance_id": "django__django-13220",
+    "issue_url": "https://code.djangoproject.com/ticket/28507",
+    "pass_to_pass": 1,
+    "pr_url": "https://github.com/django/django/pull/13220",
+    "repo": "django/django",
+    "title": "Allow ValidationErrors to equal each other when created identically"
+  },
+  {
+    "base_commit": "184a6eebb0ef56d5f1b1315a8e666830e37f3f81",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-13230",
+    "issue_url": "https://code.djangoproject.com/ticket/31822",
+    "pass_to_pass": 23,
+    "pr_url": "https://github.com/django/django/pull/13230",
+    "repo": "django/django",
+    "title": "Add support for item_comments to syndication framework"
+  },
+  {
+    "base_commit": "b2b0711b555fa292751763c2df4fe577c396f265",
+    "fail_to_pass": 4,
+    "instance_id": "django__django-13265",
+    "issue_url": "https://code.djangoproject.com/ticket/31831",
+    "pass_to_pass": 119,
+    "pr_url": "https://github.com/django/django/pull/13265",
+    "repo": "django/django",
+    "title": "AlterOrderWithRespectTo() with ForeignKey crash when _order is included in Index()."
+  },
+  {
+    "base_commit": "36bc47069ce071e80c8129500de3b8664d2058a7",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-13315",
+    "issue_url": "https://code.djangoproject.com/ticket/1891",
+    "pass_to_pass": 146,
+    "pr_url": "https://github.com/django/django/pull/13315",
+    "repo": "django/django",
+    "title": "limit_choices_to on a ForeignKey can render duplicate options in formfield"
+  },
+  {
+    "base_commit": "35b03788b0607c1f8d2b64e4fa9e1669b0907ea4",
+    "fail_to_pass": 355,
+    "instance_id": "django__django-13321",
+    "issue_url": "https://code.djangoproject.com/ticket/31895",
+    "pass_to_pass": 0,
+    "pr_url": "https://github.com/django/django/pull/13321",
+    "repo": "django/django",
+    "title": "Decoding an invalid session data crashes."
+  },
+  {
+    "base_commit": "453967477e3ddae704cd739eac2449c0e13d464c",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-13401",
+    "issue_url": "https://code.djangoproject.com/ticket/31750",
+    "pass_to_pass": 32,
+    "pr_url": "https://github.com/django/django/pull/13401",
+    "repo": "django/django",
+    "title": "Abstract model field should not be equal across models"
+  },
+  {
+    "base_commit": "0456d3e42795481a186db05719300691fe2a1029",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-13447",
+    "issue_url": "https://code.djangoproject.com/ticket/32031",
+    "pass_to_pass": 5,
+    "pr_url": "https://github.com/django/django/pull/13447",
+    "repo": "django/django",
+    "title": "Added model class to app_list context"
+  },
+  {
+    "base_commit": "7b9596b974fb0ad1868b10c8c2174e10b72be403",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-13448",
+    "issue_url": "https://code.djangoproject.com/ticket/32012",
+    "pass_to_pass": 7,
+    "pr_url": "https://github.com/django/django/pull/13448",
+    "repo": "django/django",
+    "title": "Test runner setup_databases crashes with \"TEST\": {\"MIGRATE\": False}."
+  },
+  {
+    "base_commit": "7f9e4524d6b23424cf44fbe1bf1f4e70f6bb066e",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-13551",
+    "issue_url": "https://code.djangoproject.com/ticket/26615",
+    "pass_to_pass": 56,
+    "pr_url": "https://github.com/django/django/pull/13551",
+    "repo": "django/django",
+    "title": "Changing user's email could invalidate password reset tokens"
+  },
+  {
+    "base_commit": "755dbf39fcdc491fe9b588358303e259c7750be4",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-13590",
+    "issue_url": "https://code.djangoproject.com/ticket/32134",
+    "pass_to_pass": 145,
+    "pr_url": "https://github.com/django/django/pull/13590",
+    "repo": "django/django",
+    "title": "Upgrading 2.2>3.0 causes named tuples used as arguments to __range to error."
+  },
+  {
+    "base_commit": "0773837e15bb632afffb6848a58c59a791008fa1",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-13658",
+    "issue_url": "https://code.djangoproject.com/ticket/32177",
+    "pass_to_pass": 181,
+    "pr_url": "https://github.com/django/django/pull/13658",
+    "repo": "django/django",
+    "title": "ManagementUtility instantiates CommandParser without passing already-computed prog argument"
+  },
+  {
+    "base_commit": "50c3ac6fa9b7c8a94a6d1dc87edf775e3bc4d575",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-13660",
+    "issue_url": "https://code.djangoproject.com/ticket/32183",
+    "pass_to_pass": 6,
+    "pr_url": "https://github.com/django/django/pull/13660",
+    "repo": "django/django",
+    "title": "shell command crashes when passing (with -c) the python code with functions."
+  },
+  {
+    "base_commit": "1bd6a7a0acc11e249fca11c017505ad39f15ebf6",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-13710",
+    "issue_url": "https://code.djangoproject.com/ticket/32219",
+    "pass_to_pass": 62,
+    "pr_url": "https://github.com/django/django/pull/13710",
+    "repo": "django/django",
+    "title": "Use Admin Inline verbose_name as default for Inline verbose_name_plural"
+  },
+  {
+    "base_commit": "3f140dde51c0fe6c350acb7727bbe489a99f0632",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-13757",
+    "issue_url": "https://code.djangoproject.com/ticket/32252",
+    "pass_to_pass": 76,
+    "pr_url": "https://github.com/django/django/pull/13757",
+    "repo": "django/django",
+    "title": "Using __isnull=True on a KeyTransform should not match JSON null on SQLite and Oracle"
+  },
+  {
+    "base_commit": "965d2d95c630939b53eb60d9c169f5dfc77ee0c6",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-13768",
+    "issue_url": "https://code.djangoproject.com/ticket/32261",
+    "pass_to_pass": 18,
+    "pr_url": "https://github.com/django/django/pull/13768",
+    "repo": "django/django",
+    "title": "Log exceptions handled in Signal.send_robust()"
+  },
+  {
+    "base_commit": "0c42cdf0d2422f4c080e93594d5d15381d6e955e",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-13925",
+    "issue_url": "https://code.djangoproject.com/ticket/32367",
+    "pass_to_pass": 24,
+    "pr_url": "https://github.com/django/django/pull/13925",
+    "repo": "django/django",
+    "title": "models.W042 is raised on inherited manually specified primary key."
+  },
+  {
+    "base_commit": "42e8cf47c7ee2db238bf91197ea398126c546741",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-13933",
+    "issue_url": "https://code.djangoproject.com/ticket/32347",
+    "pass_to_pass": 19,
+    "pr_url": "https://github.com/django/django/pull/13933",
+    "repo": "django/django",
+    "title": "ModelChoiceField does not provide value of invalid choice when raising ValidationError"
+  },
+  {
+    "base_commit": "f39634ff229887bf7790c069d0c411b38494ca38",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-13964",
+    "issue_url": "https://code.djangoproject.com/ticket/32332",
+    "pass_to_pass": 36,
+    "pr_url": "https://github.com/django/django/pull/13964",
+    "repo": "django/django",
+    "title": "Saving parent object after setting on child leads to data loss for parents with non-numeric primary key."
+  },
+  {
+    "base_commit": "1710cdbe79c90665046034fe1700933d038d90ad",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-14016",
+    "issue_url": "https://code.djangoproject.com/ticket/32450",
+    "pass_to_pass": 13,
+    "pr_url": "https://github.com/django/django/pull/14016",
+    "repo": "django/django",
+    "title": "\"TypeError: cannot pickle\" when applying | operator to a Q object"
+  },
+  {
+    "base_commit": "466920f6d726eee90d5566e0a9948e92b33a122e",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-14017",
+    "issue_url": "https://code.djangoproject.com/ticket/32455",
+    "pass_to_pass": 147,
+    "pr_url": "https://github.com/django/django/pull/14017",
+    "repo": "django/django",
+    "title": "Q(...) & Exists(...) raises a TypeError"
+  },
+  {
+    "base_commit": "2f13c476abe4ba787b6cb71131818341911f43cc",
+    "fail_to_pass": 3,
+    "instance_id": "django__django-14155",
+    "issue_url": "https://code.djangoproject.com/ticket/32572",
+    "pass_to_pass": 89,
+    "pr_url": "https://github.com/django/django/pull/14155",
+    "repo": "django/django",
+    "title": "ResolverMatch.__repr__() doesn't handle functools.partial() nicely."
+  },
+  {
+    "base_commit": "30e123ed351317b7527f632b3b7dc4e81e850449",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-14238",
+    "issue_url": "https://code.djangoproject.com/ticket/32620",
+    "pass_to_pass": 39,
+    "pr_url": "https://github.com/django/django/pull/14238",
+    "repo": "django/django",
+    "title": "DEFAULT_AUTO_FIELD subclass check fails for subclasses of BigAutoField and SmallAutoField."
+  },
+  {
+    "base_commit": "29345aecf6e8d53ccb3577a3762bb0c263f7558d",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-14382",
+    "issue_url": "https://code.djangoproject.com/ticket/32734",
+    "pass_to_pass": 188,
+    "pr_url": "https://github.com/django/django/pull/14382",
+    "repo": "django/django",
+    "title": "django-admin startapp with trailing slash in directory name results in error"
+  },
+  {
+    "base_commit": "fa4e963ee7e6876581b5432363603571839ba00c",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-14411",
+    "issue_url": "https://code.djangoproject.com/ticket/32765",
+    "pass_to_pass": 83,
+    "pr_url": "https://github.com/django/django/pull/14411",
+    "repo": "django/django",
+    "title": "Label for ReadOnlyPasswordHashWidget points to non-labelable element."
+  },
+  {
+    "base_commit": "910ecd1b8df7678f45c3d507dde6bcb1faafa243",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-14534",
+    "issue_url": "https://code.djangoproject.com/ticket/32855",
+    "pass_to_pass": 118,
+    "pr_url": "https://github.com/django/django/pull/14534",
+    "repo": "django/django",
+    "title": "BoundWidget.id_for_label ignores id set by ChoiceWidget.options"
+  },
+  {
+    "base_commit": "36fa071d6ebd18a61c4d7f1b5c9d17106134bd44",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-14580",
+    "issue_url": "https://code.djangoproject.com/ticket/32893",
+    "pass_to_pass": 49,
+    "pr_url": "https://github.com/django/django/pull/14580",
+    "repo": "django/django",
+    "title": "Missing import statement in generated migration (NameError: name 'models' is not defined)"
+  },
+  {
+    "base_commit": "7f33c1e22dbc34a7afae7967783725b10f1f13b1",
+    "fail_to_pass": 4,
+    "instance_id": "django__django-14608",
+    "issue_url": "https://code.djangoproject.com/ticket/32905",
+    "pass_to_pass": 394,
+    "pr_url": "https://github.com/django/django/pull/14608",
+    "repo": "django/django",
+    "title": "Add `nonform` CSS class for non form errors in FormSets"
+  },
+  {
+    "base_commit": "6a970a8b4600eb91be25f38caed0a52269d6303d",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-14667",
+    "issue_url": "https://code.djangoproject.com/ticket/32704",
+    "pass_to_pass": 29,
+    "pr_url": "https://github.com/django/django/pull/14667",
+    "repo": "django/django",
+    "title": "QuerySet.defer() doesn't clear deferred field when chaining with only()."
+  },
+  {
+    "base_commit": "00ea883ef56fb5e092cbe4a6f7ff2e7470886ac4",
+    "fail_to_pass": 168,
+    "instance_id": "django__django-14672",
+    "issue_url": "https://code.djangoproject.com/ticket/32947",
+    "pass_to_pass": 0,
+    "pr_url": "https://github.com/django/django/pull/14672",
+    "repo": "django/django",
+    "title": "Missing call `make_hashable` on `through_fields` in `ManyToManyRel`"
+  },
+  {
+    "base_commit": "4fe3774c729f3fd5105b3001fe69a70bdca95ac3",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-14730",
+    "issue_url": "https://code.djangoproject.com/ticket/32983",
+    "pass_to_pass": 119,
+    "pr_url": "https://github.com/django/django/pull/14730",
+    "repo": "django/django",
+    "title": "Prevent developers from defining a related_name on symmetrical ManyToManyFields"
+  },
+  {
+    "base_commit": "b64db05b9cedd96905d637a2d824cbbf428e40e7",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-14752",
+    "issue_url": "https://code.djangoproject.com/ticket/32993",
+    "pass_to_pass": 15,
+    "pr_url": "https://github.com/django/django/pull/14752",
+    "repo": "django/django",
+    "title": "Refactor AutocompleteJsonView to support extra fields in autocomplete response"
+  },
+  {
+    "base_commit": "004b4620f6f4ad87261e149898940f2dcd5757ef",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-14787",
+    "issue_url": "https://code.djangoproject.com/ticket/33043",
+    "pass_to_pass": 20,
+    "pr_url": "https://github.com/django/django/pull/14787",
+    "repo": "django/django",
+    "title": "method_decorator() should preserve wrapper assignments"
+  },
+  {
+    "base_commit": "475cffd1d64c690cdad16ede4d5e81985738ceb4",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-14855",
+    "issue_url": "https://code.djangoproject.com/ticket/33077",
+    "pass_to_pass": 325,
+    "pr_url": "https://github.com/django/django/pull/14855",
+    "repo": "django/django",
+    "title": "Wrong URL generated by get_admin_url for readonly field in custom Admin Site"
+  },
+  {
+    "base_commit": "903aaa35e5ceaa33bfc9b19b7f6da65ce5a91dd4",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-14915",
+    "issue_url": "https://code.djangoproject.com/ticket/33155",
+    "pass_to_pass": 23,
+    "pr_url": "https://github.com/django/django/pull/14915",
+    "repo": "django/django",
+    "title": "ModelChoiceIteratorValue is not hashable."
+  },
+  {
+    "base_commit": "0d4e575c96d408e0efb4dfd0cbfc864219776950",
+    "fail_to_pass": 3,
+    "instance_id": "django__django-14997",
+    "issue_url": "https://code.djangoproject.com/ticket/33194",
+    "pass_to_pass": 144,
+    "pr_url": "https://github.com/django/django/pull/14997",
+    "repo": "django/django",
+    "title": "Remaking table with unique constraint crashes on SQLite."
+  },
+  {
+    "base_commit": "a754b82dac511475b6276039471ccd17cc64aeb8",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-14999",
+    "issue_url": "https://code.djangoproject.com/ticket/33201",
+    "pass_to_pass": 113,
+    "pr_url": "https://github.com/django/django/pull/14999",
+    "repo": "django/django",
+    "title": "RenameModel with db_table should be a noop."
+  },
+  {
+    "base_commit": "2c01ebb4be5d53cbf6450f356c10e436025d6d07",
+    "fail_to_pass": 3,
+    "instance_id": "django__django-15061",
+    "issue_url": "https://code.djangoproject.com/ticket/33235",
+    "pass_to_pass": 14,
+    "pr_url": "https://github.com/django/django/pull/15061",
+    "repo": "django/django",
+    "title": "Remove \"for = ...\" from MultiWidget's <label>."
+  },
+  {
+    "base_commit": "4fd3044ca0135da903a70dfb66992293f529ecf1",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-15202",
+    "issue_url": "https://code.djangoproject.com/ticket/33367",
+    "pass_to_pass": 6,
+    "pr_url": "https://github.com/django/django/pull/15202",
+    "repo": "django/django",
+    "title": "URLField throws ValueError instead of ValidationError on clean"
+  },
+  {
+    "base_commit": "03cadb912c78b769d6bf4a943a2a35fc1d952960",
+    "fail_to_pass": 3,
+    "instance_id": "django__django-15213",
+    "issue_url": "https://code.djangoproject.com/ticket/33374",
+    "pass_to_pass": 71,
+    "pr_url": "https://github.com/django/django/pull/15213",
+    "repo": "django/django",
+    "title": "ExpressionWrapper for ~Q(pk__in=[]) crashes."
+  },
+  {
+    "base_commit": "361bb8f786f112ee275be136795c0b1ecefff928",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-15252",
+    "issue_url": "https://code.djangoproject.com/ticket/23273",
+    "pass_to_pass": 34,
+    "pr_url": "https://github.com/django/django/pull/15252",
+    "repo": "django/django",
+    "title": "MigrationRecorder does not obey db_router allow_migrate rules"
+  },
+  {
+    "base_commit": "b55ebe32417e0884b6b8b3e1bc0379033aa221af",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-15320",
+    "issue_url": "https://code.djangoproject.com/ticket/33435",
+    "pass_to_pass": 160,
+    "pr_url": "https://github.com/django/django/pull/15320",
+    "repo": "django/django",
+    "title": "Subquery.as_sql() generates invalid SQL."
+  },
+  {
+    "base_commit": "7c4f3965098baad2396e24501e09237425a7bd6f",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-15347",
+    "issue_url": "https://code.djangoproject.com/ticket/33458",
+    "pass_to_pass": 29,
+    "pr_url": "https://github.com/django/django/pull/15347",
+    "repo": "django/django",
+    "title": "Messages framework incorrectly serializes/deserializes extra_tags when it's an empty string"
+  },
+  {
+    "base_commit": "c5cd8783825b5f6384417dac5f3889b4210b7d08",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-15388",
+    "issue_url": "https://code.djangoproject.com/ticket/33473",
+    "pass_to_pass": 9,
+    "pr_url": "https://github.com/django/django/pull/15388",
+    "repo": "django/django",
+    "title": "Dev Server fails to restart after adding BASE_DIR to TEMPLATES[0]['DIRS'] in settings"
+  },
+  {
+    "base_commit": "4c76ffc2d6c77c850b4bef8d9acc197d11c47937",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-15400",
+    "issue_url": "https://code.djangoproject.com/ticket/26287",
+    "pass_to_pass": 62,
+    "pr_url": "https://github.com/django/django/pull/15400",
+    "repo": "django/django",
+    "title": "SimpleLazyObject doesn't implement __radd__"
+  },
+  {
+    "base_commit": "d90e34c61b27fba2527834806639eebbcfab9631",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-15498",
+    "issue_url": "https://code.djangoproject.com/ticket/33571",
+    "pass_to_pass": 25,
+    "pr_url": "https://github.com/django/django/pull/15498",
+    "repo": "django/django",
+    "title": "Fix handling empty string for If-Modified-Since header"
+  },
+  {
+    "base_commit": "647480166bfe7532e8c471fef0146e3a17e6c0c9",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-15695",
+    "issue_url": "https://code.djangoproject.com/ticket/33710",
+    "pass_to_pass": 123,
+    "pr_url": "https://github.com/django/django/pull/15695",
+    "repo": "django/django",
+    "title": "RenameIndex() crashes when unnamed index is moving backward and forward."
+  },
+  {
+    "base_commit": "6f73eb9d90cfec684529aab48d517e3d6449ba8c",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-15738",
+    "issue_url": "https://code.djangoproject.com/ticket/31788",
+    "pass_to_pass": 139,
+    "pr_url": "https://github.com/django/django/pull/15738",
+    "repo": "django/django",
+    "title": "Models migration with change field foreign to many and deleting unique together."
+  },
+  {
+    "base_commit": "8d160f154f0240a423e83ffe0690e472f837373c",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-15781",
+    "issue_url": "https://code.djangoproject.com/ticket/33657",
+    "pass_to_pass": 43,
+    "pr_url": "https://github.com/django/django/pull/15781",
+    "repo": "django/django",
+    "title": "Customizable management command formatters."
+  },
+  {
+    "base_commit": "d4d5427571b4bf3a21c902276c2a00215c2a37cc",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-15789",
+    "issue_url": "https://code.djangoproject.com/ticket/33779",
+    "pass_to_pass": 17,
+    "pr_url": "https://github.com/django/django/pull/15789",
+    "repo": "django/django",
+    "title": "Add an encoder parameter to django.utils.html.json_script()."
+  },
+  {
+    "base_commit": "c627226d05dd52aef59447dcfb29cec2c2b11b8a",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-15790",
+    "issue_url": "https://code.djangoproject.com/ticket/33800",
+    "pass_to_pass": 12,
+    "pr_url": "https://github.com/django/django/pull/15790",
+    "repo": "django/django",
+    "title": "check_for_template_tags_with_the_same_name with libraries in TEMPLATES"
+  },
+  {
+    "base_commit": "5eb6a2b33d70b9889e1cafa12594ad6f80773d3a",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-15814",
+    "issue_url": "https://code.djangoproject.com/ticket/33816",
+    "pass_to_pass": 29,
+    "pr_url": "https://github.com/django/django/pull/15814",
+    "repo": "django/django",
+    "title": "QuerySet.only() after select_related() crash on proxy models."
+  },
+  {
+    "base_commit": "877c800f255ccaa7abde1fb944de45d1616f5cc9",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-15819",
+    "issue_url": "https://code.djangoproject.com/ticket/33823",
+    "pass_to_pass": 18,
+    "pr_url": "https://github.com/django/django/pull/15819",
+    "repo": "django/django",
+    "title": "inspectdb should generate related_name on same relation links."
+  },
+  {
+    "base_commit": "b4817d20b9e55df30be0b1b2ca8c8bb6d61aab07",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-15851",
+    "issue_url": "https://code.djangoproject.com/ticket/33854",
+    "pass_to_pass": 8,
+    "pr_url": "https://github.com/django/django/pull/15851",
+    "repo": "django/django",
+    "title": "dbshell additional parameters should be passed before dbname on PostgreSQL."
+  },
+  {
+    "base_commit": "44c24bf02835323d5418512ebe8e76166739ebf8",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-15902",
+    "issue_url": "https://code.djangoproject.com/ticket/33876",
+    "pass_to_pass": 112,
+    "pr_url": "https://github.com/django/django/pull/15902",
+    "repo": "django/django",
+    "title": "\"default.html\" deprecation warning raised for ManagementForm's"
+  },
+  {
+    "base_commit": "b30c0081d4d8a31ab7dc7f72a4c7099af606ef29",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-15996",
+    "issue_url": "https://code.djangoproject.com/ticket/33916",
+    "pass_to_pass": 51,
+    "pr_url": "https://github.com/django/django/pull/15996",
+    "repo": "django/django",
+    "title": "Support for serialization of combination of Enum flags."
+  },
+  {
+    "base_commit": "6df9398cce063874ae4d59db126d4adacb0fa8d3",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-16041",
+    "issue_url": "https://code.djangoproject.com/ticket/33995",
+    "pass_to_pass": 113,
+    "pr_url": "https://github.com/django/django/pull/16041",
+    "repo": "django/django",
+    "title": "Rendering empty_form crashes when empty_permitted is passed to form_kwargs"
+  },
+  {
+    "base_commit": "ec13e801b820614ff374cb0046092caab8d67249",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-16046",
+    "issue_url": "https://code.djangoproject.com/ticket/34000",
+    "pass_to_pass": 6,
+    "pr_url": "https://github.com/django/django/pull/16046",
+    "repo": "django/django",
+    "title": "Fix numberformat.py \"string index out of range\" when null"
+  },
+  {
+    "base_commit": "d559cb02da30f74debbb1fc3a46de0df134d2d80",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-16139",
+    "issue_url": "https://code.djangoproject.com/ticket/34066",
+    "pass_to_pass": 86,
+    "pr_url": "https://github.com/django/django/pull/16139",
+    "repo": "django/django",
+    "title": "Accessing UserAdmin via to_field leads to link to PasswordResetForm being broken (404)"
+  },
+  {
+    "base_commit": "04b15022e8d1f49af69d8a1e6cd678f31f1280ff",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-16229",
+    "issue_url": "https://code.djangoproject.com/ticket/34119",
+    "pass_to_pass": 21,
+    "pr_url": "https://github.com/django/django/pull/16229",
+    "repo": "django/django",
+    "title": "ModelForm fields with callable defaults don't correctly propagate default values"
+  },
+  {
+    "base_commit": "444b6da7cc229a58a2c476a52e45233001dc7073",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-16255",
+    "issue_url": "https://code.djangoproject.com/ticket/34088",
+    "pass_to_pass": 36,
+    "pr_url": "https://github.com/django/django/pull/16255",
+    "repo": "django/django",
+    "title": "Sitemaps without items raise ValueError on callable lastmod."
+  },
+  {
+    "base_commit": "1d0fa848e084cad62d0bb6bde3b51e4862558e57",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-16379",
+    "issue_url": "https://code.djangoproject.com/ticket/34209",
+    "pass_to_pass": 362,
+    "pr_url": "https://github.com/django/django/pull/16379",
+    "repo": "django/django",
+    "title": "FileBasedCache has_key is susceptible to race conditions"
+  },
+  {
+    "base_commit": "0bd2c0c9015b53c41394a1c0989afbfd94dc2830",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-16400",
+    "issue_url": "https://code.djangoproject.com/ticket/34165",
+    "pass_to_pass": 63,
+    "pr_url": "https://github.com/django/django/pull/16400",
+    "repo": "django/django",
+    "title": "migrate management command does not respect database parameter when adding Permissions."
+  },
+  {
+    "base_commit": "ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-16408",
+    "issue_url": "https://code.djangoproject.com/ticket/34227",
+    "pass_to_pass": 18,
+    "pr_url": "https://github.com/django/django/pull/16408",
+    "repo": "django/django",
+    "title": "Multi-level FilteredRelation with select_related() may set wrong related object."
+  },
+  {
+    "base_commit": "bd366ca2aeffa869b7dbc0b0aa01caea75e6dc31",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-16527",
+    "issue_url": "https://code.djangoproject.com/ticket/34301",
+    "pass_to_pass": 6,
+    "pr_url": "https://github.com/django/django/pull/16527",
+    "repo": "django/django",
+    "title": "\"show_save_as_new\" in admin can add without this permission"
+  },
+  {
+    "base_commit": "f9fe062de5fc0896d6bbbf3f260b5c44473b3c77",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-16595",
+    "issue_url": "https://code.djangoproject.com/ticket/34366",
+    "pass_to_pass": 37,
+    "pr_url": "https://github.com/django/django/pull/16595",
+    "repo": "django/django",
+    "title": "Migration optimizer does not reduce multiple AlterField"
+  },
+  {
+    "base_commit": "191f6a9a4586b5e5f79f4f42f190e7ad4bbacc84",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-16816",
+    "issue_url": "https://code.djangoproject.com/ticket/34513",
+    "pass_to_pass": 123,
+    "pr_url": "https://github.com/django/django/pull/16816",
+    "repo": "django/django",
+    "title": "Error E108 does not cover some cases"
+  },
+  {
+    "base_commit": "c61219a7ae051d2baab53f041e00592011fc550c",
+    "fail_to_pass": 7,
+    "instance_id": "django__django-16820",
+    "issue_url": "https://code.djangoproject.com/ticket/34529",
+    "pass_to_pass": 203,
+    "pr_url": "https://github.com/django/django/pull/16820",
+    "repo": "django/django",
+    "title": "Squashing migrations with Meta.index_together -> indexes transition should remove deprecation warnings."
+  },
+  {
+    "base_commit": "fce90950bef348803fa7cc3e6bc65f4bce429b82",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-16873",
+    "issue_url": "https://code.djangoproject.com/ticket/34578",
+    "pass_to_pass": 12,
+    "pr_url": "https://github.com/django/django/pull/16873",
+    "repo": "django/django",
+    "title": "Template filter `join` should not escape the joining string if `autoescape` is `off`"
+  },
+  {
+    "base_commit": "4142739af1cda53581af4169dbe16d6cd5e26948",
+    "fail_to_pass": 2,
+    "instance_id": "django__django-16910",
+    "issue_url": "https://code.djangoproject.com/ticket/34612",
+    "pass_to_pass": 36,
+    "pr_url": "https://github.com/django/django/pull/16910",
+    "repo": "django/django",
+    "title": "QuerySet.only() doesn't work with select_related() on a reverse OneToOneField relation."
+  },
+  {
+    "base_commit": "b7a17b0ea0a2061bae752a3a2292007d41825814",
+    "fail_to_pass": 5,
+    "instance_id": "django__django-17051",
+    "issue_url": "https://code.djangoproject.com/ticket/34698",
+    "pass_to_pass": 39,
+    "pr_url": "https://github.com/django/django/pull/17051",
+    "repo": "django/django",
+    "title": "Allow returning IDs in QuerySet.bulk_create() when updating conflicts."
+  },
+  {
+    "base_commit": "4a72da71001f154ea60906a2f74898d32b7322a7",
+    "fail_to_pass": 1,
+    "instance_id": "django__django-17087",
+    "issue_url": "https://code.djangoproject.com/ticket/34716",
+    "pass_to_pass": 53,
+    "pr_url": "https://github.com/django/django/pull/17087",
+    "repo": "django/django",
+    "title": "Class methods from nested classes cannot be used as Field.default."
+  },
+  {
+    "base_commit": "b7d05919865fc0c37a0164cf467d5d5513bd0ede",
+    "fail_to_pass": 4,
+    "instance_id": "matplotlib__matplotlib-18869",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/18312",
+    "pass_to_pass": 3,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/18869",
+    "repo": "matplotlib/matplotlib",
+    "title": "Add easily comparable version info to toplevel"
+  },
+  {
+    "base_commit": "f670fe78795b18eb1118707721852209cd77ad51",
+    "fail_to_pass": 2,
+    "instance_id": "matplotlib__matplotlib-22711",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/22686",
+    "pass_to_pass": 91,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/22711",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: cannot give init value for RangeSlider widget"
+  },
+  {
+    "base_commit": "c33557d120eefe3148ebfcf2e758ff2357966000",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-22835",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/21915",
+    "pass_to_pass": 24,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/22835",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: scalar mappable format_cursor_data crashes on BoundarNorm"
+  },
+  {
+    "base_commit": "3eadeacc06c9f2ddcdac6ae39819faa9fbee9e39",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-23299",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/23298",
+    "pass_to_pass": 192,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/23299",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: get_backend() clears figures from Gcf.figs if they were created under rc_context"
+  },
+  {
+    "base_commit": "97fc1154992f64cfb2f86321155a7404efeb2d8a",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-23314",
+    "issue_url": null,
+    "pass_to_pass": 862,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/23314",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: set_visible() not working for 3d projection"
+  },
+  {
+    "base_commit": "33a0599711d26dc2b79f851c6daed4947df7c167",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-23476",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/23471",
+    "pass_to_pass": 104,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/23476",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: DPI of a figure is doubled after unpickling on M1 Mac"
+  },
+  {
+    "base_commit": "29a86636a9c45ab5ac4d80ac76eaee497f460dce",
+    "fail_to_pass": 2,
+    "instance_id": "matplotlib__matplotlib-23562",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/4067",
+    "pass_to_pass": 136,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/23562",
+    "repo": "matplotlib/matplotlib",
+    "title": "'Poly3DCollection' object has no attribute '_facecolors2d'"
+  },
+  {
+    "base_commit": "149a0398b391cfc4eddb5e659f50b3c66f32ea65",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-23563",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/23459",
+    "pass_to_pass": 136,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/23563",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: 'Line3D' object has no attribute '_verts3d'"
+  },
+  {
+    "base_commit": "5c4595267ccd3daf78f5fd05693b7ecbcd575c1e",
+    "fail_to_pass": 2,
+    "instance_id": "matplotlib__matplotlib-23913",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/9181",
+    "pass_to_pass": 101,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/23913",
+    "repo": "matplotlib/matplotlib",
+    "title": "legend draggable as keyword"
+  },
+  {
+    "base_commit": "269c0b94b4fcf8b1135011c1556eac29dc09de15",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-23964",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/23954",
+    "pass_to_pass": 16,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/23964",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: Text label with empty line causes a \"TypeError: cannot unpack non-iterable NoneType object\" in PostScript backend"
+  },
+  {
+    "base_commit": "e98d8d085e8f53ec0467422b326f7738a2dd695e",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-23987",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/23986",
+    "pass_to_pass": 43,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/23987",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: Constrained layout UserWarning even when False"
+  },
+  {
+    "base_commit": "af39f1edffcd828f05cfdd04f2e59506bb4a27bc",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-24149",
+    "issue_url": null,
+    "pass_to_pass": 767,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/24149",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: ax.bar raises for all-nan data on matplotlib 3.6.1"
+  },
+  {
+    "base_commit": "e148998d9bed9d1b53a91587ad48f9bb43c7737f",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-24265",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/24264",
+    "pass_to_pass": 16,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/24265",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: Setting matplotlib.pyplot.style.library['seaborn-colorblind'] result in key error on matplotlib v3.6.1"
+  },
+  {
+    "base_commit": "332937997d03e0c173be6d9fc1841e9186e857df",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-24334",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/24273",
+    "pass_to_pass": 770,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/24334",
+    "repo": "matplotlib/matplotlib",
+    "title": "[ENH]: Axes.set_xticks/Axis.set_ticks only validates kwargs if ticklabels are set, but they should"
+  },
+  {
+    "base_commit": "a3011dfd1aaa2487cce8aa7369475533133ef777",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-24970",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/24865",
+    "pass_to_pass": 253,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/24970",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: NumPy 1.24 deprecation warnings"
+  },
+  {
+    "base_commit": "66f7956984cbfc3647e867c6e5fde889a89c64ef",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-25079",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/25077",
+    "pass_to_pass": 253,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/25079",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: Setting norm with existing colorbar fails with 3.6.3"
+  },
+  {
+    "base_commit": "430fb1db88843300fb4baae3edc499bbfe073b0c",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-25311",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/25300",
+    "pass_to_pass": 181,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/25311",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: Unable to pickle figure with draggable legend"
+  },
+  {
+    "base_commit": "66ba515e671638971bd11a34cff12c107a437e0b",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-25332",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/25329",
+    "pass_to_pass": 181,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/25332",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: Unable to pickle figure with aligned labels"
+  },
+  {
+    "base_commit": "7eafdd8af3c523c1c77b027d378fb337dd489f18",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-25433",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/25345",
+    "pass_to_pass": 55,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/25433",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: using clf and pyplot.draw in range slider on_changed callback blocks input to widgets"
+  },
+  {
+    "base_commit": "73394f2b11321e03a5df199ec0196f27a728b0b0",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-25442",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/25440",
+    "pass_to_pass": 275,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/25442",
+    "repo": "matplotlib/matplotlib",
+    "title": "[Bug]: Attribute Error combining matplotlib 3.7.1 and mplcursor on data selection"
+  },
+  {
+    "base_commit": "78bf53caacbb5ce0dc7aa73f07a74c99f1ed919b",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-25498",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/5424",
+    "pass_to_pass": 69,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/25498",
+    "repo": "matplotlib/matplotlib",
+    "title": "Update colorbar after changing mappable.norm"
+  },
+  {
+    "base_commit": "00afcc0c6d4d2e4390338127f05b8f4fdb4e7087",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-26011",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/15785",
+    "pass_to_pass": 817,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/26011",
+    "repo": "matplotlib/matplotlib",
+    "title": "xlim_changed not emitted on shared axis"
+  },
+  {
+    "base_commit": "f6a781f77f5ddf1204c60ca7c544809407d4a807",
+    "fail_to_pass": 1,
+    "instance_id": "matplotlib__matplotlib-26020",
+    "issue_url": "https://github.com/matplotlib/matplotlib/issues/17069",
+    "pass_to_pass": 48,
+    "pr_url": "https://github.com/matplotlib/matplotlib/pull/26020",
+    "repo": "matplotlib/matplotlib",
+    "title": "Error creating AxisGrid with non-default axis class"
+  },
+  {
+    "base_commit": "94621cef29f80282436d73e8d2c0aa76dab81273",
+    "fail_to_pass": 1,
+    "instance_id": "mwaskom__seaborn-2848",
+    "issue_url": "https://github.com/mwaskom/seaborn/issues/2419",
+    "pass_to_pass": 50,
+    "pr_url": "https://github.com/mwaskom/seaborn/pull/2848",
+    "repo": "mwaskom/seaborn",
+    "title": "pairplot fails with hue_order not containing all hue values in seaborn 0.11.1"
+  },
+  {
+    "base_commit": "0f5a013e2cf43562deec3b879458e59a73853813",
+    "fail_to_pass": 1,
+    "instance_id": "mwaskom__seaborn-3010",
+    "issue_url": "https://github.com/mwaskom/seaborn/issues/2992",
+    "pass_to_pass": 2,
+    "pr_url": "https://github.com/mwaskom/seaborn/pull/3010",
+    "repo": "mwaskom/seaborn",
+    "title": "PolyFit is not robust to missing data"
+  },
+  {
+    "base_commit": "4a9e54962a29c12a8b103d75f838e0e795a6974d",
+    "fail_to_pass": 1,
+    "instance_id": "mwaskom__seaborn-3190",
+    "issue_url": "https://github.com/mwaskom/seaborn/issues/3106",
+    "pass_to_pass": 84,
+    "pr_url": "https://github.com/mwaskom/seaborn/pull/3190",
+    "repo": "mwaskom/seaborn",
+    "title": "Color mapping fails with boolean data"
+  },
+  {
+    "base_commit": "515286e02be3e4c0ff2ef4addb34a53c4a676ee4",
+    "fail_to_pass": 1,
+    "instance_id": "mwaskom__seaborn-3407",
+    "issue_url": "https://github.com/mwaskom/seaborn/issues/3406",
+    "pass_to_pass": 120,
+    "pr_url": "https://github.com/mwaskom/seaborn/pull/3407",
+    "repo": "mwaskom/seaborn",
+    "title": "pairplot raises KeyError with MultiIndex DataFrame"
+  },
+  {
+    "base_commit": "d8c37f43724cd9fb0870f77877b7c4c7e38a19e0",
+    "fail_to_pass": 2,
+    "instance_id": "pallets__flask-4045",
+    "issue_url": null,
+    "pass_to_pass": 50,
+    "pr_url": "https://github.com/pallets/flask/pull/4045",
+    "repo": "pallets/flask",
+    "title": "Raise error when blueprint name contains a dot"
+  },
+  {
+    "base_commit": "4c288bc97ea371817199908d0d9b12de9dae327e",
+    "fail_to_pass": 1,
+    "instance_id": "pallets__flask-4992",
+    "issue_url": "https://github.com/pallets/flask/issues/4989",
+    "pass_to_pass": 18,
+    "pr_url": "https://github.com/pallets/flask/pull/4992",
+    "repo": "pallets/flask",
+    "title": "Add a file mode parameter to flask.Config.from_file()"
+  },
+  {
+    "base_commit": "182ce3dd15dfa3537391c3efaf9c3ff407d134d4",
+    "fail_to_pass": 2,
+    "instance_id": "pallets__flask-5063",
+    "issue_url": "https://github.com/pallets/flask/issues/5004",
+    "pass_to_pass": 54,
+    "pr_url": "https://github.com/pallets/flask/pull/5063",
+    "repo": "pallets/flask",
+    "title": "Flask routes to return domain/sub-domains information"
+  },
+  {
+    "base_commit": "110048f9837f8441ea536804115e80b69f400277",
+    "fail_to_pass": 7,
+    "instance_id": "psf__requests-1963",
+    "issue_url": null,
+    "pass_to_pass": 112,
+    "pr_url": "https://github.com/psf/requests/pull/1963",
+    "repo": "psf/requests",
+    "title": "`Session.resolve_redirects` copies the original request for all subsequent requests, can cause incorrect method selection"
+  },
+  {
+    "base_commit": "fe693c492242ae532211e0c173324f09ca8cf227",
+    "fail_to_pass": 10,
+    "instance_id": "psf__requests-2148",
+    "issue_url": "https://github.com/psf/requests/issues/2144",
+    "pass_to_pass": 118,
+    "pr_url": "https://github.com/psf/requests/pull/2148",
+    "repo": "psf/requests",
+    "title": "socket.error exception not caught/wrapped in a requests exception (ConnectionError perhaps?)"
+  },
+  {
+    "base_commit": "091991be0da19de9108dbe5e3752917fea3d7fdc",
+    "fail_to_pass": 8,
+    "instance_id": "psf__requests-2317",
+    "issue_url": "https://github.com/psf/requests/issues/2316",
+    "pass_to_pass": 133,
+    "pr_url": "https://github.com/psf/requests/pull/2317",
+    "repo": "psf/requests",
+    "title": "method = builtin_str(method) problem"
+  },
+  {
+    "base_commit": "0be38a0c37c59c4b66ce908731da15b401655113",
+    "fail_to_pass": 12,
+    "instance_id": "psf__requests-2674",
+    "issue_url": "https://github.com/psf/requests/issues/1572",
+    "pass_to_pass": 142,
+    "pr_url": "https://github.com/psf/requests/pull/2674",
+    "repo": "psf/requests",
+    "title": "urllib3 exceptions passing through requests API"
+  },
+  {
+    "base_commit": "36453b95b13079296776d11b09cab2567ea3e703",
+    "fail_to_pass": 1,
+    "instance_id": "psf__requests-3362",
+    "issue_url": null,
+    "pass_to_pass": 75,
+    "pr_url": "https://github.com/psf/requests/pull/3362",
+    "repo": "psf/requests",
+    "title": "Uncertain about content/text vs iter_content(decode_unicode=True/False)"
+  },
+  {
+    "base_commit": "a0df2cbb10419037d11d04352b3175405ab52941",
+    "fail_to_pass": 4,
+    "instance_id": "psf__requests-863",
+    "issue_url": null,
+    "pass_to_pass": 60,
+    "pr_url": "https://github.com/psf/requests/pull/863",
+    "repo": "psf/requests",
+    "title": "Allow lists in the dict values of the hooks argument"
+  },
+  {
+    "base_commit": "863e49066ca4d61c9adfe62aca3bf21b90e1af8c",
+    "fail_to_pass": 2,
+    "instance_id": "pydata__xarray-3364",
+    "issue_url": "https://github.com/pydata/xarray/issues/508",
+    "pass_to_pass": 110,
+    "pr_url": "https://github.com/pydata/xarray/pull/3364",
+    "repo": "pydata/xarray",
+    "title": "Ignore missing variables when concatenating datasets?"
+  },
+  {
+    "base_commit": "a64cf2d5476e7bbda099b34c40b7be1880dbd39a",
+    "fail_to_pass": 1,
+    "instance_id": "pydata__xarray-4094",
+    "issue_url": "https://github.com/pydata/xarray/issues/4049",
+    "pass_to_pass": 862,
+    "pr_url": "https://github.com/pydata/xarray/pull/4094",
+    "repo": "pydata/xarray",
+    "title": "to_unstacked_dataset broken for single-dim variables"
+  },
+  {
+    "base_commit": "98dc1f4ea18738492e074e9e51ddfed5cd30ab94",
+    "fail_to_pass": 1,
+    "instance_id": "pydata__xarray-4248",
+    "issue_url": "https://github.com/pydata/xarray/issues/2773",
+    "pass_to_pass": 18,
+    "pr_url": "https://github.com/pydata/xarray/pull/4248",
+    "repo": "pydata/xarray",
+    "title": "Feature request: show units in dataset overview"
+  },
+  {
+    "base_commit": "a5f53e203c52a7605d5db799864046471115d04f",
+    "fail_to_pass": 1,
+    "instance_id": "pydata__xarray-4493",
+    "issue_url": null,
+    "pass_to_pass": 1689,
+    "pr_url": "https://github.com/pydata/xarray/pull/4493",
+    "repo": "pydata/xarray",
+    "title": "DataSet.update causes chunked dask DataArray to evalute its values eagerly"
+  },
+  {
+    "base_commit": "e56905889c836c736152b11a7e6117a229715975",
+    "fail_to_pass": 10,
+    "instance_id": "pydata__xarray-5131",
+    "issue_url": "https://github.com/pydata/xarray/issues/5130",
+    "pass_to_pass": 24,
+    "pr_url": "https://github.com/pydata/xarray/pull/5131",
+    "repo": "pydata/xarray",
+    "title": "Trailing whitespace in DatasetGroupBy text representation"
+  },
+  {
+    "base_commit": "182cc539b8154c0710fcea7e522267e42eba8899",
+    "fail_to_pass": 1,
+    "instance_id": "pylint-dev__pylint-5859",
+    "issue_url": "https://github.com/pylint-dev/pylint/issues/5840",
+    "pass_to_pass": 10,
+    "pr_url": "https://github.com/pylint-dev/pylint/pull/5859",
+    "repo": "pylint-dev/pylint",
+    "title": "\"--notes\" option ignores note tags that are entirely punctuation"
+  },
+  {
+    "base_commit": "0a4204fd7555cfedd43f43017c94d24ef48244a5",
+    "fail_to_pass": 2,
+    "instance_id": "pylint-dev__pylint-6506",
+    "issue_url": "https://github.com/pylint-dev/pylint/issues/6418",
+    "pass_to_pass": 6,
+    "pr_url": "https://github.com/pylint-dev/pylint/pull/6506",
+    "repo": "pylint-dev/pylint",
+    "title": "Traceback printed for unrecognized option"
+  },
+  {
+    "base_commit": "3c5eca2ded3dd2b59ebaf23eb289453b5d2930f0",
+    "fail_to_pass": 1,
+    "instance_id": "pylint-dev__pylint-7080",
+    "issue_url": "https://github.com/pylint-dev/pylint/issues/6964",
+    "pass_to_pass": 120,
+    "pr_url": "https://github.com/pylint-dev/pylint/pull/7080",
+    "repo": "pylint-dev/pylint",
+    "title": "`--recursive=y` ignores `ignore-paths`"
+  },
+  {
+    "base_commit": "397c1703e8ae6349d33f7b99f45b2ccaf581e666",
+    "fail_to_pass": 1,
+    "instance_id": "pylint-dev__pylint-7114",
+    "issue_url": "https://github.com/pylint-dev/pylint/issues/4444",
+    "pass_to_pass": 56,
+    "pr_url": "https://github.com/pylint-dev/pylint/pull/7114",
+    "repo": "pylint-dev/pylint",
+    "title": "Linting fails if module contains module of the same name"
+  },
+  {
+    "base_commit": "d597f252915ddcaaa15ccdfcb35670152cb83587",
+    "fail_to_pass": 2,
+    "instance_id": "pylint-dev__pylint-7228",
+    "issue_url": "https://github.com/pylint-dev/pylint/issues/7202",
+    "pass_to_pass": 10,
+    "pr_url": "https://github.com/pylint-dev/pylint/pull/7228",
+    "repo": "pylint-dev/pylint",
+    "title": "rxg include '\\p{Han}' will throw error"
+  },
+  {
+    "base_commit": "e90702074e68e20dc8e5df5013ee3ecf22139c3e",
+    "fail_to_pass": 1,
+    "instance_id": "pylint-dev__pylint-7993",
+    "issue_url": null,
+    "pass_to_pass": 10,
+    "pr_url": "https://github.com/pylint-dev/pylint/pull/7993",
+    "repo": "pylint-dev/pylint",
+    "title": "Using custom braces in message template does not work"
+  },
+  {
+    "base_commit": "6995257cf470d2143ad1683824962de4071c0eb7",
+    "fail_to_pass": 1,
+    "instance_id": "pytest-dev__pytest-11143",
+    "issue_url": null,
+    "pass_to_pass": 114,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/11143",
+    "repo": "pytest-dev/pytest",
+    "title": "Rewrite fails when first expression of file is a number and mistaken as docstring"
+  },
+  {
+    "base_commit": "2f7415cfbc4b6ca62f9013f1abd27136f46b9653",
+    "fail_to_pass": 2,
+    "instance_id": "pytest-dev__pytest-11148",
+    "issue_url": "https://github.com/pytest-dev/pytest/issues/10811",
+    "pass_to_pass": 129,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/11148",
+    "repo": "pytest-dev/pytest",
+    "title": "Module imported twice under import-mode=importlib"
+  },
+  {
+    "base_commit": "10ca84ffc56c2dd2d9dc4bd71b7b898e083500cd",
+    "fail_to_pass": 1,
+    "instance_id": "pytest-dev__pytest-5103",
+    "issue_url": null,
+    "pass_to_pass": 64,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/5103",
+    "repo": "pytest-dev/pytest",
+    "title": "Unroll the iterable for all/any calls to get better reports"
+  },
+  {
+    "base_commit": "4a2fdce62b73944030cff9b3e52862868ca9584d",
+    "fail_to_pass": 2,
+    "instance_id": "pytest-dev__pytest-5221",
+    "issue_url": null,
+    "pass_to_pass": 170,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/5221",
+    "repo": "pytest-dev/pytest",
+    "title": "Display fixture scope with `pytest --fixtures`"
+  },
+  {
+    "base_commit": "2051e30b9b596e944524ccb787ed20f9f5be93e3",
+    "fail_to_pass": 3,
+    "instance_id": "pytest-dev__pytest-5227",
+    "issue_url": null,
+    "pass_to_pass": 34,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/5227",
+    "repo": "pytest-dev/pytest",
+    "title": "Improve default logging format"
+  },
+  {
+    "base_commit": "450d2646233c670654744d3d24330b69895bb9d2",
+    "fail_to_pass": 1,
+    "instance_id": "pytest-dev__pytest-5413",
+    "issue_url": "https://github.com/pytest-dev/pytest/issues/5412",
+    "pass_to_pass": 92,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/5413",
+    "repo": "pytest-dev/pytest",
+    "title": "str() on the pytest.raises context variable doesn't behave same as normal exception catch"
+  },
+  {
+    "base_commit": "1aefb24b37c30fba8fd79a744829ca16e252f340",
+    "fail_to_pass": 2,
+    "instance_id": "pytest-dev__pytest-5495",
+    "issue_url": "https://github.com/pytest-dev/pytest/issues/5260",
+    "pass_to_pass": 86,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/5495",
+    "repo": "pytest-dev/pytest",
+    "title": "Confusing assertion rewriting message with byte strings"
+  },
+  {
+    "base_commit": "29e336bd9bf87eaef8e2683196ee1975f1ad4088",
+    "fail_to_pass": 2,
+    "instance_id": "pytest-dev__pytest-5692",
+    "issue_url": null,
+    "pass_to_pass": 68,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/5692",
+    "repo": "pytest-dev/pytest",
+    "title": "Hostname and timestamp properties in generated JUnit XML reports"
+  },
+  {
+    "base_commit": "e670ff76cbad80108bde9bab616b66771b8653cf",
+    "fail_to_pass": 2,
+    "instance_id": "pytest-dev__pytest-6116",
+    "issue_url": null,
+    "pass_to_pass": 69,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/6116",
+    "repo": "pytest-dev/pytest",
+    "title": "pytest --collect-only needs a one char shortcut command"
+  },
+  {
+    "base_commit": "4787fd64a4ca0dba5528b5651bddd254102fe9f3",
+    "fail_to_pass": 11,
+    "instance_id": "pytest-dev__pytest-7168",
+    "issue_url": "https://github.com/pytest-dev/pytest/issues/7145",
+    "pass_to_pass": 0,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/7168",
+    "repo": "pytest-dev/pytest",
+    "title": "INTERNALERROR when exception in __repr__"
+  },
+  {
+    "base_commit": "56bf819c2f4eaf8b36bd8c42c06bb59d5a3bfc0f",
+    "fail_to_pass": 1,
+    "instance_id": "pytest-dev__pytest-7220",
+    "issue_url": "https://github.com/pytest-dev/pytest/issues/6428",
+    "pass_to_pass": 11,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/7220",
+    "repo": "pytest-dev/pytest",
+    "title": "Wrong path to test file when directory changed in fixture"
+  },
+  {
+    "base_commit": "7b77fc086aab8b3a8ebc890200371884555eea1e",
+    "fail_to_pass": 1,
+    "instance_id": "pytest-dev__pytest-7373",
+    "issue_url": null,
+    "pass_to_pass": 81,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/7373",
+    "repo": "pytest-dev/pytest",
+    "title": "Incorrect caching of skipif/xfail string condition evaluation"
+  },
+  {
+    "base_commit": "e6e300e729dd33956e5448d8be9a0b1540b4e53a",
+    "fail_to_pass": 1,
+    "instance_id": "pytest-dev__pytest-7432",
+    "issue_url": "https://github.com/pytest-dev/pytest/issues/7392",
+    "pass_to_pass": 77,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/7432",
+    "repo": "pytest-dev/pytest",
+    "title": "skipping: --runxfail breaks pytest.mark.skip location reporting"
+  },
+  {
+    "base_commit": "7f7a36478abe7dd1fa993b115d22606aa0e35e88",
+    "fail_to_pass": 2,
+    "instance_id": "pytest-dev__pytest-7490",
+    "issue_url": "https://github.com/pytest-dev/pytest/issues/7486",
+    "pass_to_pass": 78,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/7490",
+    "repo": "pytest-dev/pytest",
+    "title": "Pytest 6: Dynamically adding xfail marker in test no longer ignores failure"
+  },
+  {
+    "base_commit": "4964b468c83c06971eb743fbc57cc404f760c573",
+    "fail_to_pass": 1,
+    "instance_id": "pytest-dev__pytest-8365",
+    "issue_url": "https://github.com/pytest-dev/pytest/issues/8317",
+    "pass_to_pass": 32,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/8365",
+    "repo": "pytest-dev/pytest",
+    "title": "tmpdir creation fails when the username contains illegal characters for directory names"
+  },
+  {
+    "base_commit": "69356d20cfee9a81972dcbf93d8caf9eabe113e8",
+    "fail_to_pass": 1,
+    "instance_id": "pytest-dev__pytest-8906",
+    "issue_url": "https://github.com/pytest-dev/pytest/issues/8432",
+    "pass_to_pass": 84,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/8906",
+    "repo": "pytest-dev/pytest",
+    "title": "Improve handling of skip for module level"
+  },
+  {
+    "base_commit": "e2ee3144ed6e241dea8d96215fcdca18b3892551",
+    "fail_to_pass": 1,
+    "instance_id": "pytest-dev__pytest-9359",
+    "issue_url": "https://github.com/pytest-dev/pytest/issues/9355",
+    "pass_to_pass": 54,
+    "pr_url": "https://github.com/pytest-dev/pytest/pull/9359",
+    "repo": "pytest-dev/pytest",
+    "title": "Error message prints extra code line when using assert in python3.9"
+  },
+  {
+    "base_commit": "b90661d6a46aa3619d3eec94d5281f5888add501",
+    "fail_to_pass": 1,
+    "instance_id": "scikit-learn__scikit-learn-10297",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/10284",
+    "pass_to_pass": 28,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/10297",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "linear_model.RidgeClassifierCV's Parameter store_cv_values issue"
+  },
+  {
+    "base_commit": "c753b77ac49e72ebc0fe5e3c2369fe628f975017",
+    "fail_to_pass": 2,
+    "instance_id": "scikit-learn__scikit-learn-10508",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/10458",
+    "pass_to_pass": 18,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/10508",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "LabelEncoder transform fails for empty lists (for certain inputs)"
+  },
+  {
+    "base_commit": "3b5abf76597ce6aff76192869f92647c1b5259e7",
+    "fail_to_pass": 1,
+    "instance_id": "scikit-learn__scikit-learn-10949",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/10948",
+    "pass_to_pass": 42,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/10949",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "warn_on_dtype with DataFrame"
+  },
+  {
+    "base_commit": "96a02f3934952d486589dddd3f00b40d5a5ab5f2",
+    "fail_to_pass": 1,
+    "instance_id": "scikit-learn__scikit-learn-11040",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/11024",
+    "pass_to_pass": 44,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/11040",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "Missing parameter validation in Neighbors estimator for float n_neighbors"
+  },
+  {
+    "base_commit": "4143356c3c51831300789e4fdf795d83716dbab6",
+    "fail_to_pass": 2,
+    "instance_id": "scikit-learn__scikit-learn-11281",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/10336",
+    "pass_to_pass": 43,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/11281",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "Should mixture models have a clusterer-compatible interface"
+  },
+  {
+    "base_commit": "02dc9ed680e7f53f1b0d410dcdd37341c7958eb1",
+    "fail_to_pass": 1,
+    "instance_id": "scikit-learn__scikit-learn-12471",
+    "issue_url": null,
+    "pass_to_pass": 53,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/12471",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "OneHotEncoder ignore unknown error when categories are strings"
+  },
+  {
+    "base_commit": "1c8668b0a021832386470ddf740d834e02c66f69",
+    "fail_to_pass": 2,
+    "instance_id": "scikit-learn__scikit-learn-13142",
+    "issue_url": null,
+    "pass_to_pass": 54,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/13142",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "GaussianMixture predict and fit_predict disagree when n_init>1"
+  },
+  {
+    "base_commit": "f8b108d0c6f2f82b2dc4e32a6793f9d9ac9cf2f4",
+    "fail_to_pass": 1,
+    "instance_id": "scikit-learn__scikit-learn-13241",
+    "issue_url": null,
+    "pass_to_pass": 54,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/13241",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "Differences among the results of KernelPCA with rbf kernel"
+  },
+  {
+    "base_commit": "a62775e99f2a5ea3d51db7160fad783f6cd8a4c5",
+    "fail_to_pass": 1,
+    "instance_id": "scikit-learn__scikit-learn-13439",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/13418",
+    "pass_to_pass": 40,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/13439",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "Pipeline should implement __len__"
+  },
+  {
+    "base_commit": "3aefc834dce72e850bff48689bea3c7dff5f3fad",
+    "fail_to_pass": 1,
+    "instance_id": "scikit-learn__scikit-learn-13496",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/13451",
+    "pass_to_pass": 19,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/13496",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "Expose warm_start in Isolation forest"
+  },
+  {
+    "base_commit": "26f690961a52946dd2f53bf0fdd4264b2ae5be90",
+    "fail_to_pass": 1,
+    "instance_id": "scikit-learn__scikit-learn-13497",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/13481",
+    "pass_to_pass": 7,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/13497",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "Comparing string to array in _estimate_mi"
+  },
+  {
+    "base_commit": "0e3c1879b06d839171b7d0a607d71bbb19a966a9",
+    "fail_to_pass": 6,
+    "instance_id": "scikit-learn__scikit-learn-13584",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/13583",
+    "pass_to_pass": 3,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/13584",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "bug in print_changed_only in new repr: vector values"
+  },
+  {
+    "base_commit": "b34751b7ed02b2cfcc36037fb729d4360480a299",
+    "fail_to_pass": 2,
+    "instance_id": "scikit-learn__scikit-learn-13779",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/13777",
+    "pass_to_pass": 18,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/13779",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "Voting estimator will fail at fit if weights are passed and an estimator is None"
+  },
+  {
+    "base_commit": "a5743ed36fbd3fbc8e351bdab16561fbfca7dfa1",
+    "fail_to_pass": 3,
+    "instance_id": "scikit-learn__scikit-learn-14087",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/14059",
+    "pass_to_pass": 172,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/14087",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "IndexError thrown with LogisticRegressionCV and refit=False"
+  },
+  {
+    "base_commit": "df7dd8391148a873d157328a4f0328528a0c4ed9",
+    "fail_to_pass": 3,
+    "instance_id": "scikit-learn__scikit-learn-14092",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/14033",
+    "pass_to_pass": 212,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/14092",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "NCA fails in GridSearch due to too strict parameter checks"
+  },
+  {
+    "base_commit": "fdbaa58acbead5a254f2e6d597dc1ab3b947f4c6",
+    "fail_to_pass": 1,
+    "instance_id": "scikit-learn__scikit-learn-14894",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/14893",
+    "pass_to_pass": 85,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/14894",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "ZeroDivisionError in _sparse_fit for SVM with empty support_vectors_"
+  },
+  {
+    "base_commit": "06632c0d185128a53c57ccc73b25b6408e90bb89",
+    "fail_to_pass": 2,
+    "instance_id": "scikit-learn__scikit-learn-14983",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/14970",
+    "pass_to_pass": 105,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/14983",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "RepeatedKFold and RepeatedStratifiedKFold do not show correct __repr__ string"
+  },
+  {
+    "base_commit": "b8a4da8baa1137f173e7035f104067c7d2ffde22",
+    "fail_to_pass": 1,
+    "instance_id": "scikit-learn__scikit-learn-15512",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/14472",
+    "pass_to_pass": 9,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/15512",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "Return values of non converged affinity propagation clustering"
+  },
+  {
+    "base_commit": "70b0ddea992c01df1a41588fa9e2d130fb6b13f8",
+    "fail_to_pass": 8,
+    "instance_id": "scikit-learn__scikit-learn-15535",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/15534",
+    "pass_to_pass": 52,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/15535",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "regression in input validation of clustering metrics"
+  },
+  {
+    "base_commit": "4db04923a754b6a2defa1b172f55d492b85d165e",
+    "fail_to_pass": 1,
+    "instance_id": "scikit-learn__scikit-learn-25500",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/25499",
+    "pass_to_pass": 45,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/25500",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "CalibratedClassifierCV doesn't work with `set_config(transform_output=\"pandas\")`"
+  },
+  {
+    "base_commit": "cd25abee0ad0ac95225d4a9be8948eff69f49690",
+    "fail_to_pass": 3,
+    "instance_id": "scikit-learn__scikit-learn-25570",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/25487",
+    "pass_to_pass": 184,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/25570",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "ColumnTransformer with pandas output can't handle transformers with no features"
+  },
+  {
+    "base_commit": "6adb209acd63825affc884abcd85381f148fb1b0",
+    "fail_to_pass": 10,
+    "instance_id": "scikit-learn__scikit-learn-25638",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/25634",
+    "pass_to_pass": 194,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/25638",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "Support nullable pandas dtypes in `unique_labels`"
+  },
+  {
+    "base_commit": "2c867b8f822eb7a684f0d5c4359e4426e1c9cfe0",
+    "fail_to_pass": 1,
+    "instance_id": "scikit-learn__scikit-learn-25747",
+    "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/25730",
+    "pass_to_pass": 14,
+    "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/25747",
+    "repo": "scikit-learn/scikit-learn",
+    "title": "FeatureUnion not working when aggregating data and pandas transform output selected"
+  },
+  {
+    "base_commit": "7bdc11e87c7d86dcc2a087eccb7a7c129a473415",
+    "fail_to_pass": 1,
+    "instance_id": "sphinx-doc__sphinx-10325",
+    "issue_url": null,
+    "pass_to_pass": 5,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/10325",
+    "repo": "sphinx-doc/sphinx",
+    "title": "inherited-members should support more than one class"
+  },
+  {
+    "base_commit": "195e911f1dab04b8ddeacbe04b7d214aaf81bb0b",
+    "fail_to_pass": 2,
+    "instance_id": "sphinx-doc__sphinx-10451",
+    "issue_url": null,
+    "pass_to_pass": 80,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/10451",
+    "repo": "sphinx-doc/sphinx",
+    "title": "Fix duplicated *args and **kwargs with autodoc_typehints"
+  },
+  {
+    "base_commit": "71db08c05197545944949d5aa76cd340e7143627",
+    "fail_to_pass": 2,
+    "instance_id": "sphinx-doc__sphinx-11445",
+    "issue_url": "https://github.com/sphinx-doc/sphinx/issues/11437",
+    "pass_to_pass": 8,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/11445",
+    "repo": "sphinx-doc/sphinx",
+    "title": "Using rst_prolog removes top level headings containing a domain directive"
+  },
+  {
+    "base_commit": "752d3285d250bbaf673cff25e83f03f247502021",
+    "fail_to_pass": 2,
+    "instance_id": "sphinx-doc__sphinx-7686",
+    "issue_url": null,
+    "pass_to_pass": 15,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/7686",
+    "repo": "sphinx-doc/sphinx",
+    "title": "autosummary: The members variable for module template contains imported members"
+  },
+  {
+    "base_commit": "c087d717f6ed183dd422359bf91210dc59689d63",
+    "fail_to_pass": 1,
+    "instance_id": "sphinx-doc__sphinx-7738",
+    "issue_url": null,
+    "pass_to_pass": 30,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/7738",
+    "repo": "sphinx-doc/sphinx",
+    "title": "overescaped trailing underscore on attribute with napoleon"
+  },
+  {
+    "base_commit": "4ec6cbe341fd84468c448e20082c778043bbea4b",
+    "fail_to_pass": 1,
+    "instance_id": "sphinx-doc__sphinx-7975",
+    "issue_url": null,
+    "pass_to_pass": 7,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/7975",
+    "repo": "sphinx-doc/sphinx",
+    "title": "Two sections called Symbols in index"
+  },
+  {
+    "base_commit": "88b81a06eb635a1596617f8971fa97a84c069e93",
+    "fail_to_pass": 1,
+    "instance_id": "sphinx-doc__sphinx-8273",
+    "issue_url": null,
+    "pass_to_pass": 3,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/8273",
+    "repo": "sphinx-doc/sphinx",
+    "title": "Generate man page section directories"
+  },
+  {
+    "base_commit": "2c2335bbb8af99fa132e1573bbf45dc91584d5a2",
+    "fail_to_pass": 1,
+    "instance_id": "sphinx-doc__sphinx-8282",
+    "issue_url": null,
+    "pass_to_pass": 16,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/8282",
+    "repo": "sphinx-doc/sphinx",
+    "title": "autodoc_typehints does not effect to overloaded callables"
+  },
+  {
+    "base_commit": "5d8d6275a54f2c5fb72b82383b5712c22d337634",
+    "fail_to_pass": 1,
+    "instance_id": "sphinx-doc__sphinx-8435",
+    "issue_url": null,
+    "pass_to_pass": 16,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/8435",
+    "repo": "sphinx-doc/sphinx",
+    "title": "autodoc_type_aliases does not effect to variables and attributes"
+  },
+  {
+    "base_commit": "3ea1ec84cc610f7a9f4f6b354e264565254923ff",
+    "fail_to_pass": 4,
+    "instance_id": "sphinx-doc__sphinx-8474",
+    "issue_url": null,
+    "pass_to_pass": 436,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/8474",
+    "repo": "sphinx-doc/sphinx",
+    "title": "v3.3 upgrade started generating \"WARNING: no number is assigned for table\" warnings"
+  },
+  {
+    "base_commit": "e4bd3bd3ddd42c6642ff779a4f7381f219655c2c",
+    "fail_to_pass": 1,
+    "instance_id": "sphinx-doc__sphinx-8506",
+    "issue_url": null,
+    "pass_to_pass": 14,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/8506",
+    "repo": "sphinx-doc/sphinx",
+    "title": "Sphinx 3.2 complains about option:: syntax that earlier versions accepted"
+  },
+  {
+    "base_commit": "b19bce971e82f2497d67fdacdeca8db08ae0ba56",
+    "fail_to_pass": 1,
+    "instance_id": "sphinx-doc__sphinx-8595",
+    "issue_url": null,
+    "pass_to_pass": 0,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/8595",
+    "repo": "sphinx-doc/sphinx",
+    "title": "autodoc: empty __all__ attribute is ignored"
+  },
+  {
+    "base_commit": "332d80ba8433aea41c3709fa52737ede4405072b",
+    "fail_to_pass": 2,
+    "instance_id": "sphinx-doc__sphinx-8627",
+    "issue_url": null,
+    "pass_to_pass": 17,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/8627",
+    "repo": "sphinx-doc/sphinx",
+    "title": "autodoc isn't able to resolve struct.Struct type annotations"
+  },
+  {
+    "base_commit": "3ed7590ed411bd93b26098faab4f23619cdb2267",
+    "fail_to_pass": 1,
+    "instance_id": "sphinx-doc__sphinx-8713",
+    "issue_url": null,
+    "pass_to_pass": 45,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/8713",
+    "repo": "sphinx-doc/sphinx",
+    "title": "napoleon_use_param should also affect \"other parameters\" section"
+  },
+  {
+    "base_commit": "82ef497a8c88f0f6e50d84520e7276bfbf65025d",
+    "fail_to_pass": 1,
+    "instance_id": "sphinx-doc__sphinx-8721",
+    "issue_url": null,
+    "pass_to_pass": 3,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/8721",
+    "repo": "sphinx-doc/sphinx",
+    "title": "viewcode creates pages for epub even if `viewcode_enable_epub=False` on `make html epub`"
+  },
+  {
+    "base_commit": "7ca279e33aebb60168d35e6be4ed059f4a68f2c1",
+    "fail_to_pass": 1,
+    "instance_id": "sphinx-doc__sphinx-8801",
+    "issue_url": null,
+    "pass_to_pass": 8,
+    "pr_url": "https://github.com/sphinx-doc/sphinx/pull/8801",
+    "repo": "sphinx-doc/sphinx",
+    "title": "autodoc: The annotation only member in superclass is treated as \"undocumented\""
+  },
+  {
+    "base_commit": "8dcb12a6cf500e8738d6729ab954a261758f49ca",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-11400",
+    "issue_url": null,
+    "pass_to_pass": 29,
+    "pr_url": "https://github.com/sympy/sympy/pull/11400",
+    "repo": "sympy/sympy",
+    "title": "ccode(sinc(x)) doesn't work"
+  },
+  {
+    "base_commit": "5c2e1f96a7ff562d4a778f4ca9ffc9c81557197e",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-11870",
+    "issue_url": null,
+    "pass_to_pass": 58,
+    "pr_url": "https://github.com/sympy/sympy/pull/11870",
+    "repo": "sympy/sympy",
+    "title": "simplifying exponential -> trig identities"
+  },
+  {
+    "base_commit": "e2918c1205c47345eb73c9be68b14c0f15fdeb17",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-11897",
+    "issue_url": null,
+    "pass_to_pass": 95,
+    "pr_url": "https://github.com/sympy/sympy/pull/11897",
+    "repo": "sympy/sympy",
+    "title": "LaTeX printer inconsistent with pretty printer"
+  },
+  {
+    "base_commit": "ca6ef27272be31c9dc3753ede9232c39df9a75d8",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-12171",
+    "issue_url": null,
+    "pass_to_pass": 8,
+    "pr_url": "https://github.com/sympy/sympy/pull/12171",
+    "repo": "sympy/sympy",
+    "title": "matematica code printer does not handle floats and derivatives correctly"
+  },
+  {
+    "base_commit": "d60497958f6dea7f5e25bc41e9107a6a63694d01",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-12236",
+    "issue_url": "https://github.com/sympy/sympy/issues/12177",
+    "pass_to_pass": 133,
+    "pr_url": "https://github.com/sympy/sympy/pull/12236",
+    "repo": "sympy/sympy",
+    "title": "Wrong result with apart"
+  },
+  {
+    "base_commit": "479939f8c65c8c2908bbedc959549a257a7c0b0b",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-12419",
+    "issue_url": "https://github.com/sympy/sympy/issues/12300",
+    "pass_to_pass": 25,
+    "pr_url": "https://github.com/sympy/sympy/pull/12419",
+    "repo": "sympy/sympy",
+    "title": "Sum of the elements of an identity matrix is zero"
+  },
+  {
+    "base_commit": "d3fcdb72bfcbb560eb45264ac1c03f359436edef",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-12454",
+    "issue_url": null,
+    "pass_to_pass": 134,
+    "pr_url": "https://github.com/sympy/sympy/pull/12454",
+    "repo": "sympy/sympy",
+    "title": "is_upper() raises IndexError for tall matrices"
+  },
+  {
+    "base_commit": "c807dfe7569692cad24f02a08477b70c1679a4dd",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-12481",
+    "issue_url": null,
+    "pass_to_pass": 7,
+    "pr_url": "https://github.com/sympy/sympy/pull/12481",
+    "repo": "sympy/sympy",
+    "title": "`Permutation` constructor fails with non-disjoint cycles"
+  },
+  {
+    "base_commit": "2dfa7457f20ee187fbb09b5b6a1631da4458388c",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-13031",
+    "issue_url": null,
+    "pass_to_pass": 9,
+    "pr_url": "https://github.com/sympy/sympy/pull/13031",
+    "repo": "sympy/sympy",
+    "title": "Behavior of Matrix hstack and vstack changed in sympy 1.1"
+  },
+  {
+    "base_commit": "a3389a25ec84d36f5cf04a4f2562d820f131db64",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-13043",
+    "issue_url": "https://github.com/sympy/sympy/issues/13042",
+    "pass_to_pass": 1,
+    "pr_url": "https://github.com/sympy/sympy/pull/13043",
+    "repo": "sympy/sympy",
+    "title": "decompose() function in intpoly returns a list of arbitrary order"
+  },
+  {
+    "base_commit": "b678d8103e48fdb1af335dbf0080b3d5366f2d17",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-13146",
+    "issue_url": null,
+    "pass_to_pass": 34,
+    "pr_url": "https://github.com/sympy/sympy/pull/13146",
+    "repo": "sympy/sympy",
+    "title": "Exponent doesn't fully simplify"
+  },
+  {
+    "base_commit": "662cfb818e865f580e18b59efbb3540c34232beb",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-13177",
+    "issue_url": null,
+    "pass_to_pass": 76,
+    "pr_url": "https://github.com/sympy/sympy/pull/13177",
+    "repo": "sympy/sympy",
+    "title": "Mod(x**2, x) is not (always) 0"
+  },
+  {
+    "base_commit": "674afc619d7f5c519b6a5393a8b0532a131e57e0",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-13437",
+    "issue_url": null,
+    "pass_to_pass": 15,
+    "pr_url": "https://github.com/sympy/sympy/pull/13437",
+    "repo": "sympy/sympy",
+    "title": "bell(n).limit(n, oo) should be oo rather than bell(oo)"
+  },
+  {
+    "base_commit": "3546ac7ed78e1780c1a76929864bb33330055740",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-13471",
+    "issue_url": "https://github.com/sympy/sympy/issues/13470",
+    "pass_to_pass": 82,
+    "pr_url": "https://github.com/sympy/sympy/pull/13471",
+    "repo": "sympy/sympy",
+    "title": "Python 2->3 pickle fails with float-containing expressions"
+  },
+  {
+    "base_commit": "f57fe3f4b3f2cab225749e1b3b38ae1bf80b62f0",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-13480",
+    "issue_url": null,
+    "pass_to_pass": 43,
+    "pr_url": "https://github.com/sympy/sympy/pull/13480",
+    "repo": "sympy/sympy",
+    "title": ".subs on coth(log(tan(x))) errors for certain integral values"
+  },
+  {
+    "base_commit": "67e3c956083d0128a621f65ee86a7dacd4f9f19f",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-13647",
+    "issue_url": null,
+    "pass_to_pass": 76,
+    "pr_url": "https://github.com/sympy/sympy/pull/13647",
+    "repo": "sympy/sympy",
+    "title": "Matrix.col_insert() no longer seems to work correctly."
+  },
+  {
+    "base_commit": "7121bdf1facdd90d05b6994b4c2e5b2865a4638a",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-13773",
+    "issue_url": "https://github.com/sympy/sympy/issues/13766",
+    "pass_to_pass": 69,
+    "pr_url": "https://github.com/sympy/sympy/pull/13773",
+    "repo": "sympy/sympy",
+    "title": "@ (__matmul__) should fail if one argument is not a matrix"
+  },
+  {
+    "base_commit": "4da0b64558e9551a11a99bccc63557ba34f50c58",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-13895",
+    "issue_url": "https://github.com/sympy/sympy/issues/13890",
+    "pass_to_pass": 82,
+    "pr_url": "https://github.com/sympy/sympy/pull/13895",
+    "repo": "sympy/sympy",
+    "title": "(-x/4 - S(1)/12)**x - 1 simplifies to an inequivalent expression"
+  },
+  {
+    "base_commit": "5c1644ff85e15752f9f8721bc142bfbf975e7805",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-13915",
+    "issue_url": "https://github.com/sympy/sympy/issues/13904",
+    "pass_to_pass": 62,
+    "pr_url": "https://github.com/sympy/sympy/pull/13915",
+    "repo": "sympy/sympy",
+    "title": "Issue with a substitution that leads to an undefined expression"
+  },
+  {
+    "base_commit": "84c125972ad535b2dfb245f8d311d347b45e5b8a",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-13971",
+    "issue_url": null,
+    "pass_to_pass": 102,
+    "pr_url": "https://github.com/sympy/sympy/pull/13971",
+    "repo": "sympy/sympy",
+    "title": "Display of SeqFormula()"
+  },
+  {
+    "base_commit": "b17abcb09cbcee80a90f6750e0f9b53f0247656c",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-14024",
+    "issue_url": "https://github.com/sympy/sympy/issues/14018",
+    "pass_to_pass": 83,
+    "pr_url": "https://github.com/sympy/sympy/pull/14024",
+    "repo": "sympy/sympy",
+    "title": "Inconsistency when simplifying (-a)**x * a**(-x), a a positive integer"
+  },
+  {
+    "base_commit": "fb536869fb7aa28b2695ad7a3b70949926b291c4",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-14308",
+    "issue_url": "https://github.com/sympy/sympy/issues/12675",
+    "pass_to_pass": 113,
+    "pr_url": "https://github.com/sympy/sympy/pull/14308",
+    "repo": "sympy/sympy",
+    "title": "vectors break pretty printing"
+  },
+  {
+    "base_commit": "fb536869fb7aa28b2695ad7a3b70949926b291c4",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-14317",
+    "issue_url": null,
+    "pass_to_pass": 116,
+    "pr_url": "https://github.com/sympy/sympy/pull/14317",
+    "repo": "sympy/sympy",
+    "title": "LaTeX printer does not use the same order of monomials as pretty and str"
+  },
+  {
+    "base_commit": "f35ad6411f86a15dd78db39c29d1e5291f66f9b5",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-14396",
+    "issue_url": "https://github.com/sympy/sympy/issues/2709",
+    "pass_to_pass": 44,
+    "pr_url": "https://github.com/sympy/sympy/pull/14396",
+    "repo": "sympy/sympy",
+    "title": "Poly(domain='RR[y,z]') doesn't work"
+  },
+  {
+    "base_commit": "8fc63c2d71752389a44367b8ef4aba8a91af6a45",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-14774",
+    "issue_url": "https://github.com/sympy/sympy/issues/14768",
+    "pass_to_pass": 114,
+    "pr_url": "https://github.com/sympy/sympy/pull/14774",
+    "repo": "sympy/sympy",
+    "title": "Latex printer does not support full inverse trig function names for acsc and asec"
+  },
+  {
+    "base_commit": "0dbdc0ea83d339936da175f8c3a97d0d6bafb9f8",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-14817",
+    "issue_url": "https://github.com/sympy/sympy/issues/14814",
+    "pass_to_pass": 111,
+    "pr_url": "https://github.com/sympy/sympy/pull/14817",
+    "repo": "sympy/sympy",
+    "title": "Error pretty printing MatAdd"
+  },
+  {
+    "base_commit": "b7c5ba2bf3ffd5cf453b25af7c8ddd9a639800cb",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-15011",
+    "issue_url": "https://github.com/sympy/sympy/issues/15009",
+    "pass_to_pass": 53,
+    "pr_url": "https://github.com/sympy/sympy/pull/15011",
+    "repo": "sympy/sympy",
+    "title": "lambdify does not work with certain MatrixSymbol names even with dummify=True"
+  },
+  {
+    "base_commit": "fb59d703e6863ed803c98177b59197b5513332e9",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-15308",
+    "issue_url": "https://github.com/sympy/sympy/issues/15303",
+    "pass_to_pass": 120,
+    "pr_url": "https://github.com/sympy/sympy/pull/15308",
+    "repo": "sympy/sympy",
+    "title": "LaTeX printing for Matrix Expression"
+  },
+  {
+    "base_commit": "9ef28fba5b4d6d0168237c9c005a550e6dc27d81",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-15345",
+    "issue_url": "https://github.com/sympy/sympy/issues/15344",
+    "pass_to_pass": 8,
+    "pr_url": "https://github.com/sympy/sympy/pull/15345",
+    "repo": "sympy/sympy",
+    "title": "mathematica_code gives wrong output with Max"
+  },
+  {
+    "base_commit": "9ef28fba5b4d6d0168237c9c005a550e6dc27d81",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-15346",
+    "issue_url": "https://github.com/sympy/sympy/issues/15129",
+    "pass_to_pass": 22,
+    "pr_url": "https://github.com/sympy/sympy/pull/15346",
+    "repo": "sympy/sympy",
+    "title": "can't simplify sin/cos with Rational?"
+  },
+  {
+    "base_commit": "15f56f3b0006d2ed2c29bde3c43e91618012c849",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-15609",
+    "issue_url": "https://github.com/sympy/sympy/issues/15595",
+    "pass_to_pass": 121,
+    "pr_url": "https://github.com/sympy/sympy/pull/15609",
+    "repo": "sympy/sympy",
+    "title": "Indexed matrix-expression LaTeX printer is not compilable"
+  },
+  {
+    "base_commit": "31c68eef3ffef39e2e792b0ec92cd92b7010eb2a",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-15678",
+    "issue_url": "https://github.com/sympy/sympy/issues/15584",
+    "pass_to_pass": 3,
+    "pr_url": "https://github.com/sympy/sympy/pull/15678",
+    "repo": "sympy/sympy",
+    "title": "Some issues with idiff"
+  },
+  {
+    "base_commit": "0e987498b00167fdd4a08a41c852a97cb70ce8f2",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-16106",
+    "issue_url": "https://github.com/sympy/sympy/issues/12089",
+    "pass_to_pass": 55,
+    "pr_url": "https://github.com/sympy/sympy/pull/16106",
+    "repo": "sympy/sympy",
+    "title": "mathml printer for IndexedBase required"
+  },
+  {
+    "base_commit": "41490b75f3621408e0468b0e7b6dc409601fc6ff",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-16281",
+    "issue_url": "https://github.com/sympy/sympy/issues/16243",
+    "pass_to_pass": 120,
+    "pr_url": "https://github.com/sympy/sympy/pull/16281",
+    "repo": "sympy/sympy",
+    "title": "Product pretty print could be improved"
+  },
+  {
+    "base_commit": "a7e6f093c98a3c4783848a19fce646e32b6e0161",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-16503",
+    "issue_url": "https://github.com/sympy/sympy/issues/16346",
+    "pass_to_pass": 121,
+    "pr_url": "https://github.com/sympy/sympy/pull/16503",
+    "repo": "sympy/sympy",
+    "title": "Bad centering for Sum pretty print"
+  },
+  {
+    "base_commit": "09786a173e7a0a488f46dd6000177c23e5d24eed",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-16792",
+    "issue_url": "https://github.com/sympy/sympy/issues/16791",
+    "pass_to_pass": 54,
+    "pr_url": "https://github.com/sympy/sympy/pull/16792",
+    "repo": "sympy/sympy",
+    "title": "autowrap with cython backend fails when array arguments do not appear in wrapped expr"
+  },
+  {
+    "base_commit": "e727339af6dc22321b00f52d971cda39e4ce89fb",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-16988",
+    "issue_url": "https://github.com/sympy/sympy/issues/16987",
+    "pass_to_pass": 72,
+    "pr_url": "https://github.com/sympy/sympy/pull/16988",
+    "repo": "sympy/sympy",
+    "title": "Intersection should remove duplicates"
+  },
+  {
+    "base_commit": "f91de695585c1fbc7d4f49ee061f64fcb1c2c4d8",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-17022",
+    "issue_url": "https://github.com/sympy/sympy/issues/17006",
+    "pass_to_pass": 8,
+    "pr_url": "https://github.com/sympy/sympy/pull/17022",
+    "repo": "sympy/sympy",
+    "title": "Lambdify misinterprets some matrix expressions"
+  },
+  {
+    "base_commit": "1d3327b8e90a186df6972991963a5ae87053259d",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-17139",
+    "issue_url": "https://github.com/sympy/sympy/issues/17137",
+    "pass_to_pass": 67,
+    "pr_url": "https://github.com/sympy/sympy/pull/17139",
+    "repo": "sympy/sympy",
+    "title": "simplify(cos(x)**I): Invalid comparison of complex I (fu.py)"
+  },
+  {
+    "base_commit": "58e78209c8577b9890e957b624466e5beed7eb08",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-17630",
+    "issue_url": "https://github.com/sympy/sympy/issues/17624",
+    "pass_to_pass": 19,
+    "pr_url": "https://github.com/sympy/sympy/pull/17630",
+    "repo": "sympy/sympy",
+    "title": "Exception when multiplying BlockMatrix containing ZeroMatrix blocks"
+  },
+  {
+    "base_commit": "f5e965947af2410ded92cfad987aaf45262ea434",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-17655",
+    "issue_url": "https://github.com/sympy/sympy/issues/17116",
+    "pass_to_pass": 9,
+    "pr_url": "https://github.com/sympy/sympy/pull/17655",
+    "repo": "sympy/sympy",
+    "title": "Unexpected exception when multiplying geometry.Point and number"
+  },
+  {
+    "base_commit": "62000f37b8821573ba00280524ffb4ac4a380875",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-18057",
+    "issue_url": "https://github.com/sympy/sympy/issues/18056",
+    "pass_to_pass": 98,
+    "pr_url": "https://github.com/sympy/sympy/pull/18057",
+    "repo": "sympy/sympy",
+    "title": "Sympy incorrectly attempts to eval reprs in its __eq__ method"
+  },
+  {
+    "base_commit": "9da013ad0ddc3cd96fe505f2e47c63e372040916",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-18087",
+    "issue_url": "https://github.com/sympy/sympy/issues/18059",
+    "pass_to_pass": 35,
+    "pr_url": "https://github.com/sympy/sympy/pull/18087",
+    "repo": "sympy/sympy",
+    "title": "Simplify of simple trig expression fails"
+  },
+  {
+    "base_commit": "1923822ddf8265199dbd9ef9ce09641d3fd042b9",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-18189",
+    "issue_url": "https://github.com/sympy/sympy/issues/18186",
+    "pass_to_pass": 41,
+    "pr_url": "https://github.com/sympy/sympy/pull/18189",
+    "repo": "sympy/sympy",
+    "title": "diophantine: incomplete results depending on syms order with permute=True"
+  },
+  {
+    "base_commit": "ba80d1e493f21431b4bf729b3e0452cd47eb9566",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-18199",
+    "issue_url": "https://github.com/sympy/sympy/issues/18212",
+    "pass_to_pass": 113,
+    "pr_url": "https://github.com/sympy/sympy/pull/18199",
+    "repo": "sympy/sympy",
+    "title": "nthroot_mod function misses one root of x = 0 mod p."
+  },
+  {
+    "base_commit": "74227f900b05009d4eed62e34a166228788a32ca",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-18532",
+    "issue_url": "https://github.com/sympy/sympy/issues/10152",
+    "pass_to_pass": 28,
+    "pr_url": "https://github.com/sympy/sympy/pull/18532",
+    "repo": "sympy/sympy",
+    "title": "expr.atoms() should return objects with no args instead of subclasses of Atom"
+  },
+  {
+    "base_commit": "b17ef6effe278d5b861d65896cc53442a6370d8f",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-18621",
+    "issue_url": "https://github.com/sympy/sympy/issues/18618",
+    "pass_to_pass": 15,
+    "pr_url": "https://github.com/sympy/sympy/pull/18621",
+    "repo": "sympy/sympy",
+    "title": "BlockDiagMatrix with one element cannot be converted to regular Matrix"
+  },
+  {
+    "base_commit": "3dff1b98a78f28c953ae2140b69356b8391e399c",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-18698",
+    "issue_url": "https://github.com/sympy/sympy/issues/8695",
+    "pass_to_pass": 147,
+    "pr_url": "https://github.com/sympy/sympy/pull/18698",
+    "repo": "sympy/sympy",
+    "title": "sqf and sqf_list output is not consistant"
+  },
+  {
+    "base_commit": "516fa83e69caf1e68306cfc912a13f36c434d51c",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-18835",
+    "issue_url": "https://github.com/sympy/sympy/issues/18832",
+    "pass_to_pass": 41,
+    "pr_url": "https://github.com/sympy/sympy/pull/18835",
+    "repo": "sympy/sympy",
+    "title": "uniq modifies list argument"
+  },
+  {
+    "base_commit": "f9e030b57623bebdc2efa7f297c1b5ede08fcebf",
+    "fail_to_pass": 3,
+    "instance_id": "sympy__sympy-19007",
+    "issue_url": "https://github.com/sympy/sympy/issues/18996",
+    "pass_to_pass": 26,
+    "pr_url": "https://github.com/sympy/sympy/pull/19007",
+    "repo": "sympy/sympy",
+    "title": "Wrong matrix element fetched from BlockMatrix"
+  },
+  {
+    "base_commit": "e0ef1da13e2ab2a77866c05246f73c871ca9388c",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-19254",
+    "issue_url": "https://github.com/sympy/sympy/issues/19253",
+    "pass_to_pass": 18,
+    "pr_url": "https://github.com/sympy/sympy/pull/19254",
+    "repo": "sympy/sympy",
+    "title": "sympy.polys.factortools.dmp_zz_mignotte_bound improvement"
+  },
+  {
+    "base_commit": "25fbcce5b1a4c7e3956e6062930f4a44ce95a632",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-19487",
+    "issue_url": null,
+    "pass_to_pass": 90,
+    "pr_url": "https://github.com/sympy/sympy/pull/19487",
+    "repo": "sympy/sympy",
+    "title": "Rewrite sign as abs"
+  },
+  {
+    "base_commit": "d57aaf064041fe52c0fa357639b069100f8b28e1",
+    "fail_to_pass": 4,
+    "instance_id": "sympy__sympy-20049",
+    "issue_url": "https://github.com/sympy/sympy/issues/17761",
+    "pass_to_pass": 9,
+    "pr_url": "https://github.com/sympy/sympy/pull/20049",
+    "repo": "sympy/sympy",
+    "title": "Point.vel() should calculate the velocity if possible"
+  },
+  {
+    "base_commit": "bdb49c4abfb35554a3c8ce761696ffff3bb837fe",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-20154",
+    "issue_url": "https://github.com/sympy/sympy/issues/20152",
+    "pass_to_pass": 40,
+    "pr_url": "https://github.com/sympy/sympy/pull/20154",
+    "repo": "sympy/sympy",
+    "title": "partitions() reusing the output dictionaries"
+  },
+  {
+    "base_commit": "a106f4782a9dbe7f8fd16030f15401d977e03ae9",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-20212",
+    "issue_url": "https://github.com/sympy/sympy/issues/19572",
+    "pass_to_pass": 32,
+    "pr_url": "https://github.com/sympy/sympy/pull/20212",
+    "repo": "sympy/sympy",
+    "title": "0**-oo produces 0, the documentation says it should produce zoo"
+  },
+  {
+    "base_commit": "ab864967e71c950a15771bb6c3723636026ba876",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-20322",
+    "issue_url": "https://github.com/sympy/sympy/issues/20161",
+    "pass_to_pass": 89,
+    "pr_url": "https://github.com/sympy/sympy/pull/20322",
+    "repo": "sympy/sympy",
+    "title": "Inconsistent behavior for sympify/simplify with ceiling"
+  },
+  {
+    "base_commit": "1abbc0ac3e552cb184317194e5d5c5b9dd8fb640",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-20442",
+    "issue_url": "https://github.com/sympy/sympy/issues/18368",
+    "pass_to_pass": 24,
+    "pr_url": "https://github.com/sympy/sympy/pull/20442",
+    "repo": "sympy/sympy",
+    "title": "convert_to seems to combine orthogonal units"
+  },
+  {
+    "base_commit": "cffd4e0f86fefd4802349a9f9b19ed70934ea354",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-20590",
+    "issue_url": null,
+    "pass_to_pass": 21,
+    "pr_url": "https://github.com/sympy/sympy/pull/20590",
+    "repo": "sympy/sympy",
+    "title": "Symbol instances have __dict__ since 1.7?"
+  },
+  {
+    "base_commit": "eb926a1d0c1158bf43f01eaf673dc84416b5ebb1",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-20639",
+    "issue_url": "https://github.com/sympy/sympy/issues/17616",
+    "pass_to_pass": 139,
+    "pr_url": "https://github.com/sympy/sympy/pull/20639",
+    "repo": "sympy/sympy",
+    "title": "inaccurate rendering of pi**(1/E)"
+  },
+  {
+    "base_commit": "748ce73479ee2cd5c861431091001cc18943c735",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-21055",
+    "issue_url": "https://github.com/sympy/sympy/issues/21054",
+    "pass_to_pass": 13,
+    "pr_url": "https://github.com/sympy/sympy/pull/21055",
+    "repo": "sympy/sympy",
+    "title": "`refine()` does not understand how to simplify complex arguments"
+  },
+  {
+    "base_commit": "aa22709cb7df2d7503803d4b2c0baa7aa21440b6",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-21171",
+    "issue_url": "https://github.com/sympy/sympy/issues/21127",
+    "pass_to_pass": 152,
+    "pr_url": "https://github.com/sympy/sympy/pull/21171",
+    "repo": "sympy/sympy",
+    "title": "_print_SingularityFunction() got an unexpected keyword argument 'exp'"
+  },
+  {
+    "base_commit": "624217179aaf8d094e6ff75b7493ad1ee47599b0",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-21379",
+    "issue_url": "https://github.com/sympy/sympy/issues/21373",
+    "pass_to_pass": 91,
+    "pr_url": "https://github.com/sympy/sympy/pull/21379",
+    "repo": "sympy/sympy",
+    "title": "Unexpected `PolynomialError` when using simple `subs()` for particular expressions"
+  },
+  {
+    "base_commit": "b4777fdcef467b7132c055f8ac2c9a5059e6a145",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-21612",
+    "issue_url": "https://github.com/sympy/sympy/issues/21537",
+    "pass_to_pass": 98,
+    "pr_url": "https://github.com/sympy/sympy/pull/21612",
+    "repo": "sympy/sympy",
+    "title": "Latex parsing of fractions yields wrong expression due to missing brackets"
+  },
+  {
+    "base_commit": "b4777fdcef467b7132c055f8ac2c9a5059e6a145",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-21614",
+    "issue_url": "https://github.com/sympy/sympy/issues/21604",
+    "pass_to_pass": 6,
+    "pr_url": "https://github.com/sympy/sympy/pull/21614",
+    "repo": "sympy/sympy",
+    "title": "Wrong Derivative kind attribute"
+  },
+  {
+    "base_commit": "126f80578140e752ad5135aac77b8ff887eede3e",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-21627",
+    "issue_url": "https://github.com/sympy/sympy/issues/21625",
+    "pass_to_pass": 26,
+    "pr_url": "https://github.com/sympy/sympy/pull/21627",
+    "repo": "sympy/sympy",
+    "title": "Bug: maximum recusion depth error when checking is_zero of cosh expression"
+  },
+  {
+    "base_commit": "d9b18c518d64d0ebe8e35a98c2fb519938b9b151",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-21847",
+    "issue_url": "https://github.com/sympy/sympy/issues/21845",
+    "pass_to_pass": 9,
+    "pr_url": "https://github.com/sympy/sympy/pull/21847",
+    "repo": "sympy/sympy",
+    "title": "itermonomials returns incorrect monomials when using min_degrees argument"
+  },
+  {
+    "base_commit": "2c83657ff1c62fc2761b639469fdac7f7561a72a",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-22005",
+    "issue_url": "https://github.com/sympy/sympy/issues/21999",
+    "pass_to_pass": 2,
+    "pr_url": "https://github.com/sympy/sympy/pull/22005",
+    "repo": "sympy/sympy",
+    "title": "detection of infinite solution request"
+  },
+  {
+    "base_commit": "3ff4717b6aef6086e78f01cdfa06f64ae23aed7e",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-22714",
+    "issue_url": "https://github.com/sympy/sympy/issues/22684",
+    "pass_to_pass": 11,
+    "pr_url": "https://github.com/sympy/sympy/pull/22714",
+    "repo": "sympy/sympy",
+    "title": "simpify gives `Imaginary coordinates are not permitted.` with evaluate(False)"
+  },
+  {
+    "base_commit": "d822fcba181155b85ff2b29fe525adbafb22b448",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-22840",
+    "issue_url": "https://github.com/sympy/sympy/issues/11991",
+    "pass_to_pass": 95,
+    "pr_url": "https://github.com/sympy/sympy/pull/22840",
+    "repo": "sympy/sympy",
+    "title": "cse() has strange behaviour for MatrixSymbol indexing"
+  },
+  {
+    "base_commit": "c5cef2499d6eed024b0db5c792d6ec7c53baa470",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-23117",
+    "issue_url": "https://github.com/sympy/sympy/issues/17851",
+    "pass_to_pass": 3,
+    "pr_url": "https://github.com/sympy/sympy/pull/23117",
+    "repo": "sympy/sympy",
+    "title": "sympy.Array([]) fails, while sympy.Matrix([]) works"
+  },
+  {
+    "base_commit": "fa9b4b140ec0eaf75a62c1111131626ef0f6f524",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-23191",
+    "issue_url": "https://github.com/sympy/sympy/issues/23058",
+    "pass_to_pass": 3,
+    "pr_url": "https://github.com/sympy/sympy/pull/23191",
+    "repo": "sympy/sympy",
+    "title": "display bug while using pretty_print with sympy.vector object in the terminal"
+  },
+  {
+    "base_commit": "fdc707f73a65a429935c01532cd3970d3355eab6",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-23262",
+    "issue_url": "https://github.com/sympy/sympy/issues/23224",
+    "pass_to_pass": 61,
+    "pr_url": "https://github.com/sympy/sympy/pull/23262",
+    "repo": "sympy/sympy",
+    "title": "Python code printer not respecting tuple with one element"
+  },
+  {
+    "base_commit": "514579c655bf22e2af14f0743376ae1d7befe345",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-24066",
+    "issue_url": "https://github.com/sympy/sympy/issues/24062",
+    "pass_to_pass": 30,
+    "pr_url": "https://github.com/sympy/sympy/pull/24066",
+    "repo": "sympy/sympy",
+    "title": "SI._collect_factor_and_dimension() cannot properly detect that exponent is dimensionless"
+  },
+  {
+    "base_commit": "58598660a3f6ab3d918781c4988c2e4b2bdd9297",
+    "fail_to_pass": 2,
+    "instance_id": "sympy__sympy-24102",
+    "issue_url": "https://github.com/sympy/sympy/issues/24055",
+    "pass_to_pass": 0,
+    "pr_url": "https://github.com/sympy/sympy/pull/24102",
+    "repo": "sympy/sympy",
+    "title": "Cannot parse Greek characters (and possibly others) in parse_mathematica"
+  },
+  {
+    "base_commit": "b9af885473ad7e34b5b0826cb424dd26d8934670",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-24152",
+    "issue_url": "https://github.com/sympy/sympy/issues/24142",
+    "pass_to_pass": 6,
+    "pr_url": "https://github.com/sympy/sympy/pull/24152",
+    "repo": "sympy/sympy",
+    "title": "Bug in expand of TensorProduct + Workaround + Fix"
+  },
+  {
+    "base_commit": "e8c22f6eac7314be8d92590bfff92ced79ee03e2",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-24213",
+    "issue_url": "https://github.com/sympy/sympy/issues/24211",
+    "pass_to_pass": 31,
+    "pr_url": "https://github.com/sympy/sympy/pull/24213",
+    "repo": "sympy/sympy",
+    "title": "collect_factor_and_dimension does not detect equivalent dimensions in addition"
+  },
+  {
+    "base_commit": "d3b4158dea271485e3daa11bf82e69b8dab348ce",
+    "fail_to_pass": 1,
+    "instance_id": "sympy__sympy-24909",
+    "issue_url": "https://github.com/sympy/sympy/issues/24832",
+    "pass_to_pass": 2,
+    "pr_url": "https://github.com/sympy/sympy/pull/24909",
+    "repo": "sympy/sympy",
+    "title": "Bug with milli prefix"
+  }
+]

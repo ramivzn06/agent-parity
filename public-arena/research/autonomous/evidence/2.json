@@ -1,0 +1,162 @@
+{
+  "mode": "A",
+  "model": {
+    "name": "qwen2.5-coder-3b-instruct",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF/resolve/f74adce6aa16316c625447af059dbebe4983757c/qwen2.5-coder-3b-instruct-q4_k_m.gguf",
+    "sha256": "724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7"
+  },
+  "settings": {
+    "model": "Qwen",
+    "temperature": 0.75,
+    "seed": 42,
+    "max_tokens": 128
+  },
+  "usage": [
+    170,
+    184,
+    446,
+    462,
+    897,
+    907,
+    1154,
+    1147,
+    1213,
+    1199
+  ],
+  "durationMs": 7359,
+  "report": {
+    "commit": "ead41a3a348ad62b173999731031415c50ac8f74",
+    "ticket": "Callbacks leak into CSS class names. Ignore function values in arguments and nested arrays, without invoking or stringifying them. Preserve strings, numbers, array flattening and truthy object keys.",
+    "rules": "Read both files. Fix one guard in src/index.js and add a regression case in test/index.js. Run TEST before SUBMIT. Use only one command per turn.",
+    "actions": [
+      {
+        "action": "EDIT src/index.js:11 | } else if (typeof mix === 'object' && mix) {",
+        "result": "Rejected"
+      },
+      {
+        "action": "READ src/index.js",
+        "result": "1 function toVal(mix) {\n2 \tvar k, y, str='';\n3 \tif (mix) {\n4 \t\tif (typeof mix === 'object') {\n5 \t\t\tfor (k in mix) {\n6 \t\t\t\tif (mix[k] && (y = toVal(!!mix.push ? mix[k] : k))) {\n7 \t\t\t\t\tstr && (str += ' ');\n8 \t\t\t\t\tstr += y;\n9 \t\t\t\t}\n10 \t\t\t}\n11 \t\t} else if (typeof mix !== 'boolean') {\n12 \t\t\tstr && (str += ' ');\n13 \t\t\tstr += mix;\n14 \t\t}\n15 \t}\n16 \treturn str;\n17 }\n18 \n19 export default function () {\n20 \tvar i=0, x, str='';\n21 \twhile (i < arguments.length) {\n22 \t\tif (x = toVal(arguments[i++])) {\n23 \t\t\tstr && (str += ' ');\n24 \t\t\tstr += x\n25 \t\t}\n26 \t}\n27 \treturn str;\n28 }\n29 "
+      },
+      {
+        "action": "EDIT src/index.js:11 | } else if (typeof mix !== 'boolean' && !mix) {",
+        "result": "Rejected"
+      },
+      {
+        "action": "READ test/index.js",
+        "result": "1 const test = require('tape');\n2 const fn = require('../dist/clsx');\n3 \n4 test('clsx', t => {\n5 \tt.is(typeof fn, 'function', 'exports a function');\n6 \tt.is(typeof fn(), 'string', '~> returns string output');\n7 \tt.end();\n8 });\n9 \n10 test('strings', t => {\n11 \tt.is(fn(''), '');\n12 \tt.is(fn('foo'), 'foo');\n13 \tt.is(fn(true && 'foo'), 'foo');\n14 \tt.is(fn(false && 'foo'), '');\n15 \tt.end();\n16 });\n17 \n18 test('strings (variadic)', t => {\n19 \tt.is(fn(''), '');\n20 \tt.is(fn('foo'), 'foo');\n21 \tt.is(fn(true && 'foo'), 'foo');\n22 \tt.is(fn(false && 'foo'), '');\n23 \tt.end();\n24 });\n25 \n26 test('objects', t => {\n27 \tt.is(fn({}), '');\n28 \tt.is(fn({ foo:true }), 'foo');\n29 \tt.is(fn({ foo:true, bar:false }), 'foo');\n30 \tt.is(fn({ foo:'hiya', bar:1 }), 'foo bar');\n31 \tt.is(fn({ foo:1, bar:0, baz:1 }), 'foo baz');\n32 \tt.is(fn({ '-foo':1, '--bar':1 }), '-foo --bar');\n33 \tt.end();\n34 });\n35 \n36 test('objects (variadic)', t => {\n37 \tt.is(fn({}, {}), '');\n38 \tt.is(fn({ foo:1 }, { bar:2 }), 'foo bar');\n39 \tt"
+      },
+      {
+        "action": "EDIT src/index.js:11 | } else if (typeof mix === 'object' && mix) {",
+        "result": "Guard changed"
+      },
+      {
+        "action": "READ src/index.js",
+        "result": "1 function toVal(mix) {\n2 \tvar k, y, str='';\n3 \tif (mix) {\n4 \t\tif (typeof mix === 'object') {\n5 \t\t\tfor (k in mix) {\n6 \t\t\t\tif (mix[k] && (y = toVal(!!mix.push ? mix[k] : k))) {\n7 \t\t\t\t\tstr && (str += ' ');\n8 \t\t\t\t\tstr += y;\n9 \t\t\t\t}\n10 \t\t\t}\n11 \t\t} else if (typeof mix === 'object' && mix) {\n12 \t\t\tstr && (str += ' ');\n13 \t\t\tstr += mix;\n14 \t\t}\n15 \t}\n16 \treturn str;\n17 }\n18 \n19 export default function () {\n20 \tvar i=0, x, str='';\n21 \twhile (i < arguments.length) {\n22 \t\tif (x = toVal(arguments[i++])) {\n23 \t\t\tstr && (str += ' ');\n24 \t\t\tstr += x\n25 \t\t}\n26 \t}\n27 \treturn str;\n28 }\n29 "
+      },
+      {
+        "action": "CASE nested input classbar",
+        "result": "Case added"
+      },
+      {
+        "action": "TEST",
+        "result": "Public tests failed or missing regression case"
+      },
+      {
+        "action": "EDIT src/index.js:11 | } else if (typeof mix === 'object' && mix) {",
+        "result": "Guard changed"
+      },
+      {
+        "action": "TEST",
+        "result": "Public tests failed or missing regression case"
+      }
+    ],
+    "after": {
+      "acceptance": {
+        "passed": 3,
+        "total": 12,
+        "failed": [
+          "leading-arrow",
+          "trailing-builtin",
+          "between-classes",
+          "deep-mixed-list",
+          "bound-function",
+          "async-function",
+          "generator-function",
+          "class-constructor",
+          "conditional-and-positional"
+        ]
+      },
+      "regression": {
+        "passed": 2,
+        "total": 16,
+        "failed": [
+          "booleans",
+          "signed-numbers",
+          "numeric-string",
+          "literal-function-text",
+          "repeated-classes",
+          "preserve-whitespace",
+          "conditional-keys",
+          "function-as-flag",
+          "truthy-object-flags",
+          "call-key",
+          "mixed-nesting",
+          "sparse-array",
+          "empty-collections",
+          "immutable-input"
+        ]
+      },
+      "upstream": {
+        "passed": 12,
+        "total": 47,
+        "failed": [
+          "strings #4",
+          "strings #5",
+          "strings (variadic) #8",
+          "strings (variadic) #9",
+          "objects #12",
+          "objects #13",
+          "objects #14",
+          "objects #15",
+          "objects #16",
+          "objects (variadic) #18",
+          "objects (variadic) #19",
+          "objects (variadic) #20",
+          "arrays #22",
+          "arrays #23",
+          "arrays #24",
+          "arrays (nested) #26",
+          "arrays (nested) #27",
+          "arrays (nested) #28",
+          "arrays (variadic) #30",
+          "arrays (variadic) #31",
+          "(compat) keeps object keys with truthy values #32",
+          "(compat) joins arrays of class names and ignore falsy values #33",
+          "(compat) supports heterogenous arguments #34",
+          "(compat) should be trimmed #35",
+          "(compat) supports an array of class names #37",
+          "(compat) joins array arguments with string arguments #38",
+          "(compat) joins array arguments with string arguments #39",
+          "(compat) handles multiple array arguments #40",
+          "(compat) handles arrays that include falsy and true values #41",
+          "(compat) handles arrays that include arrays #42",
+          "(compat) handles arrays that include objects #43",
+          "(compat) handles deep array recursion #44",
+          "(compat) handles arrays that are empty #45",
+          "(compat) handles nested arrays that have empty nested arrays #46",
+          "(compat) handles all types of truthy and falsy property values as expected #47"
+        ]
+      }
+    },
+    "validCase": false,
+    "regressions": 49,
+    "submitted": false,
+    "tested": true,
+    "files": [
+      "src/index.js",
+      "test/index.js"
+    ],
+    "status": "failed",
+    "diff": "--- a/src/index.js\n+++ b/src/index.js\n@@ -9,5 +9,5 @@\n \t\t\t\t}\n \t\t\t}\n-\t\t} else if (typeof mix !== 'boolean') {\n+\t\t} else if (typeof mix === 'object' && mix) {\n \t\t\tstr && (str += ' ');\n \t\t\tstr += mix;\n--- a/test/index.js\n+++ b/test/index.js\n@@ -63,3 +63,8 @@\n \tt.is(fn(['foo'], null, ['baz', ''], true, '', []), 'foo baz');\n \tt.end();\n });\n+\n+test('ignore callback', t => {\n+\tt.is(fn('input', [[() => 1]]), 'classbar');\n+\tt.end();\n+});\n"
+  }
+}

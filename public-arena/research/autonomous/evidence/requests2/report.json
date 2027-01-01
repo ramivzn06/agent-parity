@@ -1,0 +1,28 @@
+{
+  "instance_id": "psf__requests-2317",
+  "base_commit": "091991be0da19de9108dbe5e3752917fea3d7fdc",
+  "model": "Qwen",
+  "actions": [
+    {
+      "action": "{\n  \"read\": \"requests/sessions.py\"\n}",
+      "result": "# -*- coding: utf-8 -*-\n\n\"\"\"\nrequests.session\n~~~~~~~~~~~~~~~~\n\nThis module provides a Session objec"
+    },
+    {
+      "action": "{\n  \"edit\": \"requests/sessions.py\",\n  \"old\": \"method = builtin_str(method)\",\n  \"new\": \"method = str(method)\"\n}",
+      "result": "Edited requests/sessions.py"
+    },
+    {
+      "action": "{\n  \"submit\": true\n}",
+      "result": "submitted"
+    }
+  ],
+  "costUsd": null,
+  "status": "ungraded",
+  "submitted": true,
+  "durationMs": 5188,
+  "tokens": 3345,
+  "files": [
+    "requests/sessions.py"
+  ],
+  "patchSha256": "32c0f0a17644c879f0b2156077b2aa655a29483d2d42f20d069acf7028d2ecf3"
+}

@@ -4,6 +4,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Add Autonomous Arena with multi-file trials, 300 indexed SWE-bench Lite tasks, a local Python agent and optional Docker grading.
 - Add a guided clsx maintenance task with six replayable local model trials and independent regression checks.
 - Add Dev1000, Real Repo Arena, local instruction experiments, a loopback API, a typed SDK and five optional hosted adapters.
 

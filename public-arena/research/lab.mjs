@@ -49,6 +49,8 @@ function home() {
   const result = models.map((m) => score(tasks, m.answers));
   return (
     "<h1>Dev1000</h1><p>" +
+    link("./autonomous/?lang=" + lang, "Autonomous Arena") +
+    " · " +
     link("./work/?lang=" + lang, t("Voir Qwen corriger un bug de clsx", "Watch Qwen fix a clsx bug")) +
     "</p><p>" +
     t(
@@ -149,6 +151,8 @@ function repos() {
   const m = repo.models[0];
   return (
     "<h1>Real Repo Arena</h1><p>" +
+    link("./autonomous/?lang=" + lang, "Autonomous Arena") +
+    " · " +
     link("./work/?lang=" + lang, t("Voir Qwen corriger un bug de clsx", "Watch Qwen fix a clsx bug")) +
     "</p><p>" +
     t(

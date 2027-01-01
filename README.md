@@ -15,6 +15,8 @@ A developer writes “See AGENTS.md” in CLAUDE.md. Codex sees the team's rules
 
 [**Open Studio**](https://ramivzn06.github.io/agent-parity/studio/?lang=en) · [Full tutorial](https://ramivzn06.github.io/agent-parity/studio/tutorial-en.html) · [Public Arena](https://ramivzn06.github.io/agent-parity/?lang=en) · [Evaluation protocol](docs/arena.md) · [Open policy standard](docs/standard.md)
 
+[**Autonomous Arena · Explore multi-file trials and 300 public tickets**](https://ramivzn06.github.io/agent-parity/research/autonomous/?lang=en)
+
 [**See Qwen fix a real clsx bug, run tests and submit a patch**](https://ramivzn06.github.io/agent-parity/research/work/?lang=en) · [Replay offline](public-arena/research/work/)
 
 [**Explore Dev1000, historical fixes, AGENTS.md experiments and the local API**](https://ramivzn06.github.io/agent-parity/research/?lang=en) · [SDK](public-arena/research/README.md)
