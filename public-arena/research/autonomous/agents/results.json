@@ -1,0 +1,54 @@
+[
+  {
+    "agent": "Codex",
+    "version": "codex-cli 0.180.0-alpha.5.1",
+    "model": "Qwen 3B",
+    "status": "failed",
+    "reason": "tests_failed",
+    "acceptance": 3,
+    "regressions": 49,
+    "edited": true,
+    "durationMs": 6709,
+    "costUsd": null,
+    "proof": "reports/codex.json"
+  },
+  {
+    "agent": "Claude Code",
+    "version": "2.1.322 (Claude Code)",
+    "model": "Qwen 3B",
+    "status": "failed",
+    "reason": "tests_failed",
+    "acceptance": 3,
+    "regressions": 49,
+    "edited": true,
+    "durationMs": 9301,
+    "costUsd": null,
+    "proof": "reports/claude.json"
+  },
+  {
+    "agent": "OpenCode",
+    "version": "1.19.6",
+    "model": "Qwen 3B",
+    "status": "failed",
+    "reason": "tests_failed",
+    "acceptance": 3,
+    "regressions": 49,
+    "edited": true,
+    "durationMs": 3642,
+    "costUsd": null,
+    "proof": "reports/opencode.json"
+  },
+  {
+    "agent": "Gemini CLI",
+    "version": "0.74.1",
+    "model": "Qwen 3B",
+    "status": "failed",
+    "reason": "tests_failed",
+    "acceptance": 3,
+    "regressions": 49,
+    "edited": true,
+    "durationMs": 14891,
+    "costUsd": null,
+    "proof": "reports/gemini.json"
+  }
+]

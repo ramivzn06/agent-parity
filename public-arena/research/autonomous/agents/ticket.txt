@@ -1,0 +1,33 @@
+ParityTicket · lukeed/clsx
+Callbacks leak into CSS class names. Ignore function values in arguments and nested arrays, without invoking or stringifying them. Preserve strings, numbers, array flattening and truthy object keys.
+Source src/index.js:
+1 function toVal(mix) {
+2 	var k, y, str='';
+3 	if (mix) {
+4 		if (typeof mix === 'object') {
+5 			for (k in mix) {
+6 				if (mix[k] && (y = toVal(!!mix.push ? mix[k] : k))) {
+7 					str && (str += ' ');
+8 					str += y;
+9 				}
+10 			}
+11 		} else if (typeof mix !== 'boolean') {
+12 			str && (str += ' ');
+13 			str += mix;
+14 		}
+15 	}
+16 	return str;
+17 }
+18 
+19 export default function () {
+20 	var i=0, x, str='';
+21 	while (i < arguments.length) {
+22 		if (x = toVal(arguments[i++])) {
+23 			str && (str += ' ');
+24 			str += x
+25 		}
+26 	}
+27 	return str;
+28 }
+29 
+Return ONLY one replacement line in the exact format EDIT src/index.js:N | replacement line. Replace N with 3, 4 or 11. Keep the if or } else if prefix and opening brace. Use only mix, !mix, typeof mix comparisons with quoted JS types, && or ||. No grouping, no tools, no prose. The evaluator applies and tests your patch.

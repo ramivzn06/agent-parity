@@ -43,3 +43,9 @@ class SandboxTests(unittest.TestCase):
             verdict(report, ticket)
         suites["PASS_TO_PASS"]["success"].append("b")
         self.assertEqual(verdict(report, ticket), "passed")
+
+    def test_exact_tree_before_application(self):
+        script = command("example", "sha256:example")[-1]
+        self.assertIn('git checkout --detach "$commit"', script)
+        self.assertLess(script.index("git write-tree"), script.index("git apply"))
+        self.assertNotIn("git apply", command("example", "sha256:example", True)[-1])
