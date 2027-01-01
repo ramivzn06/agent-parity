@@ -7,13 +7,15 @@
 
 # agent-parity
 
+**English** · [Français](README.fr.md)
+
 **Test your AI instructions like code.**
 
 A developer writes “See AGENTS.md” in CLAUDE.md. Codex sees the team's rules. Claude Code misses the import. Find the gap, preview the fix and turn it into a regression test.
 
-[**Open Studio**](https://ramivzn06.github.io/agent-parity/studio/) · [Tutoriel complet en français](https://ramivzn06.github.io/agent-parity/studio/tutorial.html) · [Public Arena](https://ramivzn06.github.io/agent-parity/) · [Evaluation protocol](docs/arena.md) · [Open policy standard](docs/standard.md)
+[**Open Studio**](https://ramivzn06.github.io/agent-parity/studio/?lang=en) · [Full tutorial](https://ramivzn06.github.io/agent-parity/studio/tutorial-en.html) · [Public Arena](https://ramivzn06.github.io/agent-parity/?lang=en) · [Evaluation protocol](docs/arena.md) · [Open policy standard](docs/standard.md)
 
-[![Studio showing the missing import, a sample fix and coverage across seven agents](docs/brand/studio-online.png)](https://ramivzn06.github.io/agent-parity/studio/)
+[![Studio showing the missing import, a sample fix and coverage across seven agents](docs/brand/studio-online.png)](https://ramivzn06.github.io/agent-parity/studio/?lang=en)
 
 ### Try it in your browser
 
