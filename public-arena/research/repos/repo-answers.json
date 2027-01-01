@@ -1,0 +1,21 @@
+{
+  "name": "Qwen2.5-Coder-0.5B-Instruct",
+  "sha256": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "settings": {
+    "model": "Qwen",
+    "seed": 42,
+    "temperature": 0,
+    "max_tokens": 8
+  },
+  "backend": "b12110-cd959bae9",
+  "answers": [
+    {
+      "prompt": "Select the JavaScript line that meets the requirement. Answer with exactly one letter A or B.\nParse negative durations with multiple integer digits before the decimal point. Keep positive and integer inputs working.\n  if (str.length > 100) {\n    return;\n  }\n/* choose a line */\n    str\n  );\n  if (!match) {\nA: var match = /^((?:\\d+)?\\-?\\d?\\.?\\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(\nB: var match = /^((?:\\d+)?-?(?:\\d+)?\\.?\\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(",
+      "raw": "A"
+    },
+    {
+      "prompt": "Select the JavaScript line that meets the requirement. Answer with exactly one letter A or B.\nIgnore function values, including callbacks in nested class lists. Keep strings, numbers and conditional class keys.\n\t\t\t\t\tstr += y;\n\t\t\t\t}\n\t\t\t}\n/* choose a line */\n\t\t\tstr && (str += ' ');\n\t\t\tstr += mix;\n\t\t}\nA: } else if (typeof mix !== 'boolean' && !mix.call) {\nB: } else if (typeof mix !== 'boolean') {",
+      "raw": "A"
+    }
+  ]
+}

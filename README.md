@@ -15,6 +15,8 @@ A developer writes “See AGENTS.md” in CLAUDE.md. Codex sees the team's rules
 
 [**Open Studio**](https://ramivzn06.github.io/agent-parity/studio/?lang=en) · [Full tutorial](https://ramivzn06.github.io/agent-parity/studio/tutorial-en.html) · [Public Arena](https://ramivzn06.github.io/agent-parity/?lang=en) · [Evaluation protocol](docs/arena.md) · [Open policy standard](docs/standard.md)
 
+[**Explore Dev1000, historical fixes, AGENTS.md experiments and the local API**](https://ramivzn06.github.io/agent-parity/research/?lang=en) · [SDK](public-arena/research/README.md)
+
 [**Dev100 · Compare models on 100 JavaScript tasks**](https://ramivzn06.github.io/agent-parity/dev100/?lang=en) · Inspect three prompts per model and replay every answer. [Protocol and submissions](public-arena/dev100/README.md).
 
 [**Compare instruction styles**](https://ramivzn06.github.io/agent-parity/styles.html?lang=en) · Two local models, three styles and six tasks. Qwen2.5-Coder 1.5B solved all six on the first attempt with the direct prompt. Replay the evidence offline with `node public-arena/verify.mjs`.

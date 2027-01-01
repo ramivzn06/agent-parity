@@ -19,6 +19,13 @@ jobs:
       - run: npm ci
       - run: node public-arena/verify.mjs
       - run: node public-arena/dev100/verify.mjs
+      - name: Replay research datasets and test offline integrations
+        working-directory: public-arena/research
+        run: |
+          python3 dev1000/generate.py --check
+          node repos/verify.mjs
+          node verify.mjs
+          node --test sdk.test.mjs providers/client.test.mjs
       - run: node scripts/test-dev100.mjs
       - run: npm run lint
       - run: npm run format:check
