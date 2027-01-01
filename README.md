@@ -15,6 +15,8 @@ A developer writes “See AGENTS.md” in CLAUDE.md. Codex sees the team's rules
 
 [**Open Studio**](https://ramivzn06.github.io/agent-parity/studio/?lang=en) · [Full tutorial](https://ramivzn06.github.io/agent-parity/studio/tutorial-en.html) · [Public Arena](https://ramivzn06.github.io/agent-parity/?lang=en) · [Evaluation protocol](docs/arena.md) · [Open policy standard](docs/standard.md)
 
+[**Dev100 · Compare models on 100 JavaScript tasks**](https://ramivzn06.github.io/agent-parity/dev100/?lang=en) · Inspect three prompts per model and replay every answer. [Protocol and submissions](public-arena/dev100/README.md).
+
 [**Compare instruction styles**](https://ramivzn06.github.io/agent-parity/styles.html?lang=en) · Two local models, three styles and six tasks. Qwen2.5-Coder 1.5B solved all six on the first attempt with the direct prompt. Replay the evidence offline with `node public-arena/verify.mjs`.
 
 [![Studio showing the missing import, a sample fix and coverage across seven agents](docs/brand/studio-online.png)](https://ramivzn06.github.io/agent-parity/studio/?lang=en)
@@ -25,12 +27,12 @@ A developer writes “See AGENTS.md” in CLAUDE.md. Codex sees the team's rules
 2. Open **Experiments**, choose two repetitions and run the reference programs. Inspect a failed task and export the results as JSONL. These deterministic programs demonstrate the scoring method. They do not measure commercial models.
 3. For your own project, run `npx agent-parity --json --fail-on none > report.json` in the repository. Select **Open report** in Studio. The browser reads the report locally (up to 2 MiB). Keep reports out of version control. Experiments always use synthetic tasks.
 
-### Local Studio · [4.0.0-rc.4 preview](https://github.com/ramivzn06/agent-parity/releases/tag/v4.0.0-rc.4)
+### Local Studio · [4.0.0-rc.5 preview](https://github.com/ramivzn06/agent-parity/releases/tag/v4.0.0-rc.5)
 
 Use Node.js 20+ in a scratch project. The default npm release may lack the preview commands.
 
 ```bash
-npm install --save-dev --ignore-scripts https://github.com/ramivzn06/agent-parity/releases/download/v4.0.0-rc.4/agent-parity-4.0.0-rc.4.tgz
+npm install --save-dev --ignore-scripts https://github.com/ramivzn06/agent-parity/releases/download/v4.0.0-rc.5/agent-parity-4.0.0-rc.5.tgz
 npx agent-parity studio
 ```
 
@@ -86,7 +88,7 @@ Run `agent-parity observe claude` for startup events or `agent-parity probe code
 
 ### Catch an Arena regression even when the total stays flat
 
-**Source build only.** From a fresh checkout, run the deterministic reference programs twice. Expect exit code `0`. Omit the final `--json` for a terminal summary.
+From a fresh checkout, run the deterministic reference programs twice. Expect exit code `0`. Omit the final `--json` for a terminal summary.
 
 ```bash
 npm ci
@@ -94,6 +96,7 @@ npm run build
 node dist/cli.js arena --json > base.json
 node dist/cli.js arena --json > candidate.json
 node dist/cli.js history --compare base.json candidate.json --json
+node dist/cli.js history --reliability candidate.json --json
 ```
 
 To check a change, capture the baseline before the change and the candidate after it. Use only trusted adapters. Compare single-run JSON files from `arena --json`. The comparison counts successful trials that satisfy the configured policies for each agent and task.

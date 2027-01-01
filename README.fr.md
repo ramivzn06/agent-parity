@@ -15,6 +15,8 @@ Vous écrivez « See AGENTS.md » dans CLAUDE.md. Codex trouve les règles de l�
 
 [**Ouvrir Studio**](https://ramivzn06.github.io/agent-parity/studio/?lang=fr) · [Tutoriel complet](https://ramivzn06.github.io/agent-parity/studio/tutorial.html) · [Arena publique](https://ramivzn06.github.io/agent-parity/?lang=fr) · [Protocole d’évaluation](docs/arena.md) · [Norme ouverte des politiques d’évaluation](docs/standard.md)
 
+[**Dev100 · Comparer les modèles sur 100 tâches JavaScript**](https://ramivzn06.github.io/agent-parity/dev100/?lang=fr) · Examinez trois consignes par modèle et vérifiez chaque réponse. [Protocole et contributions](public-arena/dev100/README.md).
+
 [**Comparer les styles de consignes**](https://ramivzn06.github.io/agent-parity/styles.html?lang=fr) · Deux modèles locaux, trois styles et six tâches. Qwen2.5-Coder 1.5B a réussi les six tâches dès le premier essai avec la consigne directe. Vérifiez les réponses hors ligne avec `node public-arena/verify.mjs`.
 
 [![Studio affiche l’import manquant, sa correction et les instructions visibles pour sept agents](docs/brand/studio-online-fr.png)](https://ramivzn06.github.io/agent-parity/studio/?lang=fr)
@@ -25,12 +27,12 @@ Vous écrivez « See AGENTS.md » dans CLAUDE.md. Codex trouve les règles de l�
 2. Dans **Expériences**, choisissez deux répétitions et lancez les programmes de référence. Examinez un échec et exportez les résultats au format JSONL. Ces programmes déterministes illustrent le calcul du score. Ils n’évaluent aucun modèle commercial.
 3. Pour analyser votre projet, exécutez `npx agent-parity --json --fail-on none > report.json` dans votre dépôt. Ouvrez ensuite le rapport dans Studio. Le navigateur lit le fichier localement (2 Mio maximum). Ne versionnez pas ces rapports. Les expériences utilisent toujours des tâches synthétiques.
 
-### Studio en local · [Préversion 4.0.0-rc.4](https://github.com/ramivzn06/agent-parity/releases/tag/v4.0.0-rc.4)
+### Studio en local · [Préversion 4.0.0-rc.5](https://github.com/ramivzn06/agent-parity/releases/tag/v4.0.0-rc.5)
 
 Utilisez Node.js 20 ou plus récent dans un projet d’essai. Certaines commandes de la préversion peuvent manquer dans la version par défaut sur npm.
 
 ```bash
-npm install --save-dev --ignore-scripts https://github.com/ramivzn06/agent-parity/releases/download/v4.0.0-rc.4/agent-parity-4.0.0-rc.4.tgz
+npm install --save-dev --ignore-scripts https://github.com/ramivzn06/agent-parity/releases/download/v4.0.0-rc.5/agent-parity-4.0.0-rc.5.tgz
 npx agent-parity studio
 ```
 
@@ -86,7 +88,7 @@ Lancez `agent-parity observe claude` pour observer le démarrage ou `agent-parit
 
 ### Repérer une régression dans Arena malgré un score global stable
 
-**Disponible uniquement depuis les sources.** Dans un nouveau clone du dépôt, lancez deux fois les programmes de référence déterministes. La comparaison doit renvoyer le code `0`. Retirez le dernier `--json` pour lire le résumé dans le terminal.
+Dans un nouveau clone du dépôt, lancez deux fois les programmes de référence déterministes. La comparaison doit renvoyer le code `0`. Retirez le dernier `--json` pour lire le résumé dans le terminal.
 
 ```bash
 npm ci
@@ -94,6 +96,7 @@ npm run build
 node dist/cli.js arena --json > base.json
 node dist/cli.js arena --json > candidate.json
 node dist/cli.js history --compare base.json candidate.json --json
+node dist/cli.js history --reliability candidate.json --json
 ```
 
 Pour évaluer une modification, créez `base.json` avant le changement et `candidate.json` après. Utilisez uniquement des adaptateurs de confiance. Chaque fichier doit contenir le résultat d’une seule exécution de `arena --json`. Pour chaque agent et chaque tâche, la commande compte les essais réussis qui respectent les règles configurées.

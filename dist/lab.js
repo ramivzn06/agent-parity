@@ -148,13 +148,14 @@ export async function lab(argv) {
             port: { type: "string" },
             export: { type: "boolean" },
             compare: { type: "string" },
+            reliability: { type: "string", multiple: true },
         },
     });
     const flags = {
         arena: ["repeat", "adapter", "json", "standard"],
         standard: ["example"],
         session: ["json"],
-        history: ["json", "export", "compare"],
+        history: ["json", "export", "compare", "reliability"],
         optimize: ["local", "json"],
         studio: ["port", "local"],
     };
@@ -202,6 +203,14 @@ export async function lab(argv) {
         return run.ranking.some((r) => r.rate < threshold) ? 1 : 0;
     }
     if (cmd === "history") {
+        if (v.reliability !== undefined) {
+            if (v.export || v.compare !== undefined || v.reliability.length !== 1 || !v.reliability[0])
+                throw Error("Usage: agent-parity history --reliability run.json [--json]");
+            const { reliability, readRun, formatReliability } = await import("./arena-diff.js");
+            const result = reliability(readRun(v.reliability[0]));
+            print(result, formatReliability(result));
+            return 0;
+        }
         if (v.compare !== undefined) {
             if (v.export || !v.compare || !positionals[0])
                 throw Error("Usage: agent-parity history --compare base.json candidate.json [--json]");

@@ -255,6 +255,8 @@ Studio and experiments
   agent-parity arena --standard agent-parity.yaml
   agent-parity session [--json]        Record synthetic client evidence
   agent-parity history [--export]      Timeline or synthetic JSONL
+  agent-parity history --reliability run.json [--json]
+                                      Per-agent outcomes, compliance, edits and cost
   agent-parity history --compare base.json candidate.json [--json]
                                       Exit 1 on any agent/task regression
   agent-parity optimize [--local NAME=PORT] [--json]

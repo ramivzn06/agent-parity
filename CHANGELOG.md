@@ -2,7 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 4.0.0-rc.5
+
+- Evaluate JavaScript patch selection on 100 tasks with three prompts and ten separate calibration questions.
+- Replay public answers offline, exchange provider-neutral JSONL, and inspect Arena reliability by agent.
 
 - Compare three prompt styles on two local models and replay all 36 task outcomes offline.
 

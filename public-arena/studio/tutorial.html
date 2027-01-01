@@ -28,10 +28,10 @@ header{gap:12px;flex-wrap:wrap}header>a:last-child{font-size:14px}.langs{display
 <pre>npx agent-parity --json --fail-on none &gt; report.json</pre>
 <p>Dans <b>Vue d’ensemble → Ouvrir un rapport</b>, sélectionnez <code>report.json</code> (2 Mio maximum). Le fichier reste dans le navigateur. Il peut contenir des chemins privés. Gardez-le hors de Git. Inspectez les signalements, puis revenez à l’exemple. Les expériences continuent d’utiliser les tâches de démonstration.</p>
 <h2 id="local">04 · Créer un projet de test</h2>
-<p>Pour la suite, utilisez un dossier neuf et la préversion GitHub. Exécutez les blocs dans l’ordre avec Bash ou Zsh. La préversion utilisée ici affiche les messages du terminal en anglais. Vérifiez que la version affichée est <code>4.0.0-rc.4</code>.</p>
+<p>Pour la suite, utilisez un dossier neuf et la préversion GitHub. Exécutez les blocs dans l’ordre avec Bash ou Zsh. La préversion utilisée ici affiche les messages du terminal en anglais. Vérifiez que la version affichée est <code>4.0.0-rc.5</code>.</p>
 <pre>mkdir parity-lab &amp;&amp; cd parity-lab
 npm init -y
-npm install --save-dev --ignore-scripts https://github.com/ramivzn06/agent-parity/releases/download/v4.0.0-rc.4/agent-parity-4.0.0-rc.4.tgz
+npm install --save-dev --ignore-scripts https://github.com/ramivzn06/agent-parity/releases/download/v4.0.0-rc.5/agent-parity-4.0.0-rc.5.tgz
 npx agent-parity --version</pre>
 <p>Créez un fichier TypeScript et les deux fichiers de consignes.</p>
 <pre>node -e "const fs=require('node:fs');fs.mkdirSync('src');fs.writeFileSync('src/login.ts','export {}');fs.writeFileSync('AGENTS.md','Use pnpm.\nUse snake_case for variable names.\n');fs.writeFileSync('CLAUDE.md','See AGENTS.md\n')"
@@ -78,8 +78,11 @@ npx agent-parity history --export &gt; runs.jsonl</pre>
 npx agent-parity standard
 npx agent-parity arena --standard agent-parity.yaml</pre>
 <p>Un seuil non atteint peut entraîner un code 1 même si le calcul se termine normalement. Comparez toujours la même suite et le même nombre d’essais.</p>
-<p><code>npx agent-parity session</code> utilise les clients compatibles installés sur des projets synthétiques. Ces observations concernent uniquement les sessions de test. <b>Optimiser les règles</b> en ligne présente des formulations possibles. Pour mesurer leur effet avec votre propre serveur local, suivez le <a href="https://github.com/ramivzn06/agent-parity/blob/v4.0.0-rc.4/docs/optimize.md">guide d’évaluation</a>. Exécutez uniquement des adaptateurs de confiance.</p>
+<p><code>npx agent-parity session</code> utilise les clients compatibles installés sur des projets synthétiques. Ces observations concernent uniquement les sessions de test. <b>Optimiser les règles</b> en ligne présente des formulations possibles. Pour mesurer leur effet avec votre propre serveur local, suivez le <a href="https://github.com/ramivzn06/agent-parity/blob/v4.0.0-rc.5/docs/optimize.md">guide d’évaluation</a>. Exécutez uniquement des adaptateurs de confiance.</p>
 <p><a href="../styles.html?lang=fr">Comparer les styles de consignes</a> · Deux modèles locaux, trois styles et six tâches. Qwen2.5-Coder 1.5B a réussi les six tâches dès le premier essai avec la consigne directe. Vérifiez les réponses hors ligne avec <code>node public-arena/verify.mjs</code>.</p>
+<p><a href="https://ramivzn06.github.io/agent-parity/dev100/?lang=fr">Dev100 · Comparer les modèles sur 100 tâches JavaScript</a></p><p>Sélectionnez un modèle, puis filtrez les tâches dont le résultat change selon la consigne. Ouvrez une tâche pour lire les trois réponses. Pour examiner les coûts et les modifications hors périmètre d’une exécution locale, utilisez les commandes suivantes dans le dossier d’essai.</p>
+<pre>npx agent-parity arena --json &gt; run.json
+npx agent-parity history --reliability run.json</pre>
 <h2 id="help">Dépannage</h2>
 <details><summary>Studio refuse mon fichier</summary>Utilisez le JSON du scan, avec le schéma 1, jusqu’à 1 000 signalements et 32 agents. Les exports SARIF et JSONL ont une autre structure. Pour un gros dépôt, analysez un sous-projet et tenez compte du changement de racine.</details>
 <details><summary>La commande studio est inconnue</summary>Dans parity-lab, contrôlez la version avec <code>./node_modules/.bin/agent-parity --version</code>. Si nécessaire, reprenez l’installation de l’étape 04.</details>

@@ -15,4 +15,27 @@ export declare function compareRuns(base: unknown, candidate: unknown): {
     }[];
 };
 export declare function formatDiff(d: ReturnType<typeof compareRuns>): string;
+export declare function reliability(input: unknown): {
+    schemaVersion: number;
+    suite: string;
+    repetitions: number;
+    standard: import("./standard.js").Standard | null;
+    agents: {
+        agent: string;
+        total: number;
+        passed: number;
+        followed: number;
+        apiPreserved: number;
+        unrelated: number;
+        trialsWithUnrelatedEdits: number;
+        testsBeforeCompletion: {
+            yes: number;
+            no: number;
+            unknown: number;
+        };
+        costUsd: number | null;
+        reliable: number;
+    }[];
+};
+export declare function formatReliability(report: ReturnType<typeof reliability>): string;
 //# sourceMappingURL=arena-diff.d.ts.map

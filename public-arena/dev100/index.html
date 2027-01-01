@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Agent Parity Arena · Dev100</title>
+<style>
+*{box-sizing:border-box}
+:root{--line:#dce1e8;--blue:#0055bd;--muted:#525e70;--light:#f6f8fa;color:#19212d;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body,h1,h2,p{margin:0}body{overflow-wrap:anywhere}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #377adb;outline-offset:3px}
+nav,.row,.links,.legend,.controls,summary,.score{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,.row,summary{justify-content:space-between}
+nav{padding:9px 3%;border-bottom:1px solid var(--line)}nav img{display:block;width:148px;height:auto}
+main{width:min(94%,1100px);margin:30px auto 70px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-.04em;margin:10px 0}
+h2{font-size:19px;letter-spacing:-.02em}
+p,.hint,small,.rank{color:var(--muted)}p{max-width:90ch;margin:6px 0}
+button,select{font:inherit;background:#fff;color:inherit;padding:7px 10px;border:1px solid #bac2ce;border-radius:6px;max-width:100%;cursor:pointer}
+button:hover,select:hover,summary:hover{background:#f2f6fb}
+section{margin-top:30px}
+.panel{border:1px solid var(--line);border-radius:8px;margin-top:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:11px 16px;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:600;background:var(--light)}tbody tr:last-child td{border:0}
+.rank{width:3%;text-align:right;padding-right:2px}
+small{display:block;font-size:13px}
+button{font-weight:600}input{font:inherit;padding:8px 10px;border:1px solid #bac2ce;border-radius:6px;max-width:100%;min-width:0}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:15px 0}
+.toolbar label{display:grid;gap:4px;flex:1;min-width:min(100%,160px);font-weight:600}
+.toolbar select{min-width:0;font-weight:400}
+.chosen{background:#f2f7ff}
+.chosen .rank{box-shadow:inset 3px 0 var(--blue)}
+.name{display:block;color:var(--blue);font-weight:600}
+td:nth-child(2){width:30%}
+.score{gap:6px;flex-wrap:nowrap;min-width:130px}
+.score b{flex:none;white-space:nowrap;min-width:4.2em}
+meter{flex:1;min-width:0;width:100%;height:13px;border:0;background:#e5eaf2;border-radius:3px}
+meter::-webkit-meter-bar{background:#e5eaf2;border:0}
+meter::-webkit-meter-optimum-value{background:#176ecc}
+meter::-moz-meter-bar{background:#176ecc}
+.note{margin-top:14px;background:var(--light);border:1px solid var(--line);border-radius:8px;padding:13px 15px}
+.chips{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;max-width:660px}.chips>*{border-top:1px solid var(--line);padding-top:7px}.chips small{font-weight:600}.note{margin-bottom:14px}
+.chips b{color:#064fa8}
+summary{display:grid;grid-template-columns:38px 1fr auto 16px;cursor:pointer;gap:10px;padding:13px 15px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:20px}
+details[open] summary{background:var(--light)}
+details[open] summary:after{content:'−'}
+details+details{border-top:1px solid var(--line)}
+details .content{padding:0 15px 14px}
+.badge{font-weight:600;font-size:13px;border-radius:4px;padding:2px 6px}
+.good{background:#e0f6ed;color:#006344}
+.bad{background:#feebe8;color:#a52824}
+.warn{background:#fff0db;color:#874100}
+.option{padding:8px;border-left:3px solid transparent;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.option.good{border-color:#008554}
+.option code{flex:1;min-width:50%}
+pre{margin:6px 0;padding:13px;background:#172335;color:#fcfdff;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}
+.links{gap:14px}
+footer{margin:34px 0;border-top:1px solid var(--line);padding-top:18px}
+[hidden]{display:none!important}
+@media(max-width:740px){
+ nav img{width:118px}
+ main{margin-top:20px}
+ .panel{border-radius:6px}
+ table,tbody,tr,td{display:block}
+ thead{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+ tbody tr{display:grid;grid-template-columns:28px 1fr 1fr auto;align-items:center;padding:11px 9px;border-bottom:1px solid var(--line);gap:8px}
+ tbody tr:last-child{border:0}
+ td,td:nth-child(2),td.rank{border:0;padding:0;width:auto}
+ td.rank{align-self:start;text-align:center}
+ td:nth-child(2){grid-column:2/4}
+ td:nth-child(3){grid-column:2/-1}
+ td:nth-child(4),td:nth-child(5){grid-row:3;font-size:13px;color:var(--muted)}
+ td:nth-child(4){grid-column:2/3}
+ td:nth-child(5){grid-column:3/-1}
+ td[data-label]:before{content:attr(data-label)' '}
+ td:last-child{grid-row:1;grid-column:4}
+ summary{grid-template-columns:24px minmax(0,1fr) 16px;gap:5px;padding:10px}
+ summary .badge{grid-column:2;grid-row:2;justify-self:start}
+ summary:after{grid-column:3;grid-row:1}
+}
+
+#effects>div{display:grid;grid-template-columns:minmax(0,1.8fr) 1fr 1fr 1fr;gap:8px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#effects>div:last-child{border:0}
+#effects>div:first-child{background:var(--light)}
+#effects strong{overflow-wrap:anywhere}
+#effects button{padding:5px 8px;min-height:32px;justify-self:start}
+#effects button:disabled{opacity:.62;cursor:default}
+@media(max-width:670px){#effects>div{grid-template-columns:repeat(3,minmax(0,1fr));font-size:13px;padding:10px}#effects strong{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<nav><a href="../"><img src="../studio/logo.svg" alt="agent-parity"></a><div class="links"><a href="../">Arena</a><a href="../studio/">Studio</a><select id="lang" aria-label="Language"><option value="fr">FR</option><option value="en">EN</option></select></div></nav>
+<main>
+<header>
+<div class="hint">Arena　/　dev100-v1</div>
+<h1>Dev100</h1>
+<p data-en="Which expression fixes the JavaScript function? Each model chooses A, B or C on 100 tasks. One attempt per task and prompt." data-fr="Quelle expression corrige la fonction JavaScript ? Chaque modèle choisit A, B ou C sur 100 tâches, avec un seul essai par tâche et par consigne."></p>
+</header>
+<div id="status" role="status"></div>
+<button id="retry" hidden data-en="Retry" data-fr="Réessayer"></button>
+<div id="report" hidden>
+<section>
+<div class="row"><h2 data-en="Model leaderboard" data-fr="Classement des modèles"></h2><a href="./results.json" download data-en="Download results ↓" data-fr="Télécharger les résultats ↓"></a></div>
+<div class="panel">
+<table>
+<thead><tr><th>#</th><th data-en="Model & selected prompt" data-fr="Modèle et consigne retenue"></th><th data-en="Passed / 100" data-fr="Réussites sur 100"></th><th data-en="Correct" data-fr="Choix juste"></th><th data-en="Format" data-fr="Format"></th><th data-en="Evidence" data-fr="Preuves"></th></tr></thead>
+<tbody id="rank"></tbody>
+</table>
+</div>
+<div class="note"><strong id="baseline"></strong><p data-en="The expected answers are unevenly distributed. Compare model scores with the highest score obtained by repeating one letter on every task." data-fr="Les bonnes réponses se répartissent inégalement entre les lettres. Comparez chaque modèle au meilleur score obtenu en répétant la même lettre sur les 100 tâches."></p></div>
+<p data-en="Correct counts answers that start with the expected choice. Format requires one uppercase letter. A pass requires both. Select a model to inspect its answers." data-fr="Le choix est juste si la réponse commence par la lettre attendue. Le format impose une seule lettre majuscule. Il faut respecter les deux critères pour réussir. Sélectionnez un modèle pour voir ses réponses."></p>
+<p data-en="These tasks measure patch selection. Cost and unrelated file edits were not measured." data-fr="Ces tâches évaluent le choix d’une correction. Le coût et les modifications de fichiers hors périmètre ne sont pas mesurés."></p>
+</section>
+<section>
+<h2 data-en="What changed with the prompt?" data-fr="Quel effet a la consigne ?"></h2>
+<p data-en="Compare the same tasks. Select a gain or loss count to inspect the answers. This comparison does not change the official ranking." data-fr="Comparez les mêmes tâches. Cliquez sur les gains ou les pertes pour voir les réponses. Le classement officiel reste inchangé."></p>
+<div class="toolbar">
+<label><span data-en="Before" data-fr="Avant"></span><select id="before"></select></label>
+<label><span data-en="After" data-fr="Après"></span><select id="after"></select></label>
+<button id="reverse" data-fr="Inverser" data-en="Swap"></button>
+</div>
+<div id="effects" class="panel"></div>
+</section>
+<section id="inspect">
+<h2 data-en="Inspect answers" data-fr="Examiner les réponses"></h2>
+<div class="toolbar">
+<label><span data-en="Model" data-fr="Modèle"></span><select id="model"></select></label>
+<label><span data-en="Outcome" data-fr="Résultat"></span><select id="filter"><option value="all" data-en="All tasks" data-fr="Toutes les tâches"></option><option value="gain" data-en="Gains (before → after)" data-fr="Gains (avant → après)"></option><option value="loss" data-en="Losses (before → after)" data-fr="Pertes (avant → après)"></option><option value="changed" data-en="Different outcomes by style" data-fr="Résultats différents selon la consigne"></option><option value="fail" data-en="All failures" data-fr="Tous les échecs"></option><option value="wrong" data-en="Incorrect choice" data-fr="Choix incorrect"></option><option value="format" data-en="Invalid format" data-fr="Format invalide"></option><option value="pass" data-en="Pass" data-fr="Réussite"></option></select></label>
+<label><span data-en="Find a task" data-fr="Trouver une tâche"></span><input id="query" type="search" autocomplete="off"></label>
+</div>
+<div class="note"><strong data-en="Prompt selection" data-fr="Sélection de la consigne"></strong><p data-en="The highest score on 10 calibration tasks determines the selected prompt. The leaderboard uses its score on 100 separate tasks. All three prompts were evaluated." data-fr="La meilleure note sur 10 tâches de calibrage détermine la consigne retenue. Le classement utilise son score sur 100 autres tâches. Les trois consignes ont été évaluées."></p><div id="selection" class="chips"></div></div>
+<div class="row"><p id="count" aria-live="polite"></p><button id="reset" data-en="Clear filters" data-fr="Effacer les filtres"></button></div>
+<div id="tasks" class="panel"></div>
+</section>
+</div>
+<footer class="links">
+<a href="https://github.com/ramivzn06/agent-parity/blob/main/public-arena/dev100/README.md" data-en="Protocol and contributions ↗" data-fr="Protocole et contributions ↗"></a>
+<a href="./verify.mjs" download data-en="Replay script ↓" data-fr="Script de vérification ↓"></a>
+<a href="../styles.html" data-en="Compare prompt styles →" data-fr="Comparer les consignes →"></a>
+</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const node=(tag,text,cls)=>{const a=document.createElement(tag);if(text!=null)a.textContent=text;if(cls)a.className=cls;return a};
+const t=(en,fr)=>lang==='fr'?fr:en;
+const style=x=>({direct:t('Direct','Directe'),checklist:t('Checklist','Liste de contrôle'),contract:t('Contract','Contrat')})[x]||x;
+let lang,models=[],busy=false,baseline;
+function localize(next){
+ lang=next;
+ $('lang').value=lang;
+ document.documentElement.lang=lang;
+ $('lang').ariaLabel=t('Language','Langue');
+ document.querySelectorAll('[data-en]').forEach(n=>n.textContent=n.dataset[lang]);
+ document.querySelectorAll('a[href^="../"],a[data-local]').forEach(a=>{a.dataset.local='1';const url=new URL(a.href);url.searchParams.set('lang',lang);a.href=url.href});
+ try{localStorage.setItem('parity-lang',lang)}catch{}
+ if(models.length){rank();tasks()}else statusMessage();
+}
+function statusMessage(){
+ $('status').textContent=busy?t('Loading results…','Chargement des résultats…'):t('Could not load the results.','Impossible de charger les résultats.');
+ $('retry').hidden=busy;
+}
+function pair(r){
+ const ok=id=>r.comparison.find(c=>c.style===$(id).value).passed;
+ return Number(ok('after'))-Number(ok('before'));
+}
+function effects(){
+ const body=$('effects'),head=node('div');
+ head.append(node('strong',t('Model','Modèle')),node('b',t('Score','Score')),node('b',t('Gains','Gains')),node('b',t('Losses','Pertes')));
+ body.replaceChildren(head);
+ models.forEach((m,i)=>{
+ if(m.ranked===false)return;
+ const row=node('div'),delta=m.rows.map(pair);
+ const score=id=>m.selection.find(x=>x.style===$(id).value).evaluated;
+ row.append(node('strong',m.name),node('span',score('before')+' → '+score('after')));
+ for(const d of [1,-1]){
+ const count=delta.filter(n=>n===d).length;
+ const button=node('button',(d>0?'+':'−')+count,d>0?'good':'warn');
+ button.disabled=!count;
+ button.setAttribute('aria-label',m.name+' · '+count+' '+(d>0?t('gains','gains'):t('losses','pertes')));
+ button.onclick=()=>{
+ $('model').value=String(i);$('query').value='';$('filter').value=d>0?'gain':'loss';
+ highlight();tasks();$('inspect').scrollIntoView();$('filter').focus({preventScroll:true});
+ };
+ row.append(button);
+ }
+ body.append(row);
+ });
+}
+for(const id of ['before','after'])$(id).onchange=()=>{
+ if($('before').value===$('after').value)$(id==='after'?'before':'after').value=$(id).value==='direct'?'contract':'direct';
+ effects();tasks();
+};
+$('reverse').onclick=()=>{const old=$('before').value;$('before').value=$('after').value;$('after').value=old;effects();tasks()};
+function rank(){
+ for(const id of ['before','after']){
+ const current=$(id).value||(id==='before'?'direct':'contract');
+ $(id).replaceChildren(...['direct','checklist','contract'].map(k=>new Option(style(k),k)));
+ $(id).value=current;
+ }
+ effects();
+
+ const body=$('rank');
+ const ranked=Object.entries(baseline).sort((a,b)=>b[1]-a[1]);
+ $('baseline').textContent=t('Fixed answer','Réponse constante')+' · '+ranked.map(([key,value])=>key+' '+value+'/100').join(' · ');
+ body.replaceChildren();
+ let place=0;
+ models.forEach((m,i)=>{
+ if(!i||models[i-1].passed!==m.passed)place=i+1;
+ const tr=node('tr');
+ if(i===Number($('model').value))tr.className='chosen';
+ const label=node('td');
+ const name=node('a',m.name,'name');name.href='#inspect';
+ name.onclick=()=>{$('model').value=String(i);tasks();highlight();$('model').focus({preventScroll:true})};
+ label.append(name,node('small',style(m.style)));
+ if(m.ranked===false){
+ label.append(node('small',t('Unranked · no final answer within 8 tokens','Non classé · aucune réponse finale en 8 jetons'),'badge warn'));
+ }else if(m.passed<ranked[0][1])label.append(node('small',t('Below baseline','Sous le repère')+' · '+ranked[0][1]+'/100','badge warn'));
+ const score=node('td'),row=node('div',null,'score'),bar=node('meter');
+ bar.min=0;bar.max=100;bar.value=m.passed;bar.setAttribute('aria-label',m.name);
+ row.append(node('b',m.passed+'/100'),bar);score.append(row);
+ const correct=node('td',m.correct),fmt=node('td',m.format);
+ correct.dataset.label=t('Correct','Justes');fmt.dataset.label='Format';
+ const evidence=node('td'),link=node('a','JSON ↓');
+ const url=new URL(m.file,location.href);
+ if(url.origin!==location.origin||!url.pathname.startsWith(new URL('./',location.href).pathname)||!url.pathname.endsWith('.json'))throw Error();
+ link.href=url.href;link.download='';link.setAttribute('aria-label',m.name+' JSON');
+ evidence.append(link);
+ if(m.ranked===false){score.textContent='—';correct.textContent='—';fmt.textContent='—'}
+ tr.append(node('td',m.ranked===false?'—':place,'rank'),label,score,correct,fmt,evidence);body.append(tr);
+ });
+}
+function highlight(){
+ Array.from($('rank').rows).forEach((row,i)=>row.classList.toggle('chosen',i===Number($('model').value)));
+}
+function tasks(){
+ const m=models[Number($('model').value)],filter=$('filter').value,q=$('query').value.toLowerCase().trim();
+ $('selection').replaceChildren(node('small',t('Prompt','Consigne')),node('small',t('Calibration','Calibrage')),node('small',t('Evaluation','Évaluation')));
+ for(const x of m.selection){
+ const chosen=x.style===m.style,tag=chosen?'b':'span';
+ $('selection').append(node(tag,style(x.style)+(chosen?t(' · Selected',' · Retenue'):'')),node(tag,x.passed+'/10'),node(tag,x.evaluated+'/100'));
+ }
+ const target=$('tasks'),open=new Set(Array.from(target.querySelectorAll('details[open]'),e=>e.dataset.id));
+ target.replaceChildren();
+ const rows=m.rows.filter(r=>(filter==='all'||filter==='gain'&&pair(r)===1||filter==='loss'&&pair(r)===-1||filter==='changed'&&r.comparison.some(c=>c.passed!==r.passed)||filter==='fail'&&!r.passed||filter==='wrong'&&!r.correct||filter==='format'&&!r.format||filter==='pass'&&r.passed)&&(r.id+' '+r.goal).toLowerCase().includes(q));
+ $('count').textContent=rows.length+t(' of 100 tasks',' tâches sur 100');
+ target.hidden=!rows.length;
+ if(!rows.length)$('count').textContent=t('No matches. Try another filter.','Aucun résultat. Essayez un autre filtre.');
+ for(const r of rows){
+ const detail=node('details'),head=node('summary'),content=node('div',null,'content');
+ detail.dataset.id=r.id;detail.open=open.has(r.id);
+ const outcome=filter==='gain'?t('Gain','Gain'):filter==='loss'?t('Loss','Perte'):!r.raw.trim()?t('No final answer','Pas de réponse finale'):r.passed?t('Pass','Réussite'):!r.correct&&!r.format?t('Both failed','Deux erreurs'):!r.correct?t('Wrong choice','Choix incorrect'):t('Invalid format','Format invalide');
+ head.append(node('span',String(m.rows.indexOf(r)+1).padStart(2,'0'),'hint'),node('strong',r.id),node('span',outcome,'badge '+(filter==='gain'?'good':filter==='loss'?'bad':r.passed?'good':r.correct?'warn':'bad')));
+ const task=node('p',r.goal);task.lang='en';content.append(task,node('p','function fix(x, y)'));
+ r.options.forEach((text,i)=>{
+ const letter='ABC'[i],option=node('div',null,'option'+(r.expected===letter?' good':''));
+ option.append(node('b',letter),node('code',text));
+ if(r.expected===letter)option.append(node('strong',t('Expected','Attendu')));
+ content.append(option);
+ });
+ content.append(node('p',t('Raw answers by prompt','Réponses brutes par consigne')));
+ for(const c of r.comparison){
+ const h=node('div');
+ h.append(node('strong',style(c.style)+(m.style===c.style?t(' · Selected ',' · Retenue '):' ')),node('span',c.passed?t('Pass','Réussite'):t('Fail','Échec'),'badge '+(c.passed?'good':'warn')));
+ content.append(h,node('pre',c.raw||t('(empty)','(vide)')));
+ }
+ detail.append(head,content);target.append(detail);
+ }
+}
+async function load(){
+ busy=true;statusMessage();
+ try{
+ const res=await fetch('./results.json',{cache:'no-store'});
+ if(!res.ok)throw Error();
+ const data=await res.json();
+ if(data.suite!=='dev100-v1'||!Array.isArray(data.models)||!data.models.length||!data.models.every(m=>m.rows?.length===100&&m.selection?.length===3))throw Error();
+ baseline=data.baseline||Object.fromEntries([...'ABC'].map(letter=>[letter,data.models[0].rows.filter(r=>r.expected===letter).length]));
+ models=data.models.slice().sort((a,b)=>Number(b.ranked)-Number(a.ranked)||b.passed-a.passed||a.name.localeCompare(b.name,'en'));
+ $('model').replaceChildren(...models.map((m,i)=>new Option(m.name,String(i))));
+ rank();tasks();$('report').hidden=false;$('status').textContent='';
+ }catch{models=[];busy=false;statusMessage()}
+}
+$('retry').onclick=load;
+$('lang').onchange=()=>{
+ localize($('lang').value);
+ const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);
+};
+$('model').onchange=()=>{highlight();tasks()};
+$('filter').onchange=tasks;
+$('query').oninput=tasks;
+$('reset').onclick=()=>{$('filter').value='all';$('query').value='';tasks();$('query').focus()};
+const query=new URLSearchParams(location.search).get('lang');
+let stored;try{stored=localStorage.getItem('parity-lang')}catch{}
+localize([query,stored,navigator.language.slice(0,2),'en'].find(x=>x==='fr'||x==='en'));
+load();
+</script>
+</body></html>
