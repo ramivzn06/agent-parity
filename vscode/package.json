@@ -1,0 +1,90 @@
+{
+  "name": "agent-parity",
+  "displayName": "Agent Parity",
+  "description": "See which agents can read the rules for the current file. Inspect conflicts and preview fixes without leaving the editor.",
+  "publisher": "ramivzn06",
+  "version": "2.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ramivzn06/agent-parity.git",
+    "directory": "vscode"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "main": "./extension.cjs",
+  "scripts": {
+    "package": "node package.mjs",
+    "test": "node --test test.cjs",
+    "test:editor": "node test-editor.mjs"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentParity.refresh",
+        "title": "Refresh Analysis",
+        "category": "Agent Parity",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "agentParity.preview",
+        "title": "Preview Repository Fixes",
+        "category": "Agent Parity",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "agentParity.inspect",
+        "title": "Inspect Current File",
+        "category": "Agent Parity",
+        "icon": "$(list-tree)"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "agentParity.inspector",
+          "name": "Agent Parity",
+          "visibility": "collapsed",
+          "when": "isWorkspaceTrusted"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "agentParity.preview",
+          "when": "view == agentParity.inspector",
+          "group": "navigation@1"
+        },
+        {
+          "command": "agentParity.refresh",
+          "when": "view == agentParity.inspector",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "agentParity.inspect",
+          "when": "isWorkspaceTrusted && resourceScheme == file",
+          "group": "5_agentParity"
+        }
+      ]
+    }
+  }
+}

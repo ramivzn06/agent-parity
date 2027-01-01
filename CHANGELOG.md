@@ -2,6 +2,15 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 2.0.0 (unreleased)
+
+This build combines four planned milestones. No intermediate release is implied.
+
+- 1.5 scope: trace a file, review repairs with doctor and export interactive offline HTML.
+- 1.6 scope: undo doctor repairs, estimate repeated context and review seven families of conflicts.
+- 1.7 scope: compare Git revisions and gate the Action on regressions with base-ref.
+- 2.0 scope: preview findings in VS Code and optionally recognize selected English and French paraphrases offline.
+
 ## 1.4.0 - 2027-01-01
 
 - Compare any two agents with `compare claude codex [directory]` or the JavaScript API `compareAgents`. Use `--demo` for a built-in example.

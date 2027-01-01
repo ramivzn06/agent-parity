@@ -33,6 +33,7 @@ export interface AnalyzeOptions {
   instructionTokenBudget?: number;
   severity?: Record<string, "error" | "warn" | "info" | "off">;
   conflicts?: boolean;
+  semantic?: boolean;
   baseline?: boolean;
   changed?: Set<string>;
 }
@@ -69,7 +70,7 @@ export function scoreOf(findings: Finding[]): number {
   let warns = 0;
   let infos = 0;
   for (const finding of findings) {
-    if (finding.id === "CON01") continue;
+    if (finding.id.startsWith("CON")) continue;
     switch (finding.severity) {
       case "error":
         errors++;
@@ -182,7 +183,9 @@ export function analyze(root: string, options: AnalyzeOptions = {}): { report: R
   const agents = options.agents && options.agents.length > 0 ? options.agents : [...AGENT_IDS, ...detected];
   const ignore = options.ignore ?? [];
   let findings: Finding[] = [
-    ...(options.conflicts ? conflicts(scan, agents, ignore, options.changed) : []),
+    ...(options.conflicts || options.semantic
+      ? conflicts(scan, agents, ignore, options.changed, options.semantic)
+      : []),
     ...checkInstructions(scan),
     ...checkSkills(scan),
     ...checkMcp(scan),
@@ -201,7 +204,7 @@ export function analyze(root: string, options: AnalyzeOptions = {}): { report: R
 
   // Experimental suggestions are always advisory, even under strict CI policies.
   findings = applySeverity(findings, options.severity ?? {}).map((finding) =>
-    finding.id === "CON01" ? { ...finding, severity: "info" as const } : finding,
+    finding.id.startsWith("CON") ? { ...finding, severity: "info" as const } : finding,
   );
   if (options.changed) findings = filterChanged(findings, options.changed);
 
@@ -498,7 +501,7 @@ export function formatSarif(report: Report): string {
 }
 
 export function shouldFail(findings: Finding[], failOn: "error" | "warn" | "none"): boolean {
-  findings = findings.filter((finding) => finding.id !== "CON01");
+  findings = findings.filter((finding) => !finding.id.startsWith("CON"));
   switch (failOn) {
     case "none":
       return false;

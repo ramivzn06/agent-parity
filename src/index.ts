@@ -24,3 +24,7 @@ export function check(root: string, options: AnalyzeOptions = {}): Report {
 export function explain(root: string, filePath: string, agents?: AgentId[]): WhyAnswer[] {
   return explainPath(root, filePath, agents);
 }
+export { traceFile, formatTrace, type TraceReport } from "./trace.js";
+export { contextReport, formatContext, type ContextReport } from "./context.js";
+export { compareRevisions, formatRegressions, type RegressionReport } from "./regressions.js";
+export { formatHtml } from "./html.js";

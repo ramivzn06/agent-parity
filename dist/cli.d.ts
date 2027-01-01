@@ -26,6 +26,9 @@ interface Args {
     updateBaseline: boolean;
     changed: string | null;
     conflicts?: boolean;
+    semantic?: boolean;
+    html?: string;
+    base?: string;
     noBaseline: boolean;
 }
 export declare function parseArgs(argv: string[]): Args;

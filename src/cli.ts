@@ -46,6 +46,9 @@ interface Args {
   updateBaseline: boolean;
   changed: string | null;
   conflicts?: boolean;
+  semantic?: boolean;
+  html?: string;
+  base?: string;
   noBaseline: boolean;
 }
 
@@ -110,7 +113,14 @@ export function parseArgs(argv: string[]): Args {
   for (let i = 0; i < argv.length; i++) {
     const token = argv[i] ?? "";
     if (token === "--json") args.json = true;
-    else if (token === "--conflicts") args.conflicts = true;
+    else if (token === "--semantic") args.semantic = true;
+    else if (token === "--html") args.html = "agent-parity.html";
+    else if (token.startsWith("--html=") && token.length > 7) args.html = token.slice(7);
+    else if (token === "--base") {
+      const ref = argv[++i];
+      if (!ref || ref.startsWith("-")) throw new Error("Specify --base <git-ref>");
+      args.base = ref;
+    } else if (token === "--conflicts") args.conflicts = true;
     else if (token === "--sarif") args.sarif = true;
     else if (token === "--badge") args.badge = true;
     else if (token === "--fix") args.fix = true;
@@ -170,6 +180,24 @@ export function parseArgs(argv: string[]): Args {
       throw new Error(`Unknown option ${token}`);
     } else rest.push(token);
   }
+  if (args.base && !args.html) throw new Error("Use --base with --html or run agent-parity diff <ref>.");
+  if (
+    args.html &&
+    (args.command !== "diagnose" ||
+      args.write ||
+      args.dryRun ||
+      args.updateBaseline ||
+      args.fix ||
+      args.fixMcp ||
+      args.json ||
+      args.sarif ||
+      args.markdown ||
+      args.github ||
+      args.junit ||
+      args.badge ||
+      args.changed)
+  )
+    throw new Error("Use --html on its own with a full scan.");
   if (rest.length > 1) throw new Error("Expected one repository path. See --help.");
   if (args.dryRun && args.updateBaseline)
     throw new Error("--update-baseline writes a file. Remove --dry-run to confirm.");
@@ -206,6 +234,11 @@ function helpText(): string {
   return `agent-parity — see whether coding agents load the same repo instructions, skills, and MCP servers
 
 Usage:
+  agent-parity trace <file> [--explain] [--json]
+  agent-parity doctor [path] [--write] [--yes]
+  agent-parity undo [path] [--dry-run]
+  agent-parity context [directory] [--json]
+  agent-parity diff <base> [head] [--path directory] [--json]
   agent-parity --demo                         See a built-in example
   agent-parity compare claude codex [dir] [--json]
   agent-parity [path] [options]
@@ -226,7 +259,10 @@ mcp starts a read-only stdio MCP server.
 
 Options:
   --json              Machine-readable report, including detail and docs URL
-  --conflicts         Experimental package manager conflicts (advisory only)
+  --conflicts         Flag opposite directives (experimental, advisory only)
+  --semantic          Include offline English/French paraphrases in conflicts
+  --html[=file]       Save an offline report to a new file (default agent-parity.html)
+  --base <ref>        Include changes since a Git revision in the HTML report
   --sarif             SARIF 2.1.0 for code scanning
   --badge             Print a markdown badge snippet for the current score
   --matrix            Same as explain .
@@ -276,6 +312,18 @@ Each finding prints a short explanation and the official doc for that loading ru
 }
 
 export async function main(argv = process.argv.slice(2)): Promise<number> {
+  if (
+    ["trace", "context", "doctor", "undo", "diff"].includes(argv[0] ?? "") &&
+    !argv.includes("--help") &&
+    !argv.includes("-h")
+  ) {
+    try {
+      return await (await import("./tools.js")).tool(argv, parseAgents);
+    } catch (e) {
+      process.stderr.write((e instanceof Error ? e.message : String(e)) + "\n");
+      return 2;
+    }
+  }
   if (argv[0] === "--demo") {
     if (argv.length > 1) {
       process.stderr.write("Run agent-parity --demo on its own. It uses a built-in example.\n");
@@ -440,7 +488,8 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
       ignore,
       ...(config.instructionTokenBudget ? { instructionTokenBudget: config.instructionTokenBudget } : {}),
       ...(config.severity ? { severity: config.severity } : {}),
-      conflicts: !!args.conflicts,
+      conflicts: !!(args.conflicts || args.semantic || args.html),
+      semantic: !!args.semantic,
       baseline: !args.noBaseline && !args.updateBaseline,
       ...(changed ? { changed } : {}),
     }));
@@ -450,6 +499,28 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
     return 2;
   }
 
+  if (args.html) {
+    try {
+      const { formatHtml } = await import("./html.js");
+      const diff = args.base
+        ? (await import("./regressions.js")).compareRevisions(root, args.base, undefined, {
+            ...config,
+            agents: selected,
+            ignore,
+            conflicts: true,
+            semantic: !!args.semantic,
+          })
+        : undefined;
+      const dest = path.resolve(args.html);
+      if (fs.existsSync(dest)) throw new Error("Report already exists. Choose a new name with --html=other.html");
+      fs.writeFileSync(dest, formatHtml(report, diff), { flag: "wx", mode: 0o600 });
+      process.stdout.write("Saved " + dest + "\n");
+      return shouldFail(report.findings, args.failOn ?? config.failOn ?? "error") ? 1 : 0;
+    } catch (e) {
+      process.stderr.write((e instanceof Error ? e.message : String(e)) + "\n");
+      return 2;
+    }
+  }
   if (args.fixMcp) {
     if (!args.from) {
       process.stderr.write("--fix-mcp requires --from <agent>\n");

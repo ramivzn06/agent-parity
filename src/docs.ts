@@ -4,6 +4,30 @@ export const CHECK_DOCS: Record<string, { detail: string; docs: string }> = {
     detail: "Opposite explicit package manager directives. Check whether both apply to the same task.",
     docs: "https://github.com/ramivzn06/agent-parity/blob/main/docs/checks/CON01.md",
   },
+  CON02: {
+    detail: "Incompatible Node.js or Python version requirements. Check the target runtime.",
+    docs: "https://github.com/ramivzn06/agent-parity/blob/main/docs/checks/CON02.md",
+  },
+  CON03: {
+    detail: "Check which test command is required for this task.",
+    docs: "https://github.com/ramivzn06/agent-parity/blob/main/docs/checks/CON03.md",
+  },
+  CON04: {
+    detail: "Review the formatter requirements for this project.",
+    docs: "https://github.com/ramivzn06/agent-parity/blob/main/docs/checks/CON04.md",
+  },
+  CON05: {
+    detail: "Check which branches allow the same Git operation.",
+    docs: "https://github.com/ramivzn06/agent-parity/blob/main/docs/checks/CON05.md",
+  },
+  CON06: {
+    detail: "Review the required and forbidden changes to this file.",
+    docs: "https://github.com/ramivzn06/agent-parity/blob/main/docs/checks/CON06.md",
+  },
+  CON07: {
+    detail: "Check the validation steps expected before committing.",
+    docs: "https://github.com/ramivzn06/agent-parity/blob/main/docs/checks/CON07.md",
+  },
   INS01: {
     detail:
       "Claude Code reads CLAUDE.md and does not also read AGENTS.md when a CLAUDE.md exists above, unless CLAUDE.md imports or links to it.",

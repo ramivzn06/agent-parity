@@ -48,7 +48,7 @@ export function scoreOf(findings) {
     let warns = 0;
     let infos = 0;
     for (const finding of findings) {
-        if (finding.id === "CON01")
+        if (finding.id.startsWith("CON"))
             continue;
         switch (finding.severity) {
             case "error":
@@ -162,7 +162,9 @@ export function analyze(root, options = {}) {
     const agents = options.agents && options.agents.length > 0 ? options.agents : [...AGENT_IDS, ...detected];
     const ignore = options.ignore ?? [];
     let findings = [
-        ...(options.conflicts ? conflicts(scan, agents, ignore, options.changed) : []),
+        ...(options.conflicts || options.semantic
+            ? conflicts(scan, agents, ignore, options.changed, options.semantic)
+            : []),
         ...checkInstructions(scan),
         ...checkSkills(scan),
         ...checkMcp(scan),
@@ -179,7 +181,7 @@ export function analyze(root, options = {}) {
         .filter((finding) => !ignored(finding.file, ignore))
         .filter((finding) => !suppressed(root, finding));
     // Experimental suggestions are always advisory, even under strict CI policies.
-    findings = applySeverity(findings, options.severity ?? {}).map((finding) => finding.id === "CON01" ? { ...finding, severity: "info" } : finding);
+    findings = applySeverity(findings, options.severity ?? {}).map((finding) => finding.id.startsWith("CON") ? { ...finding, severity: "info" } : finding);
     if (options.changed)
         findings = filterChanged(findings, options.changed);
     findings = findings
@@ -460,7 +462,7 @@ export function formatSarif(report) {
     }, null, 2)}\n`;
 }
 export function shouldFail(findings, failOn) {
-    findings = findings.filter((finding) => finding.id !== "CON01");
+    findings = findings.filter((finding) => !finding.id.startsWith("CON"));
     switch (failOn) {
         case "none":
             return false;

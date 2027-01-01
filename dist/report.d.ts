@@ -5,6 +5,7 @@ export interface AnalyzeOptions {
     instructionTokenBudget?: number;
     severity?: Record<string, "error" | "warn" | "info" | "off">;
     conflicts?: boolean;
+    semantic?: boolean;
     baseline?: boolean;
     changed?: Set<string>;
 }

@@ -7,7 +7,7 @@
 
 # agent-parity
 
-**Why does Claude miss a rule that Codex follows?**
+**Same repo. Different AI agents. Different rules.**
 
 Point agent-parity at your repo. See which instructions, skills and MCP servers each coding agent can find, and how to fix a missing import.
 
@@ -32,6 +32,24 @@ Node.js 20+ · Zero runtime dependencies · No API key · No model calls
 [![License: MIT](https://img.shields.io/github/license/ramivzn06/agent-parity)](https://github.com/ramivzn06/agent-parity/blob/main/LICENSE)
 [![npm version](https://img.shields.io/npm/v/agent-parity)](https://www.npmjs.com/package/agent-parity)
 [![npm downloads](https://img.shields.io/npm/dm/agent-parity)](https://www.npmjs.com/package/agent-parity)
+
+## Follow one file from diagnosis to repair
+
+With the 2.0 build installed, run these from your project root. Replace the example file with one of yours.
+
+```bash
+agent-parity trace src/auth/login.ts --explain
+agent-parity doctor
+agent-parity doctor --write
+agent-parity --html=review.html --base HEAD --fail-on none
+```
+
+Trace explains the likely sources for a saved file. A question mark means the client or scope can change the result. Doctor previews edits, asks before applying them and checks the result. Conflicts stay advisory. Open review.html locally to filter by agent and inspect changes since HEAD. Omit --base HEAD outside Git. Reports include paths and findings. Review them before sharing.
+
+- Preview restoration with `agent-parity undo --dry-run`, then run `agent-parity undo`. It restores the last doctor backup for this path and refuses to overwrite subsequent edits. Backups under `~/.agent-parity/undo` can contain private text. Other commands do not make these backups.
+- Run `agent-parity context` to estimate tokens from UTF-8 bytes divided by four and see repeated passages. Conditional rules and chat history are excluded.
+- Run `agent-parity diff origin/main HEAD --fail-on warn` to check two commits. Omit HEAD to compare the working tree. See [CI setup](docs/github-action.md).
+- [Inspect a saved file in VS Code](vscode/README.md) and preview fixes without applying edits.
 
 ## Quick start
 
@@ -62,7 +80,7 @@ Two agents can read different instructions about the same tool. Find both lines 
 npx agent-parity --conflicts
 ```
 
-If AGENTS.md says “Always use pnpm.” and CLAUDE.md says “Never use pnpm.”, [CON01](docs/checks/CON01.md) points to both lines. This experimental check only recognizes explicit English requirements and bans for npm, pnpm, yarn and bun. It never changes your score or exit status. Check the scope before editing either file.
+If AGENTS.md says “Always use pnpm.” and CLAUDE.md says “Never use pnpm.”, [CON01](docs/checks/CON01.md) points to both lines. CON02–CON07 also cover runtime versions, test commands, formatters, branches, file edits and pre-commit validation. Use `--semantic` to include selected English and French paraphrases. This experimental mode uses local patterns and can miss or misinterpret context. It never changes your score or exit status. Check the scope before editing either file.
 
 `explain packages/api --agents copilot` now separates Copilot CLI servers from the project inventory and shows which config supplied each name. The read-only CLI view does not change sync destinations.
 
@@ -249,7 +267,7 @@ agent-parity rules [CODE]
 
 | Option                                                          | Meaning                                                                              |
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `--conflicts`                                                   | Experimental, advisory check for opposite package manager directives                 |
+| `--conflicts`                                                   | Experimental advisory checks CON01–CON07                                             |
 | `--json`                                                        | Machine-readable report, including the explanation and docs URL                      |
 | `--sarif`                                                       | SARIF 2.1.0 for GitHub code scanning                                                 |
 | `--badge`                                                       | Markdown badge snippet for the current score                                         |
