@@ -35,3 +35,7 @@ dialog::backdrop{background:#12182050}#inspect{margin:0 0 0 auto;height:100dvh;m
  .sample{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:20px;background:var(--soft)}.sample .tag{margin-bottom:9px}.sample .actions{margin-top:14px}.sample pre{background:var(--panel);margin:0;border:1px solid var(--line);padding:16px;line-height:1.75}.sample pre b{color:var(--muted);font-weight:500}.added{background:var(--okbg);color:var(--good);display:block}.sample a,.sample button{font-size:13px}.crumb a:not([href]){cursor:default;text-decoration:none}.statusbar{gap:12px}#openReport{font-size:13px}.tutorial{display:inline-flex;gap:6px;align-items:center}.tutorial svg{width:17px;height:17px} .tutorial span{font-size:12px}#app .hero .actions{flex-wrap:wrap}
 @media(max-width:1050px){.sample{grid-template-columns:1fr;gap:14px}.hero .actions{gap:8px}}
 @media(max-width:530px){.sample{padding:14px}.sample pre{font-size:11px;padding:10px}.statusbar a.tutorial{display:flex;font-size:12px}.statusbar #status{display:none}.brand img{width:121px}#app .hero .actions{flex-wrap:wrap}.sample .actions{gap:10px}}
+#language{width:62px;min-width:0;padding:5px;border:1px solid var(--line);border-radius:5px;color:inherit;background:inherit;font-size:14px}
+#language option{color:CanvasText;background:Canvas}
+@media(max-width:720px){.statusbar #status,.statusbar a:not(.tutorial){display:none}}
+@media(max-width:390px){.statusbar a.tutorial{display:none}.brand img{width:110px}}

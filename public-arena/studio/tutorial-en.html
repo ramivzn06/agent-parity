@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test your AI instructions · Agent Parity tutorial</title>
+<link rel="alternate" hreflang="fr" href="./tutorial.html"><link rel="alternate" hreflang="en" href="./tutorial-en.html">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#19212b;background:#fff;font:16px/1.65 system-ui,sans-serif}header,main{max-width:1070px;margin:auto;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}header img{display:block;width:155px}header{border-bottom:1px solid #dfe3eb}main{align-items:flex-start;gap:6%;padding-block:46px}nav{width:24%;position:sticky;top:24px;font-size:14px}nav a{display:block;padding:7px 0}article{width:70%;overflow-wrap:anywhere}a{color:#005bc7;text-underline-offset:4px}nav a{text-decoration:none}a:hover{text-decoration:underline}h1,h2{line-height:1.16;letter-spacing:-.03em}h1{font-size:clamp(32px,5vw,47px);margin:14px 0}h2{border-top:1px solid #dee2ea;margin:44px 0 16px;padding-top:28px}code,pre{font:14px/1.65 ui-monospace,monospace;background:#eff3f8;border-radius:5px;padding:2px 4px}pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;background:#182234;color:white}button,.cta{border:0;border-radius:6px;padding:9px 14px;background:#005aca;color:white;cursor:pointer;font:600 14px system-ui;text-decoration:none;display:inline-block}button{float:right;margin:9px 8px 8px 12px;background:#334766}aside{background:#edf8f3;padding:16px;border-left:3px solid #00875b}summary{cursor:pointer;font-weight:600;padding:10px 0}small{color:#526071}h2:target{color:#005aca}
+@media(max-width:740px){main{display:block;padding-top:18px}nav,article{width:100%;position:static}nav{margin-bottom:28px}nav a{display:inline-block;margin-right:14px}header img{width:130px}}
+header{gap:12px;flex-wrap:wrap}header>a:last-child{font-size:14px}.langs{display:flex;align-items:center;margin-left:auto;border:1px solid #cdd4dd;border-radius:6px;overflow:hidden;font:600 14px system-ui}.langs a{display:block;padding:9px 11px;text-decoration:none}.langs a:focus-visible{outline-offset:-3px}.langs [aria-current]{background:#e8f1ff;color:#0047a1}h2{scroll-margin-top:12px}
+@media(max-width:480px){header>a:last-child{width:100%;text-align:right}nav strong{display:block}button{float:none;margin:10px 0 0}}
+</style>
+<header><a href="./?lang=en"><img src="logo.svg" alt="Agent Parity"></a><div class="langs" role="group" aria-label="Language"><a href="./tutorial.html" lang="fr" hreflang="fr" aria-label="Français">FR</a><a href="./tutorial-en.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a></div><a href="./?lang=en">Open Studio ↗</a></header>
+<main><nav aria-label="Contents"><strong>In this guide</strong>
+<a href="#demo">01 · Diagnosis</a><a href="#run">02 · Experiment</a><a href="#report">03 · Your repository</a><a href="#local">04 · Local setup</a><a href="#fix">05 · Repair</a><a href="#ci">06 · Continuous integration</a><a href="#more">07 · Evaluation</a><a href="#help">Troubleshooting</a></nav>
+<article><small>AGENT PARITY / ENGLISH TUTORIAL</small>
+<h1>Do your agents see the same rules?</h1>
+<p>Your team uses pnpm. You wrote that rule in <code>AGENTS.md</code>, and Codex can find it. What happens when <code>CLAUDE.md</code> only mentions the file by name? Reproduce the problem, fix it and add a test to catch it next time.</p>
+<a class="cta" href="./?lang=en#overview" target="_blank" rel="noopener">Try it without installing anything ↗</a>
+<h2 id="demo">01 · Find the missing import</h2>
+<p>In <b>Overview</b>, open <b>INS02</b>. The sample project says <code>See AGENTS.md</code>. In this example, Claude Code needs an explicit import, <code>@AGENTS.md</code>. Press Escape to close the details.</p>
+<p>Select <b>Apply sample fix</b>. The score rises from 80 to 100 and the finding disappears. Select the same button to reset the example. Studio switches between two prepared scans of the sample project. Your files stay unchanged.</p>
+<aside>A score of 100/100 means the checks found no remaining issues in this example. To see whether an agent follows a rule, you also need to observe what it does.</aside>
+<h2 id="run">02 · Inspect a failed attempt</h2>
+<p>Open <a href="./?lang=en#experiments" target="_blank" rel="noopener">Experiments</a>, choose 2 repetitions and select <b>Run experiment</b>. Your browser runs two reference programs on six JavaScript arithmetic tasks. No commercial model takes part.</p>
+<p>You should see 24 results. <code>single-edit</code> passes 6 of 12 trials. <code>repair-search</code> passes all 12, including 6 after a retry. Filter for failures and open a task. Compare the proposed code with the expected result. Clear the filter and open the same task for the other program to see its second attempt.</p>
+<p>Use <b>Compare agents</b> to compare results and <b>Live activity</b> to review events in this tab. Export the JSONL file before reloading the page. Each line represents one trial. The export covers up to 30 recent runs. Repeating these deterministic programs lets you check that the calculations are reproducible.</p>
+<h2 id="report">03 · Inspect your repository</h2>
+<p>Use Node.js 20 or later and run this command from the root of your repository. It uses the CLI available through npm. Choose an unused filename because the redirection overwrites an existing file.</p>
+<pre>npx agent-parity --json --fail-on none &gt; report.json</pre>
+<p>Go to <b>Overview → Open report</b> and select <code>report.json</code> (up to 2 MiB). The file stays in your browser. Keep it out of Git because it may contain private paths. Review the findings and return to the sample project. Experiments still run on the demo tasks.</p>
+<h2 id="local">04 · Set up a test project</h2>
+<p>For the rest of the tutorial, use a fresh directory and the GitHub preview. Run the blocks in order in Bash or Zsh. Check that the CLI prints <code>4.0.0-rc.4</code>.</p>
+<pre>mkdir parity-lab &amp;&amp; cd parity-lab
+npm init -y
+npm install --save-dev --ignore-scripts https://github.com/ramivzn06/agent-parity/releases/download/v4.0.0-rc.4/agent-parity-4.0.0-rc.4.tgz
+npx agent-parity --version</pre>
+<p>Create a TypeScript file and the two instruction files.</p>
+<pre>node -e "const fs=require('node:fs');fs.mkdirSync('src');fs.writeFileSync('src/login.ts','export {}');fs.writeFileSync('AGENTS.md','Use pnpm.\nUse snake_case for variable names.\n');fs.writeFileSync('CLAUDE.md','See AGENTS.md\n')"
+npx agent-parity trace src/login.ts --agents claude,codex</pre>
+<p>In the <code>AGENTS.md</code> row, look for <b>no</b> under Claude and <b>yes</b> under Codex. In a monorepo, repeat the command with a file from each subproject.</p>
+<h2 id="fix">05 · Test, repair and undo</h2>
+<pre>npx agent-parity verify --init src/login.ts</pre>
+<p>This creates <code>agent-parity.tests.json</code>. Only one of the two tests passes, so expect exit code 1. Preview the proposed change.</p>
+<pre>npx agent-parity doctor</pre>
+<p>Check that the change applies to your test directory. Run the next command and enter <code>y</code> to confirm.</p>
+<pre>npx agent-parity doctor --write</pre>
+<pre>npx agent-parity verify</pre>
+<aside>Both tests should pass. Open CLAUDE.md to see the new import.</aside>
+<p>To try rolling back the change, first check what the CLI will restore.</p>
+<pre>npx agent-parity undo --dry-run</pre>
+<pre>npx agent-parity undo</pre>
+<pre>npx agent-parity verify</pre>
+<p>One of the two tests should now fail again. Run <code>doctor --write</code> and then <code>verify</code> again before continuing.</p>
+<h2 id="ci">06 · Check every pull request</h2>
+<p>In a GitHub repository with the same setup, commit the test file, the instruction files, the target file, <code>package.json</code> and <code>package-lock.json</code>. Save this workflow as <code>.github/workflows/parity.yml</code>.</p>
+<pre>name: Instruction tests
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: ./node_modules/.bin/agent-parity verify</pre>
+<p>Remove the import on a test branch and open a pull request. Confirm that the check fails, then restore the import. To require the check for merges, add it to your branch protection rules.</p>
+<h2 id="more">07 · Evaluate the results</h2>
+<p>To open Studio locally, follow the URL the command prints and keep it private. Stop the server with Ctrl+C.</p>
+<pre>npx agent-parity studio</pre>
+<p>Run the benchmark and export the history to save your local trials.</p>
+<pre>npx agent-parity arena --repeat 2 --json
+npx agent-parity history --export &gt; runs.jsonl</pre>
+<p>To set thresholds, create a sample policy in your test directory and review it before running the benchmark.</p>
+<pre>npx agent-parity standard --example &gt; agent-parity.yaml
+npx agent-parity standard
+npx agent-parity arena --standard agent-parity.yaml</pre>
+<p>Missing a threshold can produce exit code 1 even when the calculation completes normally. Compare results from the same suite with the same number of trials.</p>
+<p><code>npx agent-parity session</code> runs supported clients installed on your machine against synthetic projects. Its observations apply only to those test sessions. In the browser, <b>Optimize rules</b> suggests alternative wording. To measure its effect using your own local server, follow the <a href="https://github.com/ramivzn06/agent-parity/blob/v4.0.0-rc.4/docs/optimize.md">evaluation guide</a>. Run only adapters you trust.</p>
+<h2 id="help">Troubleshooting</h2>
+<details><summary>Studio rejects my file</summary>Use the JSON scan report with schema version 1, up to 1,000 findings and up to 32 agents. SARIF and JSONL exports have a different structure. For a large repository, scan a subproject and account for the different root directory.</details>
+<details><summary>The CLI does not recognize studio</summary>In parity-lab, check the installed version with <code>./node_modules/.bin/agent-parity --version</code>. If needed, repeat the installation in step 04.</details>
+<details><summary>The score changed but my agent still makes mistakes</summary>Check the exact path with <code>trace</code>. Start a new session and test a rule you can observe, such as which package manager the agent uses. Record the result and the agent version.</details>
+<p><a href="./?lang=en">Back to Studio</a> · <a href="../?lang=en">Public Arena</a> · <a href="https://github.com/ramivzn06/agent-parity">Source code</a></p>
+</article></main>
+<script>
+const lang = document.documentElement.lang
+try { localStorage.setItem('parity-lang', lang) } catch {}
+function syncSection() {
+  for (const link of document.querySelectorAll('.langs a')) link.hash = location.hash
+}
+syncSection()
+window.addEventListener('hashchange', syncSection)
+</script>
+<script>
+for(const block of document.querySelectorAll('pre')){
+ const button=document.createElement('button')
+ button.textContent='Copy'
+ block.before(button)
+ button.onclick=async()=>{try{await navigator.clipboard.writeText(block.textContent);button.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(block);const s=getSelection();s.removeAllRanges();s.addRange(r);button.textContent='Ctrl/Cmd+C'}setTimeout(()=>button.textContent='Copy',2000)}
+}
+</script></html>
