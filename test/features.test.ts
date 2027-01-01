@@ -169,3 +169,22 @@ describe("badge", () => {
     expect(result.out).toContain(String(report.score));
   });
 });
+
+it("loads configured Gemini context names exactly once", () => {
+  const root = repo();
+  write(root, ".gemini/settings.json", JSON.stringify({ context: { fileName: ["CONTEXT.md", "CONTEXT.md"] } }));
+  write(root, "CONTEXT.md", "ok");
+  write(root, "GEMINI.md", "ignored");
+  expect(analyze(root).report.agents.gemini?.instructions).toBe("✓ CONTEXT.md");
+});
+
+it("orders OpenCode from workspace up without reversing Codex", () => {
+  const root = repo();
+  write(root, "AGENTS.md", "root");
+  write(root, "pkg/AGENTS.md", "pkg");
+  const agents = explainReport(root, "pkg", ["opencode", "codex"]).agents;
+  expect(agents.map((a) => a.instructions.map((i) => i.path))).toEqual([
+    ["pkg/AGENTS.md", "AGENTS.md"],
+    ["AGENTS.md", "pkg/AGENTS.md"],
+  ]);
+});

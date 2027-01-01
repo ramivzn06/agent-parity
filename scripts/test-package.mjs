@@ -1,0 +1,35 @@
+// Run the packed CLI outside the checkout with no installed packages.
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import { execFileSync } from "node:child_process";
+import assert from "node:assert/strict";
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "agent-parity-package-"));
+try {
+  const [packed] = JSON.parse(
+    execFileSync("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", dir], { encoding: "utf8" }),
+  );
+  execFileSync("tar", ["-xzf", packed.filename], { cwd: dir });
+  const pkg = JSON.parse(fs.readFileSync(path.join(dir, "package/package.json"), "utf8"));
+  for (const field of ["dependencies", "optionalDependencies", "peerDependencies"])
+    assert.deepEqual(Object.keys(pkg[field] ?? {}), []);
+  const cwd = path.join(dir, "project");
+  fs.mkdirSync(cwd);
+  const run = (...args) =>
+    execFileSync(process.execPath, [path.join(dir, "package", pkg.bin["agent-parity"]), ...args], {
+      cwd,
+      encoding: "utf8",
+    });
+  assert.equal(run("--version").trim(), pkg.version);
+  assert.match(run("--demo"), /CLAUDE.md/);
+  assert.deepEqual(JSON.parse(run("compare", "claude", "codex", "--json")).instructions.shared, []);
+  assert.match(run(), /Score 100/);
+  assert.match(run(), /agent-parity init/);
+  assert.match(run("compare", "claude", "codex"), /agent-parity init/);
+  assert.equal(JSON.parse(run("--json")).version, pkg.version);
+  assert.deepEqual(fs.readdirSync(cwd), []);
+  assert.match(run("rules", "CON01"), /CON01/);
+  console.log("Packed CLI passed without installed dependencies", pkg.version);
+} finally {
+  fs.rmSync(dir, { recursive: true, force: true });
+}

@@ -1,7 +1,7 @@
 import path from "node:path";
 import { extendedDocs, extendedInstructionFiles, isExtendedAgent } from "./extended.js";
 import { lexists, relPosix } from "./fsutil.js";
-import { claudeBlocksAgents, claudeFile, importsAgents, loadDir, loadedInstructionFiles, sameTarget, } from "./instructions.js";
+import { agentsImport, claudeBlocksAgents, claudeFile, importsAgents, loadDir, loadedInstructionFiles, sameTarget, } from "./instructions.js";
 import { PROFILES, skillVisibleTo } from "./profiles.js";
 import { scanRepo } from "./scan.js";
 import { AGENT_IDS } from "./types.js";
@@ -46,7 +46,10 @@ export function explainPath(root, userPath, agents = [...AGENT_IDS]) {
     const abs = path.resolve(root, userPath);
     const rel = relPosix(root, abs);
     const scan = scanRepo(root);
-    const dir = path.posix.dirname(rel) === "." ? "." : path.posix.dirname(rel);
+    const parent = path.posix.dirname(rel);
+    const dir = path.posix.basename(parent) === ".claude" && /^(CLAUDE|AGENTS)\.md$/.test(path.posix.basename(rel))
+        ? path.posix.dirname(parent)
+        : parent;
     const info = loadDir(root, dir);
     const base = path.posix.basename(rel);
     const out = [];
@@ -81,17 +84,27 @@ export function explainPath(root, userPath, agents = [...AGENT_IDS]) {
         }
         if (agent === "claude" && (base === "AGENTS.md" || rel === ".claude/AGENTS.md")) {
             const claude = claudeFile(info);
-            if (claude?.exists && info.agents.exists && (sameTarget(claude, info.agents) || importsAgents(root, claude))) {
-                out.push(answer(rel, agent, true, "Claude Code receives AGENTS.md through a symlink or an @AGENTS.md import in CLAUDE.md.", "https://code.claude.com/docs/en/memory", "No change needed for this agent."));
+            if (claude?.exists &&
+                loadedFiles.includes(claude.rel) &&
+                info.agents.rel === rel &&
+                info.agents.exists &&
+                (sameTarget(claude, info.agents) || importsAgents(root, claude))) {
+                out.push(answer(rel, agent, true, `Claude Code receives AGENTS.md through a symlink or an import in ${claude.rel}.`, "https://code.claude.com/docs/en/memory", "No change needed for this agent."));
                 continue;
             }
             if (claudeBlocksAgents(info) || ancestorClaude(root, dir)) {
-                out.push(answer(rel, agent, false, "Claude Code reads AGENTS.md only when no CLAUDE.md, .claude/CLAUDE.md, or CLAUDE.local.md exists in this directory or above it.", "https://code.claude.com/docs/en/memory", "Add @AGENTS.md to CLAUDE.md, or make CLAUDE.md a symlink to AGENTS.md."));
+                out.push(answer(rel, agent, false, "Claude Code reads AGENTS.md only when no CLAUDE.md, .claude/CLAUDE.md, or CLAUDE.local.md exists in this directory or above it.", "https://code.claude.com/docs/en/memory", claude
+                    ? `Review ${claude.rel} and add ${agentsImport(claude.rel)} to share instructions.`
+                    : "Add @AGENTS.md to CLAUDE.md, or make CLAUDE.md a symlink to AGENTS.md."));
                 continue;
             }
         }
         if (agent === "codex" && base === "CLAUDE.md") {
-            out.push(answer(rel, agent, scan.codexFallbackFilenames.includes("CLAUDE.md"), "Codex loads AGENTS.md. CLAUDE.md loads only when project_doc_fallback_filenames lists it.", "https://learn.chatgpt.com/docs/agent-configuration/agents-md", "Add AGENTS.md, or list CLAUDE.md in project_doc_fallback_filenames."));
+            out.push(answer(rel, agent, false, loadedFiles.length
+                ? `Codex already selected ${loadedFiles[0]} in this directory. Fallbacks do not override it.`
+                : "Codex needs a non-empty CLAUDE.md listed in project_doc_fallback_filenames.", "https://learn.chatgpt.com/docs/agent-configuration/agents-md", loadedFiles.length
+                ? `Put shared guidance in ${loadedFiles[0]}.`
+                : "Add AGENTS.md, or configure a non-empty CLAUDE.md as a fallback."));
             continue;
         }
         if (agent === "cursor" && base === "CLAUDE.md") {

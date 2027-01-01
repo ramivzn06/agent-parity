@@ -1,7 +1,7 @@
 import path from "node:path";
 import { jaccard, looksIntentional, normalizedLines, rulesOnlyIn } from "./parse.js";
 import { skillVisibleTo } from "./profiles.js";
-import { brokenImports, claudeBlocksAgents, claudeFile, importsAgents, instructionNonEmpty, loadDir, prosePointsAtAgents, sameTarget, } from "./instructions.js";
+import { agentsImport, brokenImports, claudeBlocksAgents, claudeFile, importsAgents, instructionNonEmpty, legacyImportRepair, loadDir, prosePointsAtAgents, sameTarget, } from "./instructions.js";
 import { detailsByName, endpointKey } from "./mcp.js";
 import { AGENT_IDS } from "./types.js";
 function ancestorHasClaude(scan, dir) {
@@ -58,6 +58,7 @@ function visibleRealpaths(scan, agent) {
 }
 export function checkInstructions(scan) {
     const findings = [];
+    const seenBroken = new Set();
     const dirs = scan.instructionDirs.length > 0 ? scan.instructionDirs : ["."];
     for (const dir of dirs) {
         const info = loadDir(scan.root, dir);
@@ -99,7 +100,6 @@ export function checkInstructions(scan) {
                 });
             }
         }
-        const seenBroken = new Set();
         for (const file of [claude, agents, info.agentsOverride, info.agentsDot, info.gemini, info.copilot, info.agentMd]) {
             if (!file?.exists)
                 continue;
@@ -115,14 +115,19 @@ export function checkInstructions(scan) {
                     line: broken.line,
                     agents_affected: file.rel.endsWith("GEMINI.md") ? ["gemini"] : ["claude", "gemini"],
                     message: `${file.rel} imports @${broken.path}, which does not exist.`,
-                    fix: { kind: "manual", diff: "" },
+                    fix: (broken.path === "AGENTS.md" ? legacyImportRepair(scan.root, file) : null) ?? {
+                        kind: "manual",
+                        diff: "",
+                    },
                 });
             }
         }
         if (claude?.exists && agents.exists) {
             const linked = sameTarget(claude, agents) || importsAgents(scan.root, claude);
             const intentional = looksIntentional(claude.text) || looksIntentional(agents.text);
-            if (!linked && !intentional) {
+            if (!linked &&
+                !intentional &&
+                !brokenImports(scan.root, claude).some((i) => path.posix.basename(i.path) === "AGENTS.md")) {
                 const left = normalizedLines(claude.text);
                 const right = normalizedLines(agents.text);
                 const overlap = jaccard(left, right);
@@ -133,7 +138,7 @@ export function checkInstructions(scan) {
                         severity: "error",
                         file: claude.rel,
                         agents_affected: ["claude"],
-                        message: `${claude.rel} points at AGENTS.md in prose. Claude Code does not load AGENTS.md from a plain reference; use @AGENTS.md or a symlink.`,
+                        message: `${claude.rel} points at AGENTS.md in prose. Claude Code does not load AGENTS.md from a plain reference; use ${agentsImport(claude.rel)} or a symlink.`,
                         fix: claude.symlink ? { kind: "manual", diff: "" } : importFix(claude.rel, claude.text),
                     });
                 }
@@ -148,7 +153,7 @@ export function checkInstructions(scan) {
                         message: identical
                             ? `${claude.rel} and ${agents.rel} are identical copies but not linked. Later edits will drift unless the files share one source.`
                             : `${claude.rel} and ${agents.rel} are near-copies (overlap ${overlap.toFixed(2)}) but not linked.${formatRules(onlyClaude, onlyAgents)}`,
-                        fix: importFix(claude.rel, claude.text),
+                        fix: claude.symlink ? { kind: "manual", diff: "" } : importFix(claude.rel, claude.text),
                     });
                 }
                 else if (overlap < 0.85) {
@@ -159,7 +164,7 @@ export function checkInstructions(scan) {
                         severity: "error",
                         file: claude.rel,
                         agents_affected: ["claude", "codex", "cursor", "copilot", "opencode"],
-                        message: `${claude.rel} and ${agents.rel} diverge (overlap ${overlap.toFixed(2)}) and are not linked by a symlink or @AGENTS.md import.${formatRules(onlyClaude, onlyAgents)}`,
+                        message: `${claude.rel} and ${agents.rel} diverge (overlap ${overlap.toFixed(2)}) and are not linked by a symlink or ${agentsImport(claude.rel)} import.${formatRules(onlyClaude, onlyAgents)}`,
                         fix: { kind: "manual", diff: "" },
                     });
                 }
@@ -343,12 +348,13 @@ function formatRules(onlyClaude, onlyAgents) {
     return bits.length ? ` ${bits.join("; ")}` : "";
 }
 function importFix(rel, text) {
-    const contents = text.startsWith("@AGENTS.md") ? text : `@AGENTS.md\n\n${text}`;
+    const directive = agentsImport(rel);
+    const contents = `${directive}\n\n${text}`;
     return {
         kind: "import",
         path: rel,
         contents,
-        diff: `--- a/${rel}\n+++ b/${rel}\n@@\n+@AGENTS.md\n+\n`,
+        diff: `--- a/${rel}\n+++ b/${rel}\n@@\n+${directive}\n+\n`,
     };
 }
 function nestedImportFix(dir) {

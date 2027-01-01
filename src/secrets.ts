@@ -208,8 +208,8 @@ export function findSecrets(scan: ScanResult): SecretHit[] {
 type Syntax = "dollar" | "dollar-env" | "brace-env" | "gemini-dollar" | "vscode-env" | "plain";
 
 function syntaxOf(value: string): Syntax | null {
-  if (/\{env:[^}]+\}/.test(value)) return "brace-env";
   if (/\$\{env:[^}]+\}/.test(value)) return "dollar-env";
+  if (/\{env:[^}]+\}/.test(value)) return "brace-env";
   if (/\$\{input:[^}]+\}/.test(value) || /\$\{workspaceFolder/.test(value) || /\$\{userHome\}/.test(value)) {
     return "vscode-env";
   }

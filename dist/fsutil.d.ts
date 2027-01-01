@@ -12,4 +12,6 @@ export declare function realpathOrNull(p: string): string | null;
 /** Minimal glob: `*` within a segment, `**` across segments. Matched against posix relative paths. */
 export declare function globMatch(pattern: string, value: string): boolean;
 export declare function ignored(rel: string, patterns: string[]): boolean;
+/** Refuse redirected writes, including missing files below a linked directory. */
+export declare function checkWriteTarget(root: string, rel: string): void;
 //# sourceMappingURL=fsutil.d.ts.map

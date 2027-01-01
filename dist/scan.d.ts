@@ -10,4 +10,8 @@ export declare function readInstruction(root: string, rel: string): {
     text: string;
     bytes: number;
 };
+export declare function copilotCliMcp(root: string, dir: string): {
+    name: string;
+    file: string;
+}[];
 //# sourceMappingURL=scan.d.ts.map

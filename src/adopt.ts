@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { isFile, readText } from "./fsutil.js";
+import { checkWriteTarget, isFile, readText } from "./fsutil.js";
 import type { Finding, Severity } from "./types.js";
 
 export const BASELINE_FILE = ".agent-parity-baseline.json";
@@ -12,6 +12,9 @@ export interface BaselineFile {
 }
 
 export function fingerprint(finding: Pick<Finding, "id" | "file" | "message">): string {
+  // CON01 includes both locations for readers. Neither line nor the side selected
+  // by --changed identifies the disagreement. The message names both files.
+  if (finding.id === "CON01") return "CON01\0" + finding.message.replace(/:\d+(?= (?:requires |forbids ))/g, "");
   return `${finding.id}\0${finding.file}\0${finding.message}`;
 }
 
@@ -28,6 +31,7 @@ export function loadBaseline(root: string): Set<string> {
 }
 
 export function writeBaseline(root: string, findings: Finding[]): void {
+  checkWriteTarget(root, BASELINE_FILE);
   const body: BaselineFile = {
     schemaVersion: 1,
     findings: findings.map((finding) => ({ id: finding.id, file: finding.file, message: finding.message })),
@@ -53,17 +57,25 @@ export function suppressed(root: string, finding: Finding): boolean {
   const text = readText(abs);
   if (!text) return false;
   const lines = text.split(/\r?\n/);
+  return fileSuppressed(lines, finding.id) || lineSuppressed(lines, finding.id, finding.line);
+}
+
+export function fileSuppressed(lines: string[], id: string): boolean {
   for (const line of lines) {
     DISABLE_FILE.lastIndex = 0;
     let match: RegExpExecArray | null;
     while ((match = DISABLE_FILE.exec(line))) {
-      if (codes(match[1] ?? "").includes(finding.id) && !line.includes("disable-next-line")) return true;
+      if (codes(match[1] ?? "").includes(id) && !line.includes("disable-next-line")) return true;
     }
   }
-  if (finding.line && finding.line > 1) {
-    const prev = lines[finding.line - 2] ?? "";
+  return false;
+}
+
+export function lineSuppressed(lines: string[], id: string, lineNumber?: number): boolean {
+  if (lineNumber && lineNumber > 1) {
+    const prev = lines[lineNumber - 2] ?? "";
     const match = DISABLE_NEXT.exec(prev);
-    if (match && codes(match[1] ?? "").includes(finding.id)) return true;
+    if (match && codes(match[1] ?? "").includes(id)) return true;
   }
   return false;
 }
@@ -80,20 +92,15 @@ export function applySeverity(findings: Finding[], overrides: Record<string, Sev
 
 export function changedFiles(root: string, ref: string): Set<string> | null {
   try {
-    const text = execFileSync("git", ["-C", root, "diff", "--name-only", ref], {
+    const text = execFileSync("git", ["-C", root, "diff", "--name-only", "-z", "--relative", ref, "--", "."], {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     });
-    const untracked = execFileSync("git", ["-C", root, "ls-files", "--others", "--exclude-standard"], {
+    const untracked = execFileSync("git", ["-C", root, "ls-files", "--others", "--exclude-standard", "-z", "--", "."], {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     });
-    return new Set(
-      `${text}\n${untracked}`
-        .split(/\r?\n/)
-        .map((line) => line.trim().replace(/\\/g, "/"))
-        .filter(Boolean),
-    );
+    return new Set((text + untracked).split("\0").filter(Boolean));
   } catch {
     return null;
   }

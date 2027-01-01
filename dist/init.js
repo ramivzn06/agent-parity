@@ -1,9 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { isDir, isFile, lexists, readText } from "./fsutil.js";
-import { claudeFile, importsAgents, loadDir, sameTarget } from "./instructions.js";
-import { looksIntentional } from "./parse.js";
-import { scanRepo } from "./scan.js";
+import { checkWriteTarget, isDir, isFile, lexists, readText } from "./fsutil.js";
+import { brokenImports, legacyImportRepair, agentsImport, claudeFile, importsAgents, loadDir, sameTarget, } from "./instructions.js";
+import { looksIntentional, markdownImports } from "./parse.js";
 function writeOp(rel, contents, detail) {
     return { kind: "write", path: rel, detail, contents };
 }
@@ -19,6 +18,9 @@ function sourceText(root) {
         if (!isFile(abs))
             continue;
         const text = readText(abs);
+        // Never seed the shared file with an import of itself.
+        if (text && markdownImports(text).some((imp) => path.posix.basename(imp.path) === "AGENTS.md"))
+            continue;
         if (text && text.trim())
             return { rel, text };
     }
@@ -49,7 +51,6 @@ function alreadyLinked(root, rel) {
  */
 export function planInit(root, agents) {
     const ops = [];
-    const scan = scanRepo(root);
     const info = loadDir(root, ".");
     const existing = sourceText(root);
     if (!info.agents.exists) {
@@ -67,8 +68,16 @@ export function planInit(root, agents) {
     const wantGemini = agents.includes("gemini");
     if (wantClaude) {
         const claude = claudeFile(info);
+        const broken = claude && brokenImports(root, claude)[0];
+        const repair = claude && broken && legacyImportRepair(root, claude);
         if (!claude?.exists) {
             ops.push(writeOp("CLAUDE.md", "@AGENTS.md\n", "Claude Code expands @AGENTS.md; the import also works on Windows"));
+        }
+        else if (repair) {
+            ops.push(writeOp(claude.rel, repair.contents, "repair broken import @AGENTS.md to @../AGENTS.md"));
+        }
+        else if (broken) {
+            ops.push(skipOp(claude.rel, `repair broken import @${broken.path} on line ${broken.line} manually`));
         }
         else if (alreadyLinked(root, "CLAUDE.md") || (info.agents.exists && sameTarget(claude, info.agents))) {
             ops.push(skipOp(claude.rel, "Claude Code already loads AGENTS.md"));
@@ -80,8 +89,9 @@ export function planInit(root, agents) {
             ops.push(skipOp(claude.rel, "CLAUDE.md is a symlink; left unchanged"));
         }
         else {
-            const next = claude.text.startsWith("@AGENTS.md") ? claude.text : `@AGENTS.md\n\n${claude.text}`;
-            ops.push(writeOp(claude.rel, next, "prepend @AGENTS.md so Claude Code loads the shared file"));
+            const directive = agentsImport(claude.rel);
+            const next = `${directive}\n\n${claude.text}`;
+            ops.push(writeOp(claude.rel, next, `prepend ${directive} so Claude Code loads the shared file`));
         }
     }
     if (wantGemini) {
@@ -98,7 +108,9 @@ export function planInit(root, agents) {
             ops.push(skipOp("GEMINI.md", "GEMINI.md is a symlink; left unchanged"));
         }
         else {
-            const next = info.gemini.text.includes("@AGENTS.md") ? info.gemini.text : `@AGENTS.md\n\n${info.gemini.text}`;
+            const next = markdownImports(info.gemini.text).some((imp) => imp.path === "AGENTS.md" || imp.path === "./AGENTS.md")
+                ? info.gemini.text
+                : `@AGENTS.md\n\n${info.gemini.text}`;
             ops.push(writeOp("GEMINI.md", next, "prepend @AGENTS.md so Gemini CLI loads the shared file"));
         }
     }
@@ -112,7 +124,6 @@ export function planInit(root, agents) {
         !lexists(agentsSkills)) {
         ops.push(symlinkOp(".agents/skills", "../.claude/skills", "Codex and Gemini CLI load .agents/skills"));
     }
-    void scan;
     return ops;
 }
 export function renderInit(ops, write) {
@@ -131,6 +142,9 @@ export function renderInit(ops, write) {
 }
 export function applyInit(root, ops) {
     const log = [];
+    for (const op of ops)
+        if (op.kind === "write" || (op.kind === "symlink" && !lexists(path.join(root, op.path))))
+            checkWriteTarget(root, op.path);
     for (const op of ops) {
         if (op.kind === "skip") {
             log.push(`skip ${op.path}: ${op.detail}`);

@@ -18,11 +18,19 @@ export declare function claudeFile(info: DirInstructions): InstructionFile | nul
 export declare function claudeBlocksAgents(info: DirInstructions): boolean;
 export declare function instructionNonEmpty(file: InstructionFile | null | undefined): boolean;
 export declare function sameTarget(a: InstructionFile, b: InstructionFile): boolean;
-export declare function importsAgents(root: string, file: InstructionFile, depth?: number, seen?: Set<string>): boolean;
+export declare function agentsImport(rel: string): string;
+export declare function importsAgents(root: string, file: InstructionFile): boolean;
 export declare function brokenImports(root: string, file: InstructionFile): {
     path: string;
     line: number;
 }[];
+/** Only repair the exact standalone directive written by 1.3.0. */
+export declare function legacyImportRepair(root: string, file: InstructionFile): {
+    kind: "import";
+    path: string;
+    contents: string;
+    diff: string;
+} | null;
 export declare function prosePointsAtAgents(file: InstructionFile): boolean;
 /** Instruction files an agent loads for a directory, using repository defaults only. */
 export declare function loadedInstructionFiles(agent: AgentId, info: DirInstructions, opts: {

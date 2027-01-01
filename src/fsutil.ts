@@ -107,9 +107,11 @@ export function globMatch(pattern: string, value: string): boolean {
   for (let i = 0; i < normalized.length; i++) {
     const c = normalized[i];
     if (c === "*" && normalized[i + 1] === "*") {
-      re += ".*";
       i++;
-      if (normalized[i + 1] === "/") i++;
+      if (normalized[i + 1] === "/") {
+        re += "(?:.*/)?";
+        i++;
+      } else re += ".*";
     } else if (c === "*") {
       re += "[^/]*";
     } else if (c === "?") {
@@ -126,4 +128,20 @@ export function globMatch(pattern: string, value: string): boolean {
 
 export function ignored(rel: string, patterns: string[]): boolean {
   return patterns.some((pattern) => globMatch(pattern, rel) || globMatch(pattern, `${rel}/`));
+}
+
+/** Refuse redirected writes, including missing files below a linked directory. */
+export function checkWriteTarget(root: string, rel: string): void {
+  const parts = rel.split("/");
+  if (path.isAbsolute(rel) || parts.some((part) => !part || part === ".." || part === "." || part.includes("\\")))
+    throw new Error("Invalid write path: " + rel);
+  let current = root;
+  for (const [index, part] of parts.entries()) {
+    current = path.join(current, part);
+    const stat = fs.lstatSync(current, { throwIfNoEntry: false });
+    if (!stat) return;
+    const leaf = index === parts.length - 1;
+    if (stat.isSymbolicLink() || (leaf ? !stat.isFile() || stat.nlink > 1 : !stat.isDirectory()))
+      throw new Error("Refusing linked or special write target: " + rel);
+  }
 }

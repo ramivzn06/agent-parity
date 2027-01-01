@@ -10,11 +10,11 @@ inputs:
     required: false
     default: "."
   fail-on:
-    description: Exit non-zero on error, warn, or none
+    description: Fail on errors, on warnings and errors, or on neither
     required: false
     default: error
   agents:
-    description: Comma-separated agent ids. Empty means every supported agent.
+    description: Comma-separated agent ids. Empty uses the CLI configuration and discovery defaults.
     required: false
     default: ""
   sarif-file:
@@ -33,6 +33,7 @@ runs:
   using: composite
   steps:
     - name: Run agent-parity
+      id: parity
       shell: bash
       env:
         AP_PATH: ${{ inputs.path }}
@@ -40,34 +41,28 @@ runs:
         AP_AGENTS: ${{ inputs.agents }}
         AP_SARIF: ${{ inputs.sarif-file }}
       run: |
-        set +e
-        if [ ! -x "$GITHUB_ACTION_PATH/dist/cli.js" ]; then
-          chmod +x "$GITHUB_ACTION_PATH/dist/cli.js" || true
-        fi
-        ARGS=( "$AP_PATH" --fail-on "$AP_FAIL_ON" )
+        set -euo pipefail
+        ARGS=( "$AP_PATH" --fail-on "$AP_FAIL_ON" --json )
         if [ -n "$AP_AGENTS" ]; then
           ARGS+=( --agents "$AP_AGENTS" )
         fi
-        node "$GITHUB_ACTION_PATH/dist/cli.js" "${ARGS[@]}" | tee agent-parity.txt
-        STATUS=${PIPESTATUS[0]}
-        if [ -n "$AP_SARIF" ]; then
-          node "$GITHUB_ACTION_PATH/dist/cli.js" "$AP_PATH" --sarif --fail-on none > "$AP_SARIF"
-        fi
-        node "$GITHUB_ACTION_PATH/dist/cli.js" "$AP_PATH" --json --fail-on none > agent-parity.json
+        STATUS=0
+        node "$GITHUB_ACTION_PATH/dist/cli.js" "${ARGS[@]}" > agent-parity.json || STATUS=$?
+        if [ "$STATUS" -gt 1 ]; then exit "$STATUS"; fi
         node --input-type=module -e '
           import fs from "node:fs";
+          import { pathToFileURL } from "node:url";
+          const api = await import(pathToFileURL(process.env.GITHUB_ACTION_PATH + "/dist/index.js"));
           const report = JSON.parse(fs.readFileSync("agent-parity.json", "utf8"));
-          for (const finding of report.findings) {
-            const level = finding.severity === "error" ? "error" : finding.severity === "warn" ? "warning" : "notice";
-            const file = finding.file ? ` file=${finding.file}` : "";
-            const line = finding.line ? `,line=${finding.line}` : "";
-            const message = `${finding.id}: ${finding.message}`.replace(/\n/g, " ");
-            console.log(`::${level}${file}${line}::${message}`);
-          }
+          const text = api.formatText(report);
+          fs.writeFileSync("agent-parity.txt", text);
+          process.stdout.write(text);
+          process.stdout.write(api.formatGithub(report));
+          if (process.env.AP_SARIF) fs.writeFileSync(process.env.AP_SARIF, api.formatSarif(report));
         '
-        exit "$STATUS"
+        echo "status=$STATUS" >> "$GITHUB_OUTPUT"
     - name: Comment on pull request
-      if: ${{ inputs.comment-pr == 'true' && github.event_name == 'pull_request' }}
+      if: ${{ inputs.comment-pr == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
       shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
@@ -90,14 +85,19 @@ runs:
           if (report.findings.length > 20) lines.push(`- … ${report.findings.length - 20} more`);
           fs.writeFileSync("agent-parity-comment.md", lines.join("\n") + "\n");
         '
-        existing=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${{ github.event.pull_request.number }}/comments" --jq '.[] | select(.body | contains("<!-- agent-parity -->")) | .id' | head -n 1)
+        existing=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${{ github.event.pull_request.number }}/comments" --jq '.[] | select(.user.login == "github-actions[bot]") | select(.body | contains("<!-- agent-parity -->")) | .id' | head -n 1)
         if [ -n "$existing" ]; then
           gh api --method PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${existing}" -F body=@"agent-parity-comment.md" >/dev/null
         else
           gh api --method POST "repos/${GITHUB_REPOSITORY}/issues/${{ github.event.pull_request.number }}/comments" -F body=@"agent-parity-comment.md" >/dev/null
         fi
     - name: Upload SARIF
-      if: ${{ inputs.upload-sarif == 'true' && inputs.sarif-file != '' }}
+      if: ${{ !cancelled() && steps.parity.outputs.status != '' && inputs.upload-sarif == 'true' && inputs.sarif-file != '' }}
       uses: github/codeql-action/upload-sarif@v3
       with:
         sarif_file: ${{ inputs.sarif-file }}
+
+    - name: Enforce threshold
+      if: ${{ !cancelled() && steps.parity.outputs.status == '1' }}
+      shell: bash
+      run: exit 1

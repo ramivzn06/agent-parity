@@ -1,5 +1,9 @@
 /** Official docs cited by each check. Keep these URLs in sync with src/profiles.ts. */
 export const CHECK_DOCS: Record<string, { detail: string; docs: string }> = {
+  CON01: {
+    detail: "Opposite explicit package manager directives. Check whether both apply to the same task.",
+    docs: "https://github.com/ramivzn06/agent-parity/blob/main/docs/checks/CON01.md",
+  },
   INS01: {
     detail:
       "Claude Code reads CLAUDE.md and does not also read AGENTS.md when a CLAUDE.md exists above, unless CLAUDE.md imports or links to it.",

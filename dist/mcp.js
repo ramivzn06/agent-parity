@@ -1,7 +1,8 @@
+import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { isFile, lexists, readText } from "./fsutil.js";
-import { parseJsonc } from "./parse.js";
+import { findSecrets } from "./secrets.js";
+import { lexists } from "./fsutil.js";
 import { AGENT_IDS } from "./types.js";
 export const MCP_DEST = {
     claude: { file: ".mcp.json", kind: "mcpServers" },
@@ -82,18 +83,38 @@ function tomlBlock(server) {
 function tomlKey(name) {
     return /^[A-Za-z0-9_-]+$/.test(name) ? name : JSON.stringify(name);
 }
-function readJsonObject(abs) {
-    if (!isFile(abs))
-        return {};
+function snapshot(root, file) {
+    let abs = root;
+    for (const part of file.split("/")) {
+        abs = path.join(abs, part);
+        try {
+            const stat = fs.lstatSync(abs);
+            if (stat.isSymbolicLink() || (!stat.isDirectory() && !stat.isFile()) || (stat.isFile() && stat.nlink > 1))
+                throw new Error(`Refusing linked or special MCP destination: ${file}`);
+        }
+        catch (err) {
+            if (err.code === "ENOENT")
+                return null;
+            throw err;
+        }
+    }
+    return fs.readFileSync(abs, "utf8");
+}
+function readJsonObject(text, file) {
     try {
-        const parsed = parseJsonc(readText(abs) ?? "{}");
-        if (parsed && typeof parsed === "object" && !Array.isArray(parsed))
-            return parsed;
+        const value = JSON.parse(text);
+        if (value && typeof value === "object" && !Array.isArray(value)) {
+            const obj = value;
+            for (const key of ["mcpServers", "servers", "mcp"]) {
+                const block = obj[key];
+                if (key in obj && (!block || typeof block !== "object" || Array.isArray(block)))
+                    throw new Error();
+            }
+            return obj;
+        }
     }
-    catch {
-        return {};
-    }
-    return {};
+    catch { }
+    throw new Error(`Cannot safely merge ${file}. Expected strict JSON objects. Merge comments or trailing commas manually.`);
 }
 function mergeNamed(existing, incoming) {
     const out = { ...(existing ?? {}) };
@@ -104,24 +125,59 @@ function mergeNamed(existing, incoming) {
     }
     return out;
 }
+// Fields copied verbatim can still carry credentials, even without env or headers.
+// Do not echo the offending argument or URL in errors or previews.
+function inlineCredential(server) {
+    const values = server.url ? [server.url] : [server.command ?? "", ...server.args];
+    const text = values
+        .map((value) => {
+        try {
+            return decodeURIComponent(value);
+        }
+        catch {
+            return value;
+        }
+    })
+        .join(" ");
+    if (/[a-z][a-z0-9+.-]*:\/\/[^/\s?#]+@/i.test(text))
+        return true;
+    // A fallback such as ${TOKEN:-literal} is deliberately not a simple reference.
+    const reference = /^(?:\$\{(?:env:|input:)?[\w.-]+\}|\{env:[\w.-]+\}|\$[A-Za-z_][A-Za-z0-9_]*)$/;
+    const assignment = /(?:^|[\s?&#;'"=]|--)(?:[\w.-]+[-_])?(?:(?:access|refresh|bearer)?token|(?:client)?secret|password|passwd|api[-_]?key|key|auth(?:orization)?|sig(?:nature)?|cookie|basic|bearer)(?:\s*[:=]\s*|\s+)(?:(?:bearer|basic)\s+)?([^\s&#;]+)/gi;
+    for (const match of text.matchAll(assignment)) {
+        if (match[1] && !reference.test(match[1]))
+            return true;
+    }
+    return false;
+}
 export function planMcpSync(root, scan, from, agents) {
     const source = sourceForAgent(scan, from);
-    if (!source)
+    if (!source) {
+        const invalid = scan.mcp.find((item) => item.agents.includes(from) && item.parseError !== null);
+        if (invalid)
+            throw new Error(`Cannot read MCP source ${invalid.file}. Check its syntax.`);
         return [];
+    }
     const incoming = [...detailsByName(source).values()];
+    if (!incoming.length)
+        return [];
+    const detected = new Set(findSecrets({ ...scan, mcp: [source] })
+        .filter((hit) => /^(command|args|url|httpUrl|http_url)(?:\[|$)/.test(hit.field))
+        .map((hit) => hit.server));
     const plans = [];
     const seenFiles = new Set();
     for (const agent of agents) {
         if (agent === from)
             continue;
-        const dest = MCP_DEST[agent];
+        const dest = agent === "opencode" && !lexists(path.join(root, "opencode.json")) && lexists(path.join(root, "opencode.jsonc"))
+            ? { file: "opencode.jsonc", kind: "opencode" }
+            : MCP_DEST[agent];
         if (!dest)
             continue;
-        if (seenFiles.has(dest.file))
+        if (source.file === dest.file || seenFiles.has(dest.file))
             continue;
         seenFiles.add(dest.file);
-        const abs = path.join(root, dest.file);
-        const previousText = isFile(abs) ? (readText(abs) ?? "") : null;
+        const previousText = snapshot(root, dest.file);
         const existingNames = new Set(sourceForAgent(scan, agent)?.servers ?? []);
         const missing = incoming.filter((server) => !existingNames.has(server.name));
         const skipped = incoming.filter((server) => existingNames.has(server.name)).map((server) => server.name);
@@ -129,7 +185,13 @@ export function planMcpSync(root, scan, from, agents) {
             plans.push({ agent, file: dest.file, added: [], skipped, nextText: previousText, previousText });
             continue;
         }
-        const nextText = renderDest(dest.kind, dest.file, previousText, missing, abs);
+        if (!missing.length)
+            continue;
+        if (missing.some((server) => !server.url && !server.command))
+            throw new Error(`Cannot copy an MCP server without a command or URL from ${source.file}.`);
+        if (missing.some((server) => detected.has(server.name) || inlineCredential(server)))
+            throw new Error(`Refusing to copy possible inline credentials from ${source.file}. Remove literals from commands, arguments and URLs before syncing.`);
+        const nextText = renderDest(dest.kind, dest.file, previousText, missing);
         plans.push({
             agent,
             file: dest.file,
@@ -141,34 +203,39 @@ export function planMcpSync(root, scan, from, agents) {
     }
     return plans;
 }
-function renderDest(kind, file, previousText, missing, abs) {
+function renderDest(kind, file, previousText, missing) {
     switch (kind) {
         case "mcpServers": {
-            const current = previousText === null ? {} : readJsonObject(abs);
+            const current = previousText === null ? {} : readJsonObject(previousText, file);
             const merged = mergeNamed(current.mcpServers && typeof current.mcpServers === "object"
                 ? current.mcpServers
                 : undefined, jsonServersFromClaude(missing));
             return `${JSON.stringify({ ...current, mcpServers: merged }, null, 2)}\n`;
         }
         case "vscode": {
-            const current = previousText === null ? {} : readJsonObject(abs);
+            const current = previousText === null ? {} : readJsonObject(previousText, file);
             const merged = mergeNamed(current.servers && typeof current.servers === "object"
                 ? current.servers
                 : undefined, vscodeServers(missing));
             return `${JSON.stringify({ ...current, servers: merged }, null, 2)}\n`;
         }
         case "opencode": {
-            const current = previousText === null ? {} : readJsonObject(abs);
+            const current = previousText === null ? {} : readJsonObject(previousText, file);
             const mcp = current.mcp && typeof current.mcp === "object" && !Array.isArray(current.mcp)
                 ? current.mcp
                 : {};
+            if (!Object.hasOwn(mcp, "servers") && Object.keys(mcp).some((key) => key !== "timeout")) {
+                return `${JSON.stringify({ ...current, mcp: mergeNamed(mcp, openCodeServers(missing)) }, null, 2)}\n`;
+            }
+            if ("servers" in mcp && (!mcp.servers || typeof mcp.servers !== "object" || Array.isArray(mcp.servers)))
+                throw new Error(`Cannot safely merge ${file}. Expected an object at mcp.servers.`);
             const servers = mcp.servers && typeof mcp.servers === "object" && !Array.isArray(mcp.servers)
                 ? mcp.servers
                 : {};
             return `${JSON.stringify({ ...current, mcp: { ...mcp, servers: mergeNamed(servers, openCodeServers(missing)) } }, null, 2)}\n`;
         }
         case "gemini": {
-            const current = previousText === null ? {} : readJsonObject(abs);
+            const current = previousText === null ? {} : readJsonObject(previousText, file);
             const existing = current.mcpServers && typeof current.mcpServers === "object"
                 ? current.mcpServers
                 : {};
@@ -183,11 +250,10 @@ function renderDest(kind, file, previousText, missing, abs) {
             return exhaustive;
         }
     }
-    void file;
 }
 export function renderMcpSync(plans) {
     if (plans.length === 0)
-        return "No MCP source config found for --from.\n";
+        return "No MCP changes. Check the source config and selected destinations.\n";
     const lines = [];
     for (const plan of plans) {
         if (plan.added.length === 0) {
@@ -202,19 +268,56 @@ export function renderMcpSync(plans) {
     }
     return `${lines.join("\n")}\n`;
 }
-export function applyMcpSync(root, plans) {
+/** Stage all bytes before init. Each replacement is atomic, not the entire batch. */
+export function applyMcpSync(root, plans, beforeCommit) {
     const log = [];
-    for (const plan of plans) {
-        if (plan.added.length === 0) {
-            log.push(`skip ${plan.file}: already in sync`);
-            continue;
-        }
-        const abs = path.join(root, plan.file);
-        fs.mkdirSync(path.dirname(abs), { recursive: true });
-        fs.writeFileSync(abs, plan.nextText);
-        log.push(`wrote ${plan.file}: added ${plan.added.join(", ")}`);
+    const staged = [];
+    function validate(plan) {
+        if (snapshot(root, plan.file) !== plan.previousText)
+            throw new Error(`MCP destination changed: ${plan.file}`);
     }
-    return log;
+    try {
+        for (const plan of plans) {
+            if (!plan.added.length) {
+                log.push(`skip ${plan.file}: already in sync`);
+                continue;
+            }
+            validate(plan);
+            const abs = path.join(root, plan.file);
+            if (plan.previousText !== null)
+                fs.accessSync(abs, fs.constants.W_OK);
+            fs.mkdirSync(path.dirname(abs), { recursive: true });
+            const temp = abs + "." + randomUUID() + ".tmp";
+            const fd = fs.openSync(temp, "wx", 0o600);
+            staged.push({ plan, abs, temp });
+            try {
+                fs.writeFileSync(fd, plan.nextText);
+                if (plan.previousText !== null)
+                    fs.fchmodSync(fd, fs.statSync(abs).mode & 0o777);
+            }
+            finally {
+                fs.closeSync(fd);
+            }
+        }
+        for (const { plan } of staged)
+            validate(plan);
+        if (staged.length)
+            beforeCommit?.();
+        for (const { plan, abs, temp } of staged) {
+            validate(plan);
+            // A hard link creates a new file without replacing a concurrent writer.
+            if (plan.previousText === null)
+                fs.linkSync(temp, abs);
+            else
+                fs.renameSync(temp, abs);
+            log.push(`wrote ${plan.file}: added ${plan.added.join(", ")}`);
+        }
+        return log;
+    }
+    finally {
+        for (const { temp } of staged)
+            fs.rmSync(temp, { force: true });
+    }
 }
 export function parseFromAgent(value) {
     if (AGENT_IDS.includes(value))

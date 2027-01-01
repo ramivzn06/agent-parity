@@ -1,3 +1,4 @@
+export { compareAgents, formatComparison } from "./compare.js";
 export { analyze, formatBadge, formatJson, formatSarif, formatText, scoreOf, shouldFail } from "./report.js";
 export { explainDir, explainReport } from "./explain.js";
 export { explainPath } from "./why.js";

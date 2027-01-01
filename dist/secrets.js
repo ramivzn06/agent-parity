@@ -192,10 +192,10 @@ export function findSecrets(scan) {
     return hits;
 }
 function syntaxOf(value) {
-    if (/\{env:[^}]+\}/.test(value))
-        return "brace-env";
     if (/\$\{env:[^}]+\}/.test(value))
         return "dollar-env";
+    if (/\{env:[^}]+\}/.test(value))
+        return "brace-env";
     if (/\$\{input:[^}]+\}/.test(value) || /\$\{workspaceFolder/.test(value) || /\$\{userHome\}/.test(value)) {
         return "vscode-env";
     }

@@ -1,3 +1,5 @@
+import { VERSION } from "./version.js";
+import { conflicts } from "./conflicts.js";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { applyBaseline, applySeverity, filterChanged, loadBaseline, suppressed } from "./adopt.js";
@@ -11,7 +13,7 @@ import { checkSkillSpec } from "./skillspec.js";
 import { CHECK_DOCS, decorateFinding } from "./docs.js";
 import { helpUri } from "./rules.js";
 import { ignored } from "./fsutil.js";
-import { claudeBlocksAgents, claudeFile, importsAgents, loadDir, loadedInstructionFiles, sameTarget, } from "./instructions.js";
+import { agentsImport, claudeBlocksAgents, claudeFile, importsAgents, loadDir, loadedInstructionFiles, sameTarget, } from "./instructions.js";
 import { PROFILES, skillVisibleTo } from "./profiles.js";
 import { scanRepo } from "./scan.js";
 import { AGENT_IDS } from "./types.js";
@@ -46,6 +48,8 @@ export function scoreOf(findings) {
     let warns = 0;
     let infos = 0;
     for (const finding of findings) {
+        if (finding.id === "CON01")
+            continue;
         switch (finding.severity) {
             case "error":
                 errors++;
@@ -90,8 +94,7 @@ function mcpLabel(scan, agent) {
         return "none";
     return servers.join(", ");
 }
-function instructionLabel(scan, agent) {
-    const info = loadDir(scan.root, ".");
+function instructionLabel(scan, agent, info) {
     const geminiNames = scan.geminiContextFiles ?? ["GEMINI.md"];
     const files = isExtendedAgent(agent)
         ? extendedInstructionFiles(scan.root, agent)
@@ -159,6 +162,7 @@ export function analyze(root, options = {}) {
     const agents = options.agents && options.agents.length > 0 ? options.agents : [...AGENT_IDS, ...detected];
     const ignore = options.ignore ?? [];
     let findings = [
+        ...(options.conflicts ? conflicts(scan, agents, ignore, options.changed) : []),
         ...checkInstructions(scan),
         ...checkSkills(scan),
         ...checkMcp(scan),
@@ -174,7 +178,8 @@ export function analyze(root, options = {}) {
         .map((finding) => ({ ...finding, helpUri: helpUri(finding.id) }))
         .filter((finding) => !ignored(finding.file, ignore))
         .filter((finding) => !suppressed(root, finding));
-    findings = applySeverity(findings, options.severity ?? {});
+    // Experimental suggestions are always advisory, even under strict CI policies.
+    findings = applySeverity(findings, options.severity ?? {}).map((finding) => finding.id === "CON01" ? { ...finding, severity: "info" } : finding);
     if (options.changed)
         findings = filterChanged(findings, options.changed);
     findings = findings
@@ -199,10 +204,11 @@ export function analyze(root, options = {}) {
         baselineHidden = applied.hidden;
     }
     const columns = {};
+    const rootInfo = loadDir(scan.root, ".");
     for (const agent of agents) {
         const counts = skillCounts(scan, agent);
         columns[agent] = {
-            instructions: instructionLabel(scan, agent),
+            instructions: instructionLabel(scan, agent, rootInfo),
             skills: counts.total === 0 ? "–" : `${counts.visible}/${counts.total}`,
             mcp: mcpLabel(scan, agent),
         };
@@ -236,9 +242,8 @@ export function analyze(root, options = {}) {
     };
     return { report, scan };
 }
-const useColor = process.stdout.isTTY && !process.env.NO_COLOR;
 function paint(code, text) {
-    if (!useColor)
+    if (!process.stdout.isTTY || process.env.NO_COLOR !== undefined)
         return text;
     return `\u001b[${code}m${text}\u001b[0m`;
 }
@@ -260,6 +265,10 @@ export function formatText(report) {
     lines.push("");
     if (report.findings.length === 0) {
         lines.push("No parity findings.");
+        if (agents.length && agents.every((agent) => report.agents[agent]?.instructions === "✗ none")) {
+            lines.push("No root instructions detected for these agents. The score only counts reported issues.");
+            lines.push("Preview a shared setup: agent-parity init (no files written)");
+        }
     }
     for (const finding of report.findings) {
         const mark = finding.severity === "error" ? "✗" : finding.severity === "warn" ? "!" : "·";
@@ -276,10 +285,10 @@ export function formatText(report) {
             lines.push(`         fix: ln -s ${finding.fix.target} ${finding.fix.path}   (--fix --dry-run to preview)`);
         }
         else if (finding.fix && finding.fix.kind === "import" && finding.fix.path) {
-            lines.push(`         fix: add @AGENTS.md to ${finding.fix.path}   (--fix --dry-run to preview)`);
+            lines.push(`         fix: ${finding.id === "INS06" ? "repair import in" : "add " + agentsImport(finding.fix.path) + " to"} ${finding.fix.path}   (--fix --dry-run to preview)`);
         }
         else if (finding.fix?.kind === "manual") {
-            lines.push(`         fix: ${manualFixHint(finding.id)}`);
+            lines.push(`         fix: ${manualFixHint(finding.id, finding.file)}`);
         }
     }
     const errors = report.findings.filter((finding) => finding.severity === "error").length;
@@ -308,7 +317,7 @@ export function formatJson(report) {
     const infos = report.findings.filter((finding) => finding.severity === "info").length;
     return `${JSON.stringify({
         schemaVersion: 1,
-        version: "1.3.0",
+        version: VERSION,
         root: report.root,
         label: report.label,
         score: report.score,
@@ -331,13 +340,15 @@ export function formatJson(report) {
                     path: finding.fix.path,
                     target: finding.fix.target,
                     diff: finding.fix.diff,
-                    hint: finding.fix.kind === "manual" ? manualFixHint(finding.id) : undefined,
+                    hint: finding.fix.kind === "manual" ? manualFixHint(finding.id, finding.file) : undefined,
                 }
                 : undefined,
         })),
     }, null, 2)}\n`;
 }
-function manualFixHint(id) {
+function manualFixHint(id, file) {
+    if ((id === "INS01" || id === "INS02") && agentsImport(file) === "@../AGENTS.md")
+        return "Review " + file + " and import @../AGENTS.md if this file should share the parent instructions.";
     switch (id) {
         case "INS01":
             return "link CLAUDE.md to AGENTS.md with a symlink or an @AGENTS.md import, or state that the files are agent-specific";
@@ -438,7 +449,7 @@ export function formatSarif(report) {
                 tool: {
                     driver: {
                         name: "agent-parity",
-                        version: "1.3.0",
+                        version: VERSION,
                         informationUri: "https://github.com/ramivzn06/agent-parity",
                         rules,
                     },
@@ -449,6 +460,7 @@ export function formatSarif(report) {
     }, null, 2)}\n`;
 }
 export function shouldFail(findings, failOn) {
+    findings = findings.filter((finding) => finding.id !== "CON01");
     switch (failOn) {
         case "none":
             return false;

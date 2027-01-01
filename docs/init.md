@@ -33,4 +33,8 @@ A second `--write` run makes no further change.
 | OpenCode    | `opencode.json` / `opencode.jsonc` |
 | Windsurf    | `.devin/mcp_config.json`           |
 
-The sync copies the server name, command, args, and URL. It does not copy `env`, `headers`, OAuth secrets, or other credential fields. It does not overwrite a server that already exists. JSON files are rewritten as formatted JSON, so comments in a JSONC file are not preserved.
+Check the source command, arguments and URLs before syncing. Sync refuses detected credentials in those values. Detection is heuristic and can miss opaque tokens. The sync omits dedicated environment and header fields. Existing server names are skipped. With no additions, the command succeeds without running init.
+
+The diagnostic accepts JSONC. Writing requires a strict JSON object. Merge comments or trailing commas manually. MCP writes reject linked targets and stage all changes before init. Each replacement is atomic. New files require hard-link support. A failure during the final writes can leave a partial update or empty directories. Review your working tree before retrying.
+
+In `.claude/CLAUDE.md`, the import for the parent file is `@../AGENTS.md`. A standalone broken `@AGENTS.md` left by an earlier release can be repaired when the parent exists. Review ambiguous cases manually.

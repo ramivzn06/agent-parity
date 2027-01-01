@@ -2,6 +2,17 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 1.4.0 - 2027-01-01
+
+- Compare any two agents with `compare claude codex [directory]` or the JavaScript API `compareAgents`. Use `--demo` for a built-in example.
+- Block detected credentials in MCP commands, arguments and URLs before syncing. Review values manually because detection is heuristic.
+
+- Validate and stage MCP changes before initialization. Preserve malformed and commented destinations. Empty synchronizations succeed without writing.
+- Repair relative imports in .claude/CLAUDE.md. Respect explicit agent differences and guard linked write targets.
+- Align Action outputs with the agent filter and enforce thresholds after reporting.
+- Improve context selection, budget accounting, Git path handling, and Copilot CLI MCP provenance in explain.
+- Add experimental --conflicts for opposite package manager directives. CON01 never affects the score or exit status.
+
 ## 1.3.0 - 2026-12-25
 
 - Add `agent-parity why <path>` to say whether an agent loads a file, with the rule, the official doc, and the fix.
