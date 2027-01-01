@@ -2,6 +2,11 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 2.2.0 (unreleased)
+
+- Observe Claude Code startup and probe Codex request construction on synthetic projects.
+- Compare guided and control answers with local models or explicit agent adapters. Export JSON and JSONL or enforce a guided pass threshold in CI.
+
 ## 2.1.1
 
 First public v2 release. Includes the 2.0 and 2.1 milestones below.

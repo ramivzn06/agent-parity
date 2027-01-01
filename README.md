@@ -46,6 +46,10 @@ Node.js 20+ · Zero runtime dependencies · No API key · No model calls
 [![npm version](https://img.shields.io/npm/v/agent-parity)](https://www.npmjs.com/package/agent-parity)
 [![npm downloads](https://img.shields.io/npm/dm/agent-parity)](https://www.npmjs.com/package/agent-parity)
 
+## Observe a client and measure behavior
+
+Run `agent-parity observe claude` for startup events or `agent-parity probe codex` for a loopback request. Both use temporary projects. For a paired evaluation of real responses, run `agent-parity bench --local NAME=PORT --json` against your local model server. [See the protocol and agent adapters](docs/evaluation.md).
+
 ## Test your agent instructions like code
 
 Will Claude Code and Codex both find AGENTS.md when editing your login page? Choose a real file and run this from your project root.

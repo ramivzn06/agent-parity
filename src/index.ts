@@ -29,3 +29,4 @@ export { contextReport, formatContext, type ContextReport } from "./context.js";
 export { compareRevisions, formatRegressions, type RegressionReport } from "./regressions.js";
 export { formatHtml } from "./html.js";
 export { verifyProject, formatVerification } from "./verify.js";
+export { evaluate, tasks } from "./bench.js";

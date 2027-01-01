@@ -240,6 +240,16 @@ Start here
   agent-parity doctor             Preview repairs before writing
   agent-parity --html             Save a searchable offline report
 
+Runtime evaluation (synthetic projects)
+  agent-parity observe claude [--json]        Inspect client load events
+  agent-parity probe codex [--json]           Inspect a local test request
+  agent-parity bench --demo                   Simulate the scoring pipeline
+  agent-parity bench --tasks                  Print the six cases and answers
+  agent-parity bench --local NAME=PORT        Test a local chat endpoint
+  agent-parity bench --adapter NAME=file.mjs  Execute a trusted agent adapter
+  Repeat --local or --adapter to compare. Options: --repeat 1..10,
+  --min-pass 0..100, --json or --jsonl. See docs/evaluation.md.
+
 Usage:
   agent-parity verify [--json]
   agent-parity verify --init <file> [--agents claude,codex] [--require AGENTS.md]
@@ -323,11 +333,14 @@ Use --details to see the evidence and documentation for a finding.
 
 export async function main(argv = process.argv.slice(2)): Promise<number> {
   if (
-    ["verify", "trace", "context", "doctor", "undo", "diff"].includes(argv[0] ?? "") &&
+    ["bench", "observe", "probe", "verify", "trace", "context", "doctor", "undo", "diff"].includes(argv[0] ?? "") &&
     !argv.includes("--help") &&
     !argv.includes("-h")
   ) {
     try {
+      if (argv[0] === "bench") return await (await import("./bench.js")).bench(argv.slice(1));
+      if (argv[0] === "observe") return await (await import("./observe.js")).observe(argv.slice(1));
+      if (argv[0] === "probe") return await (await import("./probe.js")).probe(argv.slice(1));
       return await (await import("./tools.js")).tool(argv, parseAgents);
     } catch (e) {
       process.stderr.write((e instanceof Error ? e.message : String(e)) + "\n");
