@@ -1,0 +1,92 @@
+[
+  {
+    "model": "gpt-6.3-astra",
+    "repeat": 1,
+    "status": "passed",
+    "durationMs": 50789,
+    "acceptance": 1,
+    "regressions": 0,
+    "files": 2,
+    "proof": "local.json"
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "repeat": 2,
+    "status": "passed",
+    "durationMs": 54299,
+    "acceptance": 1,
+    "regressions": 0,
+    "files": 2,
+    "proof": "runs/gpt-6.3-astra-2/local.json"
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "repeat": 3,
+    "status": "passed",
+    "durationMs": 68601,
+    "acceptance": 1,
+    "regressions": 0,
+    "files": 2,
+    "proof": "runs/gpt-6.3-astra-3/local.json"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "repeat": 1,
+    "status": "passed",
+    "durationMs": 41405,
+    "acceptance": 1,
+    "regressions": 0,
+    "files": 2,
+    "proof": "runs/gpt-6.2-astra-1/local.json"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "repeat": 2,
+    "status": "failed",
+    "durationMs": 48677,
+    "acceptance": 0,
+    "regressions": 0,
+    "files": 2,
+    "proof": "runs/gpt-6.2-astra-2/local.json"
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "repeat": 3,
+    "status": "passed",
+    "durationMs": 48790,
+    "acceptance": 1,
+    "regressions": 0,
+    "files": 2,
+    "proof": "runs/gpt-6.2-astra-3/local.json"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "status": "failed",
+    "durationMs": 83095,
+    "acceptance": 0,
+    "regressions": 0,
+    "files": 2,
+    "proof": "runs/gpt-6.2-sol-1/local.json"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "status": "failed",
+    "durationMs": 72677,
+    "acceptance": 0,
+    "regressions": 0,
+    "files": 2,
+    "proof": "runs/gpt-6.2-sol-2/local.json"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "repeat": 3,
+    "status": "failed",
+    "durationMs": 69015,
+    "acceptance": 0,
+    "regressions": 0,
+    "files": 2,
+    "proof": "runs/gpt-6.2-sol-3/local.json"
+  }
+]

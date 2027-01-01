@@ -1,0 +1,69 @@
+{
+  "protocol": "post-hoc-public-example-v1",
+  "image": "sha256:7dbb84ca869b9676e453614ecbfc6c92ff1c20fb007469089aeaf179e3f69e07",
+  "observations": [
+    {
+      "model": "gpt-6.3-astra",
+      "repeat": 1,
+      "patchSha256": "4e612d9b456387938ac4659df283e0571ec4a85d98424529251972fa4377a75d",
+      "acceptedOne": true,
+      "rejectedTwo": true
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "repeat": 2,
+      "patchSha256": "e64e1bef006b5d81d3e193d9279cd0da4750ed1afc5ea029de13efaeea446abf",
+      "acceptedOne": true,
+      "rejectedTwo": true
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "repeat": 3,
+      "patchSha256": "c029c41ce67a84cc06805b59423ac72a3394c30c30a379a965caed2ab9e25d53",
+      "acceptedOne": true,
+      "rejectedTwo": true
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "repeat": 1,
+      "patchSha256": "6da1062019fddf836a57c050156083a2aabf884169c1784cb62fba5140845988",
+      "acceptedOne": true,
+      "rejectedTwo": true
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "repeat": 2,
+      "patchSha256": "fb459fa6dd3dc2d5b03c31a3a26cebf8a5c77bd31cfc3259aa2653505d1bd608",
+      "acceptedOne": true,
+      "rejectedTwo": true
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "repeat": 3,
+      "patchSha256": "01682a48bb76d4bf31ff7d18885daa5f5d8c0289c650391da42fea6bd79a4dae",
+      "acceptedOne": true,
+      "rejectedTwo": true
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "repeat": 1,
+      "patchSha256": "3d1a5c89d83cc1540b88297bed8e43cc92a355959583bc3d51642f6014951d7d",
+      "acceptedOne": true,
+      "rejectedTwo": true
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "repeat": 2,
+      "patchSha256": "50587bdb703a42f815e285e9092be7623cf32a56b3745b2086c8a39d1d7c3ca6",
+      "acceptedOne": true,
+      "rejectedTwo": true
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "repeat": 3,
+      "patchSha256": "80bc3c4649baea4800e97581085e66addb7d020adb0c9524619af86fd166f6ea",
+      "acceptedOne": true,
+      "rejectedTwo": true
+    }
+  ]
+}

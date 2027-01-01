@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="../../studio/logo.svg" />
+    <title>Agent Parity · Reliability Index</title>
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./view.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a href="../../"><img src="../../studio/logo.svg" alt="Agent Parity" width="154" /></a>
+        <a href="../../">Arena</a><a href="../../studio/">Studio</a>
+        <select id="lang" aria-label="Language">
+          <option value="fr">FR</option>
+          <option value="en">EN</option>
+        </select>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav>
+        <a href="../">Dev1000</a><a href="../native/">GPT</a><a href="../autonomous/">Autonomous Arena</a>
+        <a href="./" id="current" aria-current="page">Reliability Index</a>
+      </nav>
+      <h1>Reliability Index</h1>
+      <p id="lead"></p>
+      <div class="row heading">
+        <h2>Native 100</h2>
+        <label
+          ><span id="levelLabel"></span>
+          <select id="level"></select
+        ></label>
+      </div>
+      <section id="board" aria-live="polite" aria-label="Native 100"></section>
+      <p id="definition"></p>
+      <section id="explore" hidden>
+        <div class="row heading">
+          <h2 id="evidence"></h2>
+          <label
+            ><span id="ticketLabel"></span>
+            <select id="ticket"></select
+          ></label>
+        </div>
+        <p id="proofNote"></p>
+        <div id="runs" aria-live="polite"></div>
+      </section>
+      <section id="supplements" hidden></section>
+      <section id="scope" class="box pad">
+        <h2 id="scopeLabel"></h2>
+        <p id="labs"></p>
+        <p id="real"></p>
+      </section>
+      <footer class="actions">
+        <a href="./results.json" id="raw"></a>
+        <a href="./suite/tasks.json" id="suite"></a>
+        <a href="./real/tickets.json" id="realTickets"></a>
+        <a href="https://github.com/ramivzn06/agent-parity/tree/main/public-arena/research/reliability" id="docs"></a>
+      </footer>
+      <noscript><a href="./results.json">Résultats · Results (JSON)</a></noscript>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+diff --git a/src/_pytest/pytester.py b/src/_pytest/pytester.py
+index af73b63..b6a056f 100644
+--- a/src/_pytest/pytester.py
++++ b/src/_pytest/pytester.py
+@@ -580,6 +580,13 @@ class RunResult:
+         }
+         return {to_plural.get(k, k): v for k, v in ret.items()}
+ 
++    def assert_warnings(self, count: int = 0) -> None:
++        """Assert the warning count independently of other test outcomes."""
++        __tracebackhide__ = True
++        from _pytest.pytester_assertions import assert_warnings
++
++        assert_warnings(self.parseoutcomes(), count)
++
+     def assert_outcomes(
+         self,
+         passed: int = 0,
+@@ -588,9 +595,13 @@ class RunResult:
+         errors: int = 0,
+         xpassed: int = 0,
+         xfailed: int = 0,
++        warnings: Optional[int] = None,
+     ) -> None:
+         """Assert that the specified outcomes appear with the respective
+-        numbers (0 means it didn't occur) in the text output from a test run."""
++        numbers (0 means it didn't occur) in the text output from a test run.
++
++        Warnings are ignored unless a count is specified.
++        """
+         __tracebackhide__ = True
+         from _pytest.pytester_assertions import assert_outcomes
+ 
+@@ -603,6 +614,7 @@ class RunResult:
+             errors=errors,
+             xpassed=xpassed,
+             xfailed=xfailed,
++            warnings=warnings,
+         )
+ 
+ 
+diff --git a/src/_pytest/pytester_assertions.py b/src/_pytest/pytester_assertions.py
+index 630c1d3..05ddc50 100644
+--- a/src/_pytest/pytester_assertions.py
++++ b/src/_pytest/pytester_assertions.py
+@@ -4,6 +4,7 @@
+ # hence cannot be subject to assertion rewriting, which requires a
+ # module to not be already imported.
+ from typing import Dict
++from typing import Optional
+ from typing import Sequence
+ from typing import Tuple
+ from typing import Union
+@@ -34,6 +35,12 @@ def assertoutcome(
+     assert obtained == expected, outcomes
+ 
+ 
++def assert_warnings(outcomes: Dict[str, int], count: int) -> None:
++    __tracebackhide__ = True
++    actual = outcomes.get("warnings", 0)
++    assert actual == count, f"Expected {count} warnings, got {actual}"
++
++
+ def assert_outcomes(
+     outcomes: Dict[str, int],
+     passed: int = 0,
+@@ -42,6 +49,7 @@ def assert_outcomes(
+     errors: int = 0,
+     xpassed: int = 0,
+     xfailed: int = 0,
++    warnings: Optional[int] = None,
+ ) -> None:
+     """Assert that the specified outcomes appear with the respective
+     numbers (0 means it didn't occur) in the text output from a test run."""
+@@ -63,4 +71,7 @@ def assert_outcomes(
+         "xpassed": xpassed,
+         "xfailed": xfailed,
+     }
++    if warnings is not None:
++        obtained["warnings"] = outcomes.get("warnings", 0)
++        expected["warnings"] = warnings
+     assert obtained == expected

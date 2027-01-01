@@ -1,0 +1,44 @@
+name: Research report
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 7 1 * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-report
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify the archived campaign without model access
+        working-directory: public-arena/research/reliability
+        run: |
+          python3 -B audit.py
+          node suite/emit.mjs
+          node real/verify.mjs
+          node real/pilot/verify.mjs
+          node grade.mjs
+          node stress.mjs
+          node report.mjs >> "$GITHUB_STEP_SUMMARY"
+          echo "Source commit · $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - name: Archive the verified snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: reliability-${{ github.run_id }}
+          path: |
+            public-arena/research/reliability/REPORT.md
+            public-arena/research/reliability/results.json
+            public-arena/research/reliability/stress.json
+          retention-days: 35

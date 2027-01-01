@@ -28,6 +28,18 @@ jobs:
           node autonomous/verify.mjs
           node autonomous/agents/verify.mjs
           node native/verify.mjs
+          (
+            cd reliability
+            python3 -B audit.py
+            python3 -B -m unittest test_crosslab
+            node suite/emit.mjs
+            node real/verify.mjs
+            node real/pilot/verify.mjs
+            node grade.mjs
+            node stress.mjs
+            node --test report.test.mjs
+            node report.mjs
+          )
           node --test native/ms.test.mjs
           (cd native && python3 -B -m unittest test_budget)
           (cd autonomous && python3 -B -m unittest fleet.test_batch && cd private && python3 -B -m unittest)

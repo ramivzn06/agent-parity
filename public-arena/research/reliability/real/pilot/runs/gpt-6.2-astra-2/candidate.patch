@@ -1,0 +1,35 @@
+diff --git a/src/_pytest/pytester.py b/src/_pytest/pytester.py
+index af73b63..96b7069 100644
+--- a/src/_pytest/pytester.py
++++ b/src/_pytest/pytester.py
+@@ -580,6 +580,13 @@ class RunResult:
+         }
+         return {to_plural.get(k, k): v for k, v in ret.items()}
+ 
++    def assert_warnings(self, count: int) -> None:
++        """Assert that the run summary reports exactly this many warnings."""
++        __tracebackhide__ = True
++        from _pytest.pytester_assertions import assert_warnings
++
++        assert_warnings(self.parseoutcomes(), count)
++
+     def assert_outcomes(
+         self,
+         passed: int = 0,
+diff --git a/src/_pytest/pytester_assertions.py b/src/_pytest/pytester_assertions.py
+index 630c1d3..e783776 100644
+--- a/src/_pytest/pytester_assertions.py
++++ b/src/_pytest/pytester_assertions.py
+@@ -34,6 +34,12 @@ def assertoutcome(
+     assert obtained == expected, outcomes
+ 
+ 
++def assert_warnings(outcomes: Dict[str, int], count: int) -> None:
++    __tracebackhide__ = True
++    obtained = outcomes.get("warnings", 0)
++    assert obtained == count, f"Expected {count} warnings, got {obtained}"
++
++
+ def assert_outcomes(
+     outcomes: Dict[str, int],
+     passed: int = 0,
