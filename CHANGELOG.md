@@ -4,6 +4,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Add a guided clsx maintenance task with six replayable local model trials and independent regression checks.
 - Add Dev1000, Real Repo Arena, local instruction experiments, a loopback API, a typed SDK and five optional hosted adapters.
 
 ## 4.0.0-rc.5

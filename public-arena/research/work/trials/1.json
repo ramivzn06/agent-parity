@@ -1,0 +1,21 @@
+{
+  "settings": {
+    "model": "Qwen",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 128
+  },
+  "responses": [
+    "EDIT src/index.js:10: `if (typeof arg === 'function' || Array.isArray(arg)) {`",
+    "EDIT src/index.js:10: `if (typeof arg === 'function' || Array.isArray(arg)) {`",
+    "EDIT src/index.js:10: `if (typeof arg === 'function' || Array.isArray(arg)) {`",
+    "EDIT src/index.js:10: `if (typeof arg === 'function' || Array.isArray(arg)) {`",
+    "EDIT src/index.js:10: `if (typeof arg === 'function' || Array.isArray(arg)) {`",
+    "EDIT src/index.js:10: `if (typeof arg === 'function' || Array.isArray(arg)) {`",
+    "EDIT src/index.js:10: `if (typeof arg === 'function' || Array.isArray(arg)) {`",
+    "EDIT src/index.js:10: `if (typeof arg === 'function' || Array.isArray(arg)) {`",
+    "EDIT src/index.js:10: `if (typeof arg === 'function' || Array.isArray(arg)) {`",
+    "EDIT src/index.js:10: `if (typeof arg === 'function' || Array.isArray(arg)) {`"
+  ],
+  "protocol": "plain"
+}

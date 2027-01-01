@@ -1,0 +1,9 @@
+--- a/src/index.js
++++ b/src/index.js
+@@ -9,5 +9,5 @@
+ 				}
+ 			}
+-		} else if (typeof mix !== 'boolean') {
++		} else if (typeof mix !== 'boolean' && typeof mix !== 'function') {
+ 			str && (str += ' ');
+ 			str += mix;

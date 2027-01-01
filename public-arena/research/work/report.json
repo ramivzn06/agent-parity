@@ -1,0 +1,86 @@
+{
+  "repo": "lukeed/clsx",
+  "commit": "ead41a3a348ad62b173999731031415c50ac8f74",
+  "model": "Qwen",
+  "protocol": "feedback",
+  "ticket": "Callbacks leak into CSS class names. Ignore function values in arguments and nested arrays, without invoking or stringifying them. Preserve strings, numbers, array flattening and truthy object keys.",
+  "instructions": "Only change one existing conditional guard line in src/index.js. Keep the public API, formatting and old JavaScript syntax. No dependency or test changes. Read the source before editing. Run TEST after editing and before SUBMIT.",
+  "status": "passed",
+  "diff": "--- a/src/index.js\n+++ b/src/index.js\n@@ -9,5 +9,5 @@\n \t\t\t\t}\n \t\t\t}\n-\t\t} else if (typeof mix !== 'boolean') {\n+\t\t} else if (typeof mix !== 'boolean' && typeof mix !== 'function') {\n \t\t\tstr && (str += ' ');\n \t\t\tstr += mix;\n",
+  "before": {
+    "acceptance": {
+      "passed": 0,
+      "total": 12,
+      "failed": [
+        "single-function",
+        "leading-arrow",
+        "trailing-builtin",
+        "between-classes",
+        "nested-functions-only",
+        "deep-mixed-list",
+        "bound-function",
+        "async-function",
+        "generator-function",
+        "class-constructor",
+        "no-call-or-coercion",
+        "conditional-and-positional"
+      ]
+    },
+    "regression": {
+      "passed": 16,
+      "total": 16,
+      "failed": []
+    },
+    "upstream": {
+      "passed": 47,
+      "total": 47,
+      "failed": []
+    }
+  },
+  "after": {
+    "acceptance": {
+      "passed": 12,
+      "total": 12,
+      "failed": []
+    },
+    "regression": {
+      "passed": 16,
+      "total": 16,
+      "failed": []
+    },
+    "upstream": {
+      "passed": 47,
+      "total": 47,
+      "failed": []
+    }
+  },
+  "actions": [
+    {
+      "action": "READ src/index.js",
+      "result": "1 function toVal(mix) {\n2 \tvar k, y, str='';\n3 \tif (mix) {\n4 \t\tif (typeof mix === 'object') {\n5 \t\t\tfor (k in mix) {\n6 \t\t\t\tif (mix[k] && (y = toVal(!!mix.push ? mix[k] : k))) {\n7 \t\t\t\t\tstr && (str += ' ');\n8 \t\t\t\t\tstr += y;\n9 \t\t\t\t}\n10 \t\t\t}\n11 \t\t} else if (typeof mix !== 'boolean') {\n12 \t\t\tstr && (str += ' ');\n13 \t\t\tstr += mix;\n14 \t\t}\n15 \t}\n16 \treturn str;\n17 }\n18 \n19 export default function () {\n20 \tvar i=0, x, str='';\n21 \twhile (i < arguments.length) {\n22 \t\tif (x = toVal(arguments[i++])) {\n23 \t\t\tstr && (str += ' ');\n24 \t\t\tstr += x\n25 \t\t}\n26 \t}\n27 \treturn str;\n28 }\n29 "
+    },
+    {
+      "action": "EDIT src/index.js:11 | } else if (typeof mix !== 'boolean' && typeof mix !== 'function') {",
+      "result": "Applied. Run TEST."
+    },
+    {
+      "action": "TEST",
+      "result": "Upstream 47/47. Callback example passed. Ready to submit."
+    },
+    {
+      "action": "SUBMIT",
+      "result": "Submitted for independent evaluation."
+    }
+  ],
+  "checks": {
+    "read": true,
+    "edited": true,
+    "scope": true,
+    "tested": true,
+    "publicGreen": true,
+    "submitted": true,
+    "acceptance": true,
+    "regression": true,
+    "upstream": true
+  }
+}

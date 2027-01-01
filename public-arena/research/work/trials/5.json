@@ -1,0 +1,16 @@
+{
+  "settings": {
+    "model": "Qwen",
+    "temperature": 0.75,
+    "seed": 42,
+    "max_tokens": 128
+  },
+  "responses": [
+    "READ src/index.js",
+    "EDIT src/index.js:11 | } else if (typeof mix !== 'boolean' && typeof mix !== 'function') {",
+    "TEST",
+    "SUBMIT"
+  ],
+  "protocol": "feedback",
+  "grammar": "root ::= \"READ src/index.js\" | \"TEST\" | \"SUBMIT\" | \"EDIT src/index.js:\" ((\"3\" | \"4\") \" | if (\" | \"11 | } else if (\") cond \") {\"\ncond ::= atom ((\" && \" | \" || \") atom){0,5}\natom ::= \"mix\" | \"!mix\" | \"typeof mix \" (\"===\" | \"!==\") \" '\" (\"number\" | \"object\" | \"function\" | \"string\" | \"boolean\" | \"undefined\" | \"symbol\" | \"bigint\") \"'\"\n"
+}

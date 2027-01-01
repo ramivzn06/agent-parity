@@ -1,0 +1,21 @@
+{
+  "settings": {
+    "model": "Qwen",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 128
+  },
+  "responses": [
+    "READ src/index.js",
+    "EDIT src/index.js:21 | if (x = toVal(arguments[i++])) {",
+    "EDIT src/index.js:21 | if (x = toVal(arguments[i++])) { if (typeof x !== 'boolean') {",
+    "EDIT src/index.js:21 | if (x = toVal(arguments[i++])) { if (typeof x !== 'boolean') { if (typeof x !== 'object') {",
+    "EDIT src/index.js:21 | if (x = toVal(arguments[i++])) { if (typeof x !== 'boolean') { if (typeof x !== 'object') { if (typeof x !== 'string') {",
+    "EDIT src/index.js:21 | if (x = toVal(arguments[i++])) { if (typeof x !== 'boolean') { if (typeof x !== 'object') { if (typeof x !== 'string') { if (typeof x !== 'number') {",
+    "EDIT src/index.js:21 | if (x = toVal(arguments[i++])) { if (typeof x !== 'boolean') { if (typeof x !== 'object') { if (typeof x !== 'string') { if (typeof x !== 'number') { if (typeof x !== 'function') {",
+    "EDIT src/index.js:21 | if (x = toVal(arguments[i++])) { if (typeof x !== 'boolean') { if (typeof x !== 'object') { if (typeof x !== 'string') { if (typeof x !== 'number') { if (typeof x !== 'function') { if (typeof x !== 'undefined') {",
+    "EDIT src/index.js:21 | if (x = toVal(arguments[i++])) { if (typeof x !== 'boolean') { if (typeof x !== 'object') { if (typeof x !== 'string') { if (typeof x !== 'number') { if (typeof x !== 'function') { if (typeof x !== 'undefined') { if (typeof x !== 'array') {",
+    "EDIT src/index.js:21 | if (x = toVal(arguments[i++])) { if (typeof x !== 'boolean') { if (typeof x !== 'object') { if (typeof x !== 'string') { if (typeof x !== 'number') { if (typeof x !== 'function') { if (typeof x !== 'undefined') { if (typeof x !== 'array') { if (typeof x !== 'symbol') {"
+  ],
+  "protocol": "guided"
+}
