@@ -2,7 +2,13 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
-## 2.2.0 (unreleased)
+## 4.0.0-rc.1 · integrated preview
+
+- Launch Studio for local findings, comparisons, timelines, experiments and instruction reviews.
+- Record client evidence, evaluate arithmetic repairs, compare rewrites on held-out tasks and export synthetic JSONL.
+- Apply experimental policy v1 and reproduce the public Arena pilot. This preview combines planned milestones without implying intermediate releases.
+
+### Included runtime experiments
 
 - Observe Claude Code startup and probe Codex request construction on synthetic projects.
 - Compare guided and control answers with local models or explicit agent adapters. Export JSON and JSONL or enforce a guided pass threshold in CI.

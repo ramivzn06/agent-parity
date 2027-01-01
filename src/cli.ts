@@ -234,6 +234,15 @@ function parseFailOn(value: string): FailOn {
 function helpText(): string {
   return `agent-parity — see whether coding agents load the same repo instructions, skills, and MCP servers
 
+Studio and experiments
+  agent-parity studio [--port 0] [--local NAME=PORT]
+  agent-parity arena [--repeat 1] [--adapter NAME=file.mjs] [--json]
+  agent-parity arena --standard agent-parity.yaml
+  agent-parity session [--json]        Record synthetic client evidence
+  agent-parity history [--export]      Timeline or synthetic JSONL
+  agent-parity optimize [--local NAME=PORT] [--json]
+  agent-parity standard --example
+
 Start here
   agent-parity --demo             Try a sample without changing files
   agent-parity                    Find the first issue in this project
@@ -333,11 +342,29 @@ Use --details to see the evidence and documentation for a finding.
 
 export async function main(argv = process.argv.slice(2)): Promise<number> {
   if (
-    ["bench", "observe", "probe", "verify", "trace", "context", "doctor", "undo", "diff"].includes(argv[0] ?? "") &&
+    [
+      "studio",
+      "arena",
+      "standard",
+      "optimize",
+      "history",
+      "session",
+      "bench",
+      "observe",
+      "probe",
+      "verify",
+      "trace",
+      "context",
+      "doctor",
+      "undo",
+      "diff",
+    ].includes(argv[0] ?? "") &&
     !argv.includes("--help") &&
     !argv.includes("-h")
   ) {
     try {
+      if (["studio", "arena", "standard", "optimize", "history", "session"].includes(argv[0]!))
+        return await (await import("./lab.js")).lab(argv);
       if (argv[0] === "bench") return await (await import("./bench.js")).bench(argv.slice(1));
       if (argv[0] === "observe") return await (await import("./observe.js")).observe(argv.slice(1));
       if (argv[0] === "probe") return await (await import("./probe.js")).probe(argv.slice(1));

@@ -22,4 +22,8 @@ export { compareRevisions, formatRegressions } from "./regressions.js";
 export { formatHtml } from "./html.js";
 export { verifyProject, formatVerification } from "./verify.js";
 export { evaluate, tasks } from "./bench.js";
+export { runArena, arenaSuite } from "./arena.js";
+export { parseStandard, violations } from "./standard.js";
+export { optimize } from "./optimize.js";
+export { ranking, corpus } from "./lab.js";
 //# sourceMappingURL=index.js.map

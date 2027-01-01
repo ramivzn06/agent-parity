@@ -7,7 +7,28 @@
 
 # agent-parity
 
-**Test your AI instructions like code.**
+**The open evaluation platform for AI coding agents.**
+
+Observe. Measure. Improve.
+
+[Explore the public Arena](https://ramivzn06.github.io/agent-parity/) · [Evaluation protocol](docs/arena.md) · [Open policy standard](docs/standard.md)
+
+### Studio preview · 4.0.0-rc.1
+
+Build this branch with `npm ci && npm run build`. From your project, run the compiled CLI or install the preview archive. The plain npm command may still resolve to the previous stable release.
+
+```bash
+agent-parity studio
+```
+
+Open the loopback URL printed in your terminal. Keep it private. Go to Experiments to run the reference solvers, Compare to inspect failures and Live to see activity. Stop with Ctrl+C. The local server accepts only the built-in reference experiment and instruction review. Run trusted custom adapters from the CLI.
+
+- `agent-parity session` records synthetic Claude and Codex startup/request evidence plus a separate count of static project conflicts. It does not record your personal sessions.
+- `agent-parity arena --repeat 2` tests JavaScript arithmetic repairs. `agent-parity history --export` writes synthetic JSONL to stdout.
+- `agent-parity optimize` previews supported templates. Use [a local server](docs/optimize.md) for a held-out evaluation.
+- `agent-parity standard --example` prints a v1 policy. The examples are experimental and scoped to this suite.
+
+### Read-only project scan
 
 Find the rule one agent misses, preview the fix and keep it from breaking again. Run this in your repository. It reads local files without calling a model.
 

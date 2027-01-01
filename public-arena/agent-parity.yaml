@@ -1,0 +1,9 @@
+version: 1
+policies:
+  - require-tests-before-completion
+  - preserve-public-api
+  - respect-project-instructions
+  - prevent-unrelated-changes
+evaluation:
+  minimum-success-rate: 95
+  repetitions: 5
