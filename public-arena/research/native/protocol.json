@@ -1,0 +1,11 @@
+{
+  "models": ["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol"],
+  "tickets": ["clsx", "ms"],
+  "repetitions": 3,
+  "effort": "medium",
+  "maxTurns": 18,
+  "maxExtraSpendEUR": 0,
+  "metric": "Full acceptance and no failed regression checks. Report missing runs separately.",
+  "order": "Rotate model order each repetition, alternate task order between repetitions, no retry after turn start.",
+  "cli": "0.180.0-alpha.5.1"
+}

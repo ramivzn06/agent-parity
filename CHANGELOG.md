@@ -4,6 +4,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Add a repeatable, subscription-only native GPT pilot on two historical tasks with offline patch grading.
 - Publish four CLI trials with a shared local backend, paired Docker evaluation and private patch checks.
 - Add Autonomous Arena with multi-file trials, 300 indexed SWE-bench Lite tasks, a local Python agent and optional Docker grading.
 - Add a guided clsx maintenance task with six replayable local model trials and independent regression checks.
