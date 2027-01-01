@@ -1,18 +1,18 @@
 ---
 name: New agent support
-about: Ask for an agent the checker does not cover yet
+about: Propose a coding agent with documented discovery rules
 title: ""
 labels: enhancement
 ---
 
-## Agent
+## Agent and version
 
-Name the agent and link its official docs for instructions, skills, and MCP.
+Link official documentation for instructions, rules, skills and MCP where available. Mark unknown behavior explicitly.
 
-## Files it loads
+## Minimal example
 
-List the repository paths, and say whether a missing file falls back to another file.
+Provide an invented file tree and working directory. Which paths load, in what order, and what happens if a file is missing? Omit real credentials, private paths and session contents.
 
-## Why the current matrix is not enough
+## Difference from existing agents
 
-Say which existing agent, if any, is close, and where the loading rule differs.
+Which supported client behaves most similarly? Give one example where discovery differs.

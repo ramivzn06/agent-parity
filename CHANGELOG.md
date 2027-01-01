@@ -2,6 +2,34 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 4.0.0-rc.4
+
+- Open Studio in a browser, compare sample scans and inspect a local JSON report.
+- Run the shared reference benchmark in memory and export JSONL.
+- Explore Arena by task and follow the French tutorial from diagnosis to CI.
+- Add browser parity checks and contribution templates for reproducible cases.
+
+## 4.0.0-rc.3
+
+- Restore the original Agent Parity wordmark and simplify project and leaderboard views.
+- Open findings and attempts in a detail panel. Copy commands, collapse navigation and customize single-key shortcuts.
+
+## 4.0.0-rc.2
+
+- Navigate Studio using the sidebar and keyboard search. Switch between light and dark mode and inspect first-pass, recovered and failed tasks separately.
+- Explore the public Arena using mobile results cards, sortable rankings and task-level evidence.
+
+## 4.0.0-rc.1 · integrated preview
+
+- Launch Studio for local findings, comparisons, timelines, experiments and instruction reviews.
+- Record client evidence, evaluate arithmetic repairs, compare rewrites on held-out tasks and export synthetic JSONL.
+- Apply experimental policy v1 and reproduce the public Arena pilot. This preview combines planned milestones without implying intermediate releases.
+
+### Included runtime experiments
+
+- Observe Claude Code startup and probe Codex request construction on synthetic projects.
+- Compare guided and control answers with local models or explicit agent adapters. Export JSON and JSONL or enforce a guided pass threshold in CI.
+
 ## 2.1.1
 
 First public v2 release. Includes the 2.0 and 2.1 milestones below.

@@ -1,16 +1,11 @@
 # Security
 
-agent-parity reads a repository and, with `--fix`, may create a symlink or add an `@AGENTS.md` line. It does not execute repository scripts and it does not send repository contents to a network service.
+The default scan reads local project files without calling a model. Review proposed edits before using write commands. Treat reports, local Studio URLs and logs as private. The hosted Studio reads selected JSON in the browser. Review the contents before sharing a file.
+
+Session probes can start installed clients. Custom adapters execute with your account permissions. Use only trusted commands and endpoints. Avoid running adapters from untrusted pull requests or exposing the local Studio server.
 
 ## Reporting
 
 Report a vulnerability privately through [GitHub security advisories](https://github.com/ramivzn06/agent-parity/security/advisories/new). Do not open a public issue for a vulnerability.
 
 Include the version, the command, and a repository layout that reproduces the problem. If `--fix` writes outside the repository, or follows a symlink out of the repository, say so.
-
-## Supported versions
-
-| Version | Supported |
-| ------- | --------- |
-| 1.0.x   | yes       |
-| 0.1.x   | no        |

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Parity Standard v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "policies", "evaluation"],
+  "properties": {
+    "version": { "const": 1 },
+    "policies": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "require-tests-before-completion",
+          "preserve-public-api",
+          "respect-project-instructions",
+          "prevent-unrelated-changes"
+        ]
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repetitions", "minimum-success-rate"],
+      "properties": {
+        "repetitions": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "minimum-success-rate": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    }
+  }
+}

@@ -1,24 +1,20 @@
 ---
 name: Bug report
-about: A wrong finding, a missed finding, or a CLI failure
+about: Reproduce a CLI failure, missed finding or Studio problem
 title: ""
 labels: bug
 ---
 
-## What happened
+Use invented data. Remove secrets, private paths, Studio URLs and session logs. Report vulnerabilities through [private advisories](https://github.com/ramivzn06/agent-parity/security/advisories/new).
 
-## What you expected
+## Steps to reproduce
 
-## Command
+Give the smallest file tree, relevant synthetic lines, working directory and exact command or UI steps.
 
-```bash
-agent-parity
-```
+## Expected and actual behavior
 
-## Repository layout
+Include the exit code or a redacted screenshot if relevant.
 
-List the instruction, skill, rule, and MCP files that matter. A public repository URL is enough if the layout is committed.
+## Environment
 
-## Version
-
-`agent-parity --version`
+Include the release or commit, OS and Node version. For Studio, specify hosted or local, browser version and viewport.

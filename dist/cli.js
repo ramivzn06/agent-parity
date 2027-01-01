@@ -249,11 +249,30 @@ function parseFailOn(value) {
 function helpText() {
     return `agent-parity — see whether coding agents load the same repo instructions, skills, and MCP servers
 
+Studio and experiments
+  agent-parity studio [--port 0] [--local NAME=PORT]
+  agent-parity arena [--repeat 1] [--adapter NAME=file.mjs] [--json]
+  agent-parity arena --standard agent-parity.yaml
+  agent-parity session [--json]        Record synthetic client evidence
+  agent-parity history [--export]      Timeline or synthetic JSONL
+  agent-parity optimize [--local NAME=PORT] [--json]
+  agent-parity standard --example
+
 Start here
   agent-parity --demo             Try a sample without changing files
   agent-parity                    Find the first issue in this project
   agent-parity doctor             Preview repairs before writing
   agent-parity --html             Save a searchable offline report
+
+Runtime evaluation (synthetic projects)
+  agent-parity observe claude [--json]        Inspect client load events
+  agent-parity probe codex [--json]           Inspect a local test request
+  agent-parity bench --demo                   Simulate the scoring pipeline
+  agent-parity bench --tasks                  Print the six cases and answers
+  agent-parity bench --local NAME=PORT        Test a local chat endpoint
+  agent-parity bench --adapter NAME=file.mjs  Execute a trusted agent adapter
+  Repeat --local or --adapter to compare. Options: --repeat 1..10,
+  --min-pass 0..100, --json or --jsonl. See docs/evaluation.md.
 
 Usage:
   agent-parity verify [--json]
@@ -336,10 +355,34 @@ Use --details to see the evidence and documentation for a finding.
 `;
 }
 export async function main(argv = process.argv.slice(2)) {
-    if (["verify", "trace", "context", "doctor", "undo", "diff"].includes(argv[0] ?? "") &&
+    if ([
+        "studio",
+        "arena",
+        "standard",
+        "optimize",
+        "history",
+        "session",
+        "bench",
+        "observe",
+        "probe",
+        "verify",
+        "trace",
+        "context",
+        "doctor",
+        "undo",
+        "diff",
+    ].includes(argv[0] ?? "") &&
         !argv.includes("--help") &&
         !argv.includes("-h")) {
         try {
+            if (["studio", "arena", "standard", "optimize", "history", "session"].includes(argv[0]))
+                return await (await import("./lab.js")).lab(argv);
+            if (argv[0] === "bench")
+                return await (await import("./bench.js")).bench(argv.slice(1));
+            if (argv[0] === "observe")
+                return await (await import("./observe.js")).observe(argv.slice(1));
+            if (argv[0] === "probe")
+                return await (await import("./probe.js")).probe(argv.slice(1));
             return await (await import("./tools.js")).tool(argv, parseAgents);
         }
         catch (e) {

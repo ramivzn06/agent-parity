@@ -1,18 +1,18 @@
 ---
 name: False positive
-about: A finding that does not match how the agents load this repository
+about: A finding conflicts with the client's actual loading behavior
 title: ""
 labels: false-positive
 ---
 
-## Finding id
+## Finding
 
-## File
+Include the check ID, file, agent-parity version and relevant message. Remove private paths and secrets.
 
-## Why this is not a visibility gap
+## Minimal reproduction
 
-Name the symlink, import, or official loading rule that makes the finding wrong.
+Show a synthetic file tree, relevant lines, symlink targets, working directory and command. Omit raw sessions and private repository links.
 
-## agent-parity output
+## Expected loading behavior
 
-Paste the finding, including the docs link.
+Name the client and version. Which import, symlink or rule makes this finding incorrect? Link official documentation or describe a reproducible observation.
