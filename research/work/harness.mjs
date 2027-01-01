@@ -17,8 +17,8 @@ assert.equal(
   createHash("sha256").update(snapshot).digest("hex"),
   "141f9d0c7271bcaa7524e5915eaf7dd38434f2e41c40da041f0d725775f95c6a",
 );
-const files = JSON.parse(snapshot);
-const bytes = (file) => Buffer.from(files[file].content, "base64");
+export const files = JSON.parse(snapshot);
+export const bytes = (file) => Buffer.from(files[file].content, "base64");
 const original = bytes(target).toString();
 const lines = original.split("\n");
 const numbered = (text) =>
@@ -48,7 +48,7 @@ export function validate(source) {
     throw Error("Use only mix, !mix, typeof mix comparisons, && or ||. No calls, grouping or new statements.");
   return i;
 }
-function load(source) {
+export function load(source) {
   validate(source);
   // Only a pinned source template and the restricted expression above reach this compiler.
   const impl = Function('"use strict";\n' + source.replace("export default function", "return function"))();

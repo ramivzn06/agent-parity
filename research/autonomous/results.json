@@ -1,0 +1,107 @@
+[
+  {
+    "model": "Qwen2.5-Coder 0.5B · A",
+    "status": "failed",
+    "acceptance": 0,
+    "regressions": 0,
+    "actions": 10,
+    "rejected": 0,
+    "submitted": false,
+    "files": [],
+    "durationMs": 1931,
+    "costUsd": null,
+    "tokens": 13865,
+    "trace": "evidence/0.json",
+    "validCase": false,
+    "tested": false
+  },
+  {
+    "model": "Qwen2.5-Coder 1.5B · A",
+    "status": "failed",
+    "acceptance": 0,
+    "regressions": 0,
+    "actions": 4,
+    "rejected": 3,
+    "submitted": true,
+    "files": [],
+    "durationMs": 990,
+    "costUsd": null,
+    "tokens": 730,
+    "trace": "evidence/1.json",
+    "validCase": false,
+    "tested": false
+  },
+  {
+    "model": "Qwen2.5-Coder 3B · A",
+    "status": "failed",
+    "acceptance": 3,
+    "regressions": 49,
+    "actions": 10,
+    "rejected": 2,
+    "submitted": false,
+    "files": [
+      "src/index.js",
+      "test/index.js"
+    ],
+    "durationMs": 7359,
+    "costUsd": null,
+    "tokens": 7779,
+    "trace": "evidence/2.json",
+    "validCase": false,
+    "tested": true
+  },
+  {
+    "model": "Qwen2.5-Coder 0.5B · B",
+    "status": "failed",
+    "acceptance": 0,
+    "regressions": 0,
+    "actions": 10,
+    "rejected": 8,
+    "submitted": false,
+    "files": [],
+    "durationMs": 2099,
+    "costUsd": null,
+    "tokens": 8353,
+    "trace": "evidence/b0.json",
+    "validCase": false,
+    "tested": false
+  },
+  {
+    "model": "Qwen2.5-Coder 1.5B · B",
+    "status": "failed",
+    "acceptance": 0,
+    "regressions": 37,
+    "actions": 10,
+    "rejected": 5,
+    "submitted": false,
+    "files": [
+      "src/index.js",
+      "test/index.js"
+    ],
+    "durationMs": 3610,
+    "costUsd": null,
+    "tokens": 7891,
+    "trace": "evidence/b1.json",
+    "validCase": false,
+    "tested": true
+  },
+  {
+    "model": "Qwen2.5-Coder 3B · B",
+    "status": "failed",
+    "acceptance": 0,
+    "regressions": 5,
+    "actions": 10,
+    "rejected": 1,
+    "submitted": false,
+    "files": [
+      "src/index.js",
+      "test/index.js"
+    ],
+    "durationMs": 7766,
+    "costUsd": null,
+    "tokens": 7996,
+    "trace": "evidence/b2.json",
+    "validCase": false,
+    "tested": true
+  }
+]
