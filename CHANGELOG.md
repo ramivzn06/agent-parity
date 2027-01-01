@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Add Dev1000, Real Repo Arena, local instruction experiments, a loopback API, a typed SDK and five optional hosted adapters.
+
 ## 4.0.0-rc.5
 
 - Evaluate JavaScript patch selection on 100 tasks with three prompts and ten separate calibration questions.

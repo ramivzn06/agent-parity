@@ -1,0 +1,303 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #171c26;
+  font:
+    15px/1.53 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+header,
+nav,
+.line {
+  border-bottom: 1px solid #dfe3ea;
+}
+.wrap {
+  max-width: 1130px;
+  margin: auto;
+  padding: 0 24px;
+}
+header .wrap,
+nav,
+.row,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+header .wrap {
+  height: 64px;
+}
+header a:first-child {
+  margin-right: auto;
+  display: flex;
+}
+nav,
+.actions {
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+nav {
+  padding-top: 18px;
+}
+nav a {
+  font-weight: 550;
+  padding: 9px 0;
+  color: #4c5868;
+  border-bottom: 3px solid transparent;
+}
+nav a[aria-current] {
+  color: #005bc7;
+  border-color: #005bc7;
+}
+a {
+  color: #005bc7;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+h1 {
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 32px 0 10px;
+}
+h2 {
+  font-size: 20px;
+  margin: 30px 0 12px;
+}
+p {
+  color: #4d586b;
+  max-width: 88ch;
+}
+main {
+  padding-bottom: 60px !important;
+}
+.row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.box {
+  border: 1px solid #dce1e8;
+  border-radius: 8px;
+  overflow: auto;
+  margin: 14px 0 20px;
+}
+.pad {
+  padding: 18px;
+}
+.box p {
+  margin: 5px 0;
+}
+.box h2 {
+  margin: 0 0 8px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: left;
+  border-bottom: 1px solid #e6e9ed;
+  padding: 12px 16px;
+}
+th {
+  background: #f6f7fa;
+  color: #50596a;
+  font-size: 13px;
+}
+tr:last-child td {
+  border: 0;
+}
+.track {
+  height: 8px;
+  border-radius: 3px;
+  background: #e8ecf1;
+  display: flex;
+  overflow: hidden;
+  min-width: 80px;
+  margin-top: 6px;
+}
+.track i {
+  display: block;
+  background: #1066cd;
+}
+.track i:last-child {
+  background: #008861;
+}
+.muted,
+small {
+  color: #556374;
+}
+button,
+select,
+.button,
+input {
+  font: inherit;
+  max-width: 100%;
+  color: inherit;
+  background: white;
+  border: 1px solid #c5ccd7;
+  border-radius: 6px;
+  padding: 7px 12px;
+}
+button,
+.button,
+select,
+summary {
+  cursor: pointer;
+}
+button:hover,
+.button:hover {
+  background: #edf4ff;
+}
+.primary {
+  background: #075ec4;
+  color: white;
+  border-color: #075ec4;
+}
+.primary:hover {
+  background: #004fac;
+}
+.line {
+  padding: 14px 16px;
+}
+.line:last-child {
+  border: 0;
+}
+pre,
+code {
+  font:
+    13px/1.6 ui-monospace,
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: #f4f6fa;
+  padding: 14px;
+  border-radius: 5px;
+}
+.good {
+  color: #00734e;
+}
+.bad {
+  color: #a53618;
+}
+.drop {
+  padding: 20px;
+  background: #f6f9fd;
+  border: 1px dashed #7b98bc;
+  border-radius: 8px;
+  margin: 18px 0;
+}
+.drop input {
+  margin-top: 8px;
+}
+.drop.active {
+  background: #dcecff;
+}
+.actions {
+  margin: 18px 0;
+}
+.chip {
+  font-size: 13px;
+  color: #075ec4;
+  background: #eff5ff;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+summary {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+#notice {
+  color: #942809;
+}
+h1,
+h2,
+.pad,
+label {
+  overflow-wrap: anywhere;
+}
+label {
+  display: block;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 640px) {
+  .wrap {
+    padding: 0 14px;
+  }
+  header .wrap {
+    gap: 10px;
+    font-size: 13px;
+  }
+  header img {
+    width: 110px;
+  }
+  nav {
+    gap: 3px 14px;
+    font-size: 14px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  .line,
+  .pad {
+    padding: 12px;
+  }
+  th,
+  td {
+    font-size: 13px;
+    padding: 10px 6px;
+  }
+  th {
+    overflow-wrap: anywhere;
+  }
+  select {
+    font-size: 14px;
+    padding: 6px;
+  }
+  .track {
+    min-width: 35px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  header select {
+    width: 57px;
+  }
+}
+
+meter {
+  width: 90%;
+  max-width: 225px;
+  height: 13px;
+  border: none;
+  background: transparent;
+}
+meter::-webkit-meter-bar {
+  background: #e8ecf1;
+  border: 0;
+  height: 7px;
+}
+meter::-webkit-meter-optimum-value {
+  background: #0067cf;
+}
+td:nth-child(3) meter::-webkit-meter-optimum-value {
+  background: #008564;
+}
+meter::-moz-meter-bar {
+  background: #0067cf;
+}
