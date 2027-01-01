@@ -15,6 +15,8 @@ Vous écrivez « See AGENTS.md » dans CLAUDE.md. Codex trouve les règles de l�
 
 [**Ouvrir Studio**](https://ramivzn06.github.io/agent-parity/studio/?lang=fr) · [Tutoriel complet](https://ramivzn06.github.io/agent-parity/studio/tutorial.html) · [Arena publique](https://ramivzn06.github.io/agent-parity/?lang=fr) · [Protocole d’évaluation](docs/arena.md) · [Norme ouverte des politiques d’évaluation](docs/standard.md)
 
+[**Native 100 · rapport de fiabilité et essais en dépôt réel**](https://ramivzn06.github.io/agent-parity/research/reliability/?lang=fr)
+
 [**Étude GPT · 3 modèles, 2 tickets, 3 essais par ticket**](https://ramivzn06.github.io/agent-parity/research/native/?lang=fr)
 
 [**Classement des CLI et évaluation privée**](https://ramivzn06.github.io/agent-parity/research/autonomous/agents/?lang=fr)

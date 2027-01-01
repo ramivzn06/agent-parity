@@ -1,0 +1,33 @@
+diff --git a/src/_pytest/pytester.py b/src/_pytest/pytester.py
+index af73b63..d655716 100644
+--- a/src/_pytest/pytester.py
++++ b/src/_pytest/pytester.py
+@@ -605,6 +605,13 @@ class RunResult:
+             xfailed=xfailed,
+         )
+ 
++    def assert_warnings(self, count: int) -> None:
++        """Assert the number of warnings reported in the test run summary."""
++        __tracebackhide__ = True
++        from _pytest.pytester_assertions import assert_warnings
++
++        assert_warnings(self.parseoutcomes(), count)
++
+ 
+ class CwdSnapshot:
+     def __init__(self) -> None:
+diff --git a/src/_pytest/pytester_assertions.py b/src/_pytest/pytester_assertions.py
+index 630c1d3..5fbfd88 100644
+--- a/src/_pytest/pytester_assertions.py
++++ b/src/_pytest/pytester_assertions.py
+@@ -64,3 +64,10 @@ def assert_outcomes(
+         "xfailed": xfailed,
+     }
+     assert obtained == expected
++
++
++def assert_warnings(outcomes: Dict[str, int], count: int) -> None:
++    __tracebackhide__ = True
++
++    warnings = outcomes.get("warnings", 0)
++    assert warnings == count, f"Expected {count} warnings, got {warnings}"

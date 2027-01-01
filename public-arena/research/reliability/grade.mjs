@@ -57,7 +57,7 @@ const rows=[];
 for(let repeat=1;repeat<=3;repeat++)for(let batch=1;batch<=10;batch++)for(const model of models){
  const key=model+'-'+repeat+'-'+batch;
  const rawFile='runs/'+key+'.json';
- if(mode==='--collect'&&!fs.existsSync(path(rawFile)))continue;
+ if(mode==='--collect'&&(!fs.existsSync(path(rawFile))||!fs.statSync(path(rawFile)).size))continue;
  const raw=read(rawFile);
  const ids=families.map((name,j)=>name+'-'+String((batch-1+j)%10+1).padStart(2,'0'));
  const items=decode(raw.answer??'');
@@ -66,7 +66,7 @@ for(let repeat=1;repeat<=3;repeat++)for(let batch=1;batch<=10;batch++)for(const 
  const picks=ids.map(id=>select(items,lookup.get(id)));
  const record='reports/'+key+'.json';
  const hash=createHash('sha256').update(text(rawFile)).digest('hex');
- if(mode==='--execute'||(mode==='--collect'&&!fs.existsSync(path(record)))){
+ if(mode==='--external'||mode==='--execute'||(mode==='--collect'&&!fs.existsSync(path(record)))){
  const jobs=ids.map((id,i)=>({...picks[i],inputs:cases(lookup.get(id)).map(c=>c.input)}));
  const outputs=run(jobs);
  write(record,{image,source:'../'+rawFile,hash,items:ids.map((id,i)=>({id,submission:picks[i],actual:outputs[i]}))});
@@ -81,8 +81,9 @@ for(let repeat=1;repeat<=3;repeat++)for(let batch=1;batch<=10;batch++)for(const 
  }
 }
 if(mode==='--collect'){console.log(rows.length);process.exit()}
-assert.equal(rows.length,900);
-if(mode==='--write')write('results.json',rows);
+if(mode==='--external') assert.deepEqual(models,['external']);
+assert.equal(rows.length,mode==='--external'?300:900);
+if(mode==='--write'||mode==='--external')write('results.json',rows);
 assert.deepEqual(rows,read('results.json'));
 for(const m of models){
  const r=rows.filter(x=>x.model===m);
