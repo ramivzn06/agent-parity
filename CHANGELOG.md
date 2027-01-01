@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Compare two Arena JSON reports with `history --compare base.json candidate.json [--json]`. A drop in compliant successes for any agent and task returns exit code 1, even when the overall score stays flat.
+
 ## 4.0.0-rc.4
 
 - Open Studio in a browser, compare sample scans and inspect a local JSON report.

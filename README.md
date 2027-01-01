@@ -82,6 +82,26 @@ Node.js 20+ · Zero runtime dependencies · No API key · No model calls
 
 Run `agent-parity observe claude` for startup events or `agent-parity probe codex` for a loopback request. Both use temporary projects. For a paired evaluation of real responses, run `agent-parity bench --local NAME=PORT --json` against your local model server. [See the protocol and agent adapters](docs/evaluation.md).
 
+### Catch an Arena regression even when the total stays flat
+
+**Source build only.** From a fresh checkout, run the deterministic reference programs twice. Expect exit code `0`. Omit the final `--json` for a terminal summary.
+
+```bash
+npm ci
+npm run build
+node dist/cli.js arena --json > base.json
+node dist/cli.js arena --json > candidate.json
+node dist/cli.js history --compare base.json candidate.json --json
+```
+
+To check a change, capture the baseline before the change and the candidate after it. Use only trusted adapters. Compare single-run JSON files from `arena --json`. The comparison counts successful trials that satisfy the configured policies for each agent and task.
+
+- `0` — No count fell.
+- `1` — At least one count fell, even if a gain elsewhere kept the total unchanged.
+- `2` — Invalid input or incompatible runs. Check the suite, agents, instructions, standard and repetition count.
+
+A drop flags an observed difference. The command does not test statistical significance.
+
 ## Test your agent instructions like code
 
 Will Claude Code and Codex both find AGENTS.md when editing your login page? Choose a real file and run this from your project root.

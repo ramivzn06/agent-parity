@@ -18,6 +18,7 @@ try {
   const run = (...args) =>
     execFileSync(process.execPath, [path.join(dir, "package", pkg.bin["agent-parity"]), ...args], {
       cwd,
+      env: { ...process.env, HOME: dir, USERPROFILE: dir },
       encoding: "utf8",
     });
   assert.equal(run("--version").trim(), pkg.version);
@@ -50,6 +51,25 @@ try {
   assert.equal(JSON.parse(run("verify", "--json")).passed, true);
   assert.match(run("undo"), /Restored/);
   assert.equal(fs.readFileSync(path.join(cwd, "CLAUDE.md"), "utf8"), original);
+  const baseline = run("arena", "--json");
+  fs.writeFileSync(path.join(cwd, "base.json"), baseline);
+  const compare = (file) => run("history", "--compare", "base.json", file, "--json");
+  assert.equal(JSON.parse(compare("base.json")).unchanged, 12);
+  const candidate = JSON.parse(baseline);
+  Object.assign(
+    candidate.rows.find((r) => r.passed),
+    { passed: false, firstPass: false, failed: 1 },
+  );
+  fs.writeFileSync(path.join(cwd, "candidate.json"), JSON.stringify(candidate));
+  assert.throws(
+    () => compare("candidate.json"),
+    (e) => e.status === 1 && JSON.parse(e.stdout).regressions === 1,
+  );
+  fs.writeFileSync(path.join(cwd, "bad.json"), "{}");
+  assert.throws(
+    () => compare("bad.json"),
+    (e) => e.status === 2,
+  );
   console.log("Packed CLI passed without installed dependencies", pkg.version);
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });
