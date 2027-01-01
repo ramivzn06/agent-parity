@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ms",
+    "repo": "vercel/ms",
+    "commit": "2669f23e99be0bb6b65d365151884de52434301c",
+    "parent": "fe0bae301a6c41f68a01595658a4f4f0dcba0e84",
+    "url": "https://github.com/vercel/ms/commit/2669f23e99be0bb6b65d365151884de52434301c",
+    "path": "index.js",
+    "license": "https://github.com/vercel/ms/blob/2669f23e99be0bb6b65d365151884de52434301c/license.md",
+    "extension": "cjs",
+    "beforeHash": "7c9083207b648e648c4d076e7bd7d85af73daae58738199eb8c20a465dfdcd19",
+    "afterHash": "c7f636a83e981d670b06bc11dfd28d1524cea95473571f2ea2b4d2083717413b"
+  },
+  {
+    "id": "clsx",
+    "repo": "lukeed/clsx",
+    "commit": "4aff569fea2cc4b1f9fc156f1420b3b9d72ff68f",
+    "parent": "ead41a3a348ad62b173999731031415c50ac8f74",
+    "url": "https://github.com/lukeed/clsx/commit/4aff569fea2cc4b1f9fc156f1420b3b9d72ff68f",
+    "path": "src/index.js",
+    "license": "https://github.com/lukeed/clsx/blob/4aff569fea2cc4b1f9fc156f1420b3b9d72ff68f/license",
+    "extension": "mjs",
+    "beforeHash": "c9c16722805771c40b45597c53e79d0510890eb53ba23a717db0e9b70045d678",
+    "afterHash": "31b21e5269f96789d2926546e1d036bceea8c0deafdabe524fd71ce1f37e005d"
+  }
+]

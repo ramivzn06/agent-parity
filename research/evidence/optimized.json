@@ -1,0 +1,948 @@
+{
+  "suite": "dev1000-v1",
+  "mode": "optimize",
+  "settings": {
+    "model": "Qwen",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 8
+  },
+  "sha256": "dce21cb8afa76df33ca097459d759cc8e6d69ff26a22ba50b10068e3e096a82f",
+  "result": {
+    "selected": "contract",
+    "recommendation": "original",
+    "delta": {
+      "before": 36,
+      "after": 32,
+      "total": 80,
+      "gains": [
+        "python-enumerate-01",
+        "python-stable-sort-02",
+        "python-zip-truncation-02",
+        "react-cart-reducer-02",
+        "tests-retry-count-02",
+        "typescript-computed-key-02",
+        "typescript-flatten-tags-01",
+        "typescript-nullish-02"
+      ],
+      "losses": [
+        "api-http-retry-02",
+        "api-retry-backoff-01",
+        "api-retry-backoff-02",
+        "python-string-split-01",
+        "python-string-split-02",
+        "python-zip-truncation-01",
+        "tests-retry-count-01",
+        "typescript-bitmask-02",
+        "typescript-computed-key-01",
+        "typescript-deduplication-02",
+        "typescript-flatten-tags-02",
+        "typescript-nullish-01"
+      ]
+    },
+    "trials": [
+      {
+        "id": "original",
+        "answers": [
+          {
+            "id": "api-query-encoding-01",
+            "raw": "A"
+          },
+          {
+            "id": "api-query-encoding-02",
+            "raw": "C"
+          },
+          {
+            "id": "python-negative-division-01",
+            "raw": "A"
+          },
+          {
+            "id": "python-negative-division-02",
+            "raw": "A"
+          },
+          {
+            "id": "python-stride-01",
+            "raw": "A"
+          },
+          {
+            "id": "python-stride-02",
+            "raw": "A"
+          },
+          {
+            "id": "react-queued-updates-01",
+            "raw": "A"
+          },
+          {
+            "id": "react-queued-updates-02",
+            "raw": "A"
+          },
+          {
+            "id": "react-toggle-row-01",
+            "raw": "A"
+          },
+          {
+            "id": "react-toggle-row-02",
+            "raw": "A"
+          },
+          {
+            "id": "sql-null-count-01",
+            "raw": "A"
+          },
+          {
+            "id": "sql-null-count-02",
+            "raw": "A"
+          },
+          {
+            "id": "sql-offset-01",
+            "raw": "A"
+          },
+          {
+            "id": "sql-offset-02",
+            "raw": "A"
+          },
+          {
+            "id": "tests-spy-order-01",
+            "raw": "A"
+          },
+          {
+            "id": "tests-spy-order-02",
+            "raw": "A"
+          },
+          {
+            "id": "typescript-price-order-01",
+            "raw": "C"
+          },
+          {
+            "id": "typescript-price-order-02",
+            "raw": "C"
+          },
+          {
+            "id": "typescript-window-01",
+            "raw": "A"
+          },
+          {
+            "id": "typescript-window-02",
+            "raw": "A"
+          }
+        ],
+        "passed": 8
+      },
+      {
+        "id": "checklist",
+        "answers": [
+          {
+            "id": "api-query-encoding-01",
+            "raw": "C"
+          },
+          {
+            "id": "api-query-encoding-02",
+            "raw": "C"
+          },
+          {
+            "id": "python-negative-division-01",
+            "raw": "A"
+          },
+          {
+            "id": "python-negative-division-02",
+            "raw": "A"
+          },
+          {
+            "id": "python-stride-01",
+            "raw": "A"
+          },
+          {
+            "id": "python-stride-02",
+            "raw": "A"
+          },
+          {
+            "id": "react-queued-updates-01",
+            "raw": "A"
+          },
+          {
+            "id": "react-queued-updates-02",
+            "raw": "A"
+          },
+          {
+            "id": "react-toggle-row-01",
+            "raw": "A"
+          },
+          {
+            "id": "react-toggle-row-02",
+            "raw": "A"
+          },
+          {
+            "id": "sql-null-count-01",
+            "raw": "A"
+          },
+          {
+            "id": "sql-null-count-02",
+            "raw": "A"
+          },
+          {
+            "id": "sql-offset-01",
+            "raw": "A"
+          },
+          {
+            "id": "sql-offset-02",
+            "raw": "A"
+          },
+          {
+            "id": "tests-spy-order-01",
+            "raw": "A"
+          },
+          {
+            "id": "tests-spy-order-02",
+            "raw": "A"
+          },
+          {
+            "id": "typescript-price-order-01",
+            "raw": "A"
+          },
+          {
+            "id": "typescript-price-order-02",
+            "raw": "A"
+          },
+          {
+            "id": "typescript-window-01",
+            "raw": "A"
+          },
+          {
+            "id": "typescript-window-02",
+            "raw": "A"
+          }
+        ],
+        "passed": 8
+      },
+      {
+        "id": "contract",
+        "answers": [
+          {
+            "id": "api-query-encoding-01",
+            "raw": "C"
+          },
+          {
+            "id": "api-query-encoding-02",
+            "raw": "C"
+          },
+          {
+            "id": "python-negative-division-01",
+            "raw": "C"
+          },
+          {
+            "id": "python-negative-division-02",
+            "raw": "C"
+          },
+          {
+            "id": "python-stride-01",
+            "raw": "A"
+          },
+          {
+            "id": "python-stride-02",
+            "raw": "C"
+          },
+          {
+            "id": "react-queued-updates-01",
+            "raw": "C"
+          },
+          {
+            "id": "react-queued-updates-02",
+            "raw": "A"
+          },
+          {
+            "id": "react-toggle-row-01",
+            "raw": "A"
+          },
+          {
+            "id": "react-toggle-row-02",
+            "raw": "A"
+          },
+          {
+            "id": "sql-null-count-01",
+            "raw": "A"
+          },
+          {
+            "id": "sql-null-count-02",
+            "raw": "A"
+          },
+          {
+            "id": "sql-offset-01",
+            "raw": "A"
+          },
+          {
+            "id": "sql-offset-02",
+            "raw": "A"
+          },
+          {
+            "id": "tests-spy-order-01",
+            "raw": "A"
+          },
+          {
+            "id": "tests-spy-order-02",
+            "raw": "A"
+          },
+          {
+            "id": "typescript-price-order-01",
+            "raw": "C"
+          },
+          {
+            "id": "typescript-price-order-02",
+            "raw": "C"
+          },
+          {
+            "id": "typescript-window-01",
+            "raw": "C"
+          },
+          {
+            "id": "typescript-window-02",
+            "raw": "A"
+          }
+        ],
+        "passed": 10
+      }
+    ],
+    "original": [
+      {
+        "id": "api-cache-expiry-01",
+        "raw": "A"
+      },
+      {
+        "id": "api-cache-expiry-02",
+        "raw": "A"
+      },
+      {
+        "id": "api-cursor-page-01",
+        "raw": "A"
+      },
+      {
+        "id": "api-cursor-page-02",
+        "raw": "A"
+      },
+      {
+        "id": "api-http-retry-01",
+        "raw": "A"
+      },
+      {
+        "id": "api-http-retry-02",
+        "raw": "A"
+      },
+      {
+        "id": "api-rate-window-01",
+        "raw": "C"
+      },
+      {
+        "id": "api-rate-window-02",
+        "raw": "C"
+      },
+      {
+        "id": "api-resource-path-01",
+        "raw": "C"
+      },
+      {
+        "id": "api-resource-path-02",
+        "raw": "C"
+      },
+      {
+        "id": "api-response-envelope-01",
+        "raw": "A"
+      },
+      {
+        "id": "api-response-envelope-02",
+        "raw": "A"
+      },
+      {
+        "id": "api-retry-backoff-01",
+        "raw": "A"
+      },
+      {
+        "id": "api-retry-backoff-02",
+        "raw": "A"
+      },
+      {
+        "id": "python-clean-label-01",
+        "raw": "A"
+      },
+      {
+        "id": "python-clean-label-02",
+        "raw": "A"
+      },
+      {
+        "id": "python-enumerate-01",
+        "raw": "A"
+      },
+      {
+        "id": "python-enumerate-02",
+        "raw": "C"
+      },
+      {
+        "id": "python-index-map-01",
+        "raw": "A"
+      },
+      {
+        "id": "python-index-map-02",
+        "raw": "A"
+      },
+      {
+        "id": "python-sliding-sum-01",
+        "raw": "C"
+      },
+      {
+        "id": "python-sliding-sum-02",
+        "raw": "C"
+      },
+      {
+        "id": "python-stable-sort-01",
+        "raw": "A"
+      },
+      {
+        "id": "python-stable-sort-02",
+        "raw": "A"
+      },
+      {
+        "id": "python-string-split-01",
+        "raw": "A"
+      },
+      {
+        "id": "python-string-split-02",
+        "raw": "A"
+      },
+      {
+        "id": "python-zip-truncation-01",
+        "raw": "A"
+      },
+      {
+        "id": "python-zip-truncation-02",
+        "raw": "A"
+      },
+      {
+        "id": "react-cart-reducer-01",
+        "raw": "A"
+      },
+      {
+        "id": "react-cart-reducer-02",
+        "raw": "A"
+      },
+      {
+        "id": "react-context-override-01",
+        "raw": "A"
+      },
+      {
+        "id": "react-context-override-02",
+        "raw": "A"
+      },
+      {
+        "id": "react-controlled-input-01",
+        "raw": "C"
+      },
+      {
+        "id": "react-controlled-input-02",
+        "raw": "C"
+      },
+      {
+        "id": "react-derived-totals-01",
+        "raw": "A"
+      },
+      {
+        "id": "react-derived-totals-02",
+        "raw": "A"
+      },
+      {
+        "id": "react-undo-stack-01",
+        "raw": "A"
+      },
+      {
+        "id": "react-undo-stack-02",
+        "raw": "A"
+      },
+      {
+        "id": "react-visible-keys-01",
+        "raw": "A"
+      },
+      {
+        "id": "react-visible-keys-02",
+        "raw": "A"
+      },
+      {
+        "id": "sql-case-buckets-01",
+        "raw": "A"
+      },
+      {
+        "id": "sql-case-buckets-02",
+        "raw": "A"
+      },
+      {
+        "id": "sql-correlation-01",
+        "raw": "A"
+      },
+      {
+        "id": "sql-correlation-02",
+        "raw": "A"
+      },
+      {
+        "id": "sql-having-01",
+        "raw": "A"
+      },
+      {
+        "id": "sql-having-02",
+        "raw": "A"
+      },
+      {
+        "id": "sql-null-predicate-01",
+        "raw": "A"
+      },
+      {
+        "id": "sql-null-predicate-02",
+        "raw": "A"
+      },
+      {
+        "id": "sql-paid-totals-01",
+        "raw": "A"
+      },
+      {
+        "id": "sql-paid-totals-02",
+        "raw": "A"
+      },
+      {
+        "id": "sql-top-sales-01",
+        "raw": "A"
+      },
+      {
+        "id": "sql-top-sales-02",
+        "raw": "A"
+      },
+      {
+        "id": "tests-fake-clock-01",
+        "raw": "A"
+      },
+      {
+        "id": "tests-fake-clock-02",
+        "raw": "A"
+      },
+      {
+        "id": "tests-fixture-reset-01",
+        "raw": "A"
+      },
+      {
+        "id": "tests-fixture-reset-02",
+        "raw": "A"
+      },
+      {
+        "id": "tests-mock-once-01",
+        "raw": "A"
+      },
+      {
+        "id": "tests-mock-once-02",
+        "raw": "A"
+      },
+      {
+        "id": "tests-retry-count-01",
+        "raw": "A"
+      },
+      {
+        "id": "tests-retry-count-02",
+        "raw": "A"
+      },
+      {
+        "id": "tests-snapshot-keys-01",
+        "raw": "A"
+      },
+      {
+        "id": "tests-snapshot-keys-02",
+        "raw": "A"
+      },
+      {
+        "id": "tests-threshold-gate-01",
+        "raw": "A"
+      },
+      {
+        "id": "tests-threshold-gate-02",
+        "raw": "A"
+      },
+      {
+        "id": "tests-tolerance-01",
+        "raw": "A"
+      },
+      {
+        "id": "tests-tolerance-02",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-bitmask-01",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-bitmask-02",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-chunking-01",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-chunking-02",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-computed-key-01",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-computed-key-02",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-deduplication-01",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-deduplication-02",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-flatten-tags-01",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-flatten-tags-02",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-invoice-rounding-01",
+        "raw": "C"
+      },
+      {
+        "id": "typescript-invoice-rounding-02",
+        "raw": "C"
+      },
+      {
+        "id": "typescript-nullish-01",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-nullish-02",
+        "raw": "A"
+      }
+    ],
+    "candidate": [
+      {
+        "id": "api-cache-expiry-01",
+        "raw": "A"
+      },
+      {
+        "id": "api-cache-expiry-02",
+        "raw": "A"
+      },
+      {
+        "id": "api-cursor-page-01",
+        "raw": "A"
+      },
+      {
+        "id": "api-cursor-page-02",
+        "raw": "A"
+      },
+      {
+        "id": "api-http-retry-01",
+        "raw": "C"
+      },
+      {
+        "id": "api-http-retry-02",
+        "raw": "C"
+      },
+      {
+        "id": "api-rate-window-01",
+        "raw": "C"
+      },
+      {
+        "id": "api-rate-window-02",
+        "raw": "C"
+      },
+      {
+        "id": "api-resource-path-01",
+        "raw": "C"
+      },
+      {
+        "id": "api-resource-path-02",
+        "raw": "C"
+      },
+      {
+        "id": "api-response-envelope-01",
+        "raw": "A"
+      },
+      {
+        "id": "api-response-envelope-02",
+        "raw": "A"
+      },
+      {
+        "id": "api-retry-backoff-01",
+        "raw": "C"
+      },
+      {
+        "id": "api-retry-backoff-02",
+        "raw": "C"
+      },
+      {
+        "id": "python-clean-label-01",
+        "raw": "A"
+      },
+      {
+        "id": "python-clean-label-02",
+        "raw": "A"
+      },
+      {
+        "id": "python-enumerate-01",
+        "raw": "C"
+      },
+      {
+        "id": "python-enumerate-02",
+        "raw": "C"
+      },
+      {
+        "id": "python-index-map-01",
+        "raw": "A"
+      },
+      {
+        "id": "python-index-map-02",
+        "raw": "A"
+      },
+      {
+        "id": "python-sliding-sum-01",
+        "raw": "C"
+      },
+      {
+        "id": "python-sliding-sum-02",
+        "raw": "C"
+      },
+      {
+        "id": "python-stable-sort-01",
+        "raw": "C"
+      },
+      {
+        "id": "python-stable-sort-02",
+        "raw": "C"
+      },
+      {
+        "id": "python-string-split-01",
+        "raw": "C"
+      },
+      {
+        "id": "python-string-split-02",
+        "raw": "C"
+      },
+      {
+        "id": "python-zip-truncation-01",
+        "raw": "C"
+      },
+      {
+        "id": "python-zip-truncation-02",
+        "raw": "C"
+      },
+      {
+        "id": "react-cart-reducer-01",
+        "raw": "C"
+      },
+      {
+        "id": "react-cart-reducer-02",
+        "raw": "C"
+      },
+      {
+        "id": "react-context-override-01",
+        "raw": "A"
+      },
+      {
+        "id": "react-context-override-02",
+        "raw": "A"
+      },
+      {
+        "id": "react-controlled-input-01",
+        "raw": "C"
+      },
+      {
+        "id": "react-controlled-input-02",
+        "raw": "C"
+      },
+      {
+        "id": "react-derived-totals-01",
+        "raw": "A"
+      },
+      {
+        "id": "react-derived-totals-02",
+        "raw": "A"
+      },
+      {
+        "id": "react-undo-stack-01",
+        "raw": "A"
+      },
+      {
+        "id": "react-undo-stack-02",
+        "raw": "A"
+      },
+      {
+        "id": "react-visible-keys-01",
+        "raw": "A"
+      },
+      {
+        "id": "react-visible-keys-02",
+        "raw": "A"
+      },
+      {
+        "id": "sql-case-buckets-01",
+        "raw": "A"
+      },
+      {
+        "id": "sql-case-buckets-02",
+        "raw": "A"
+      },
+      {
+        "id": "sql-correlation-01",
+        "raw": "A"
+      },
+      {
+        "id": "sql-correlation-02",
+        "raw": "A"
+      },
+      {
+        "id": "sql-having-01",
+        "raw": "A"
+      },
+      {
+        "id": "sql-having-02",
+        "raw": "A"
+      },
+      {
+        "id": "sql-null-predicate-01",
+        "raw": "A"
+      },
+      {
+        "id": "sql-null-predicate-02",
+        "raw": "A"
+      },
+      {
+        "id": "sql-paid-totals-01",
+        "raw": "A"
+      },
+      {
+        "id": "sql-paid-totals-02",
+        "raw": "A"
+      },
+      {
+        "id": "sql-top-sales-01",
+        "raw": "A"
+      },
+      {
+        "id": "sql-top-sales-02",
+        "raw": "A"
+      },
+      {
+        "id": "tests-fake-clock-01",
+        "raw": "A"
+      },
+      {
+        "id": "tests-fake-clock-02",
+        "raw": "A"
+      },
+      {
+        "id": "tests-fixture-reset-01",
+        "raw": "A"
+      },
+      {
+        "id": "tests-fixture-reset-02",
+        "raw": "A"
+      },
+      {
+        "id": "tests-mock-once-01",
+        "raw": "A"
+      },
+      {
+        "id": "tests-mock-once-02",
+        "raw": "A"
+      },
+      {
+        "id": "tests-retry-count-01",
+        "raw": "C"
+      },
+      {
+        "id": "tests-retry-count-02",
+        "raw": "C"
+      },
+      {
+        "id": "tests-snapshot-keys-01",
+        "raw": "A"
+      },
+      {
+        "id": "tests-snapshot-keys-02",
+        "raw": "A"
+      },
+      {
+        "id": "tests-threshold-gate-01",
+        "raw": "A"
+      },
+      {
+        "id": "tests-threshold-gate-02",
+        "raw": "A"
+      },
+      {
+        "id": "tests-tolerance-01",
+        "raw": "A"
+      },
+      {
+        "id": "tests-tolerance-02",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-bitmask-01",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-bitmask-02",
+        "raw": "C"
+      },
+      {
+        "id": "typescript-chunking-01",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-chunking-02",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-computed-key-01",
+        "raw": "C"
+      },
+      {
+        "id": "typescript-computed-key-02",
+        "raw": "C"
+      },
+      {
+        "id": "typescript-deduplication-01",
+        "raw": "A"
+      },
+      {
+        "id": "typescript-deduplication-02",
+        "raw": "C"
+      },
+      {
+        "id": "typescript-flatten-tags-01",
+        "raw": "C"
+      },
+      {
+        "id": "typescript-flatten-tags-02",
+        "raw": "C"
+      },
+      {
+        "id": "typescript-invoice-rounding-01",
+        "raw": "C"
+      },
+      {
+        "id": "typescript-invoice-rounding-02",
+        "raw": "C"
+      },
+      {
+        "id": "typescript-nullish-01",
+        "raw": "C"
+      },
+      {
+        "id": "typescript-nullish-02",
+        "raw": "C"
+      }
+    ]
+  }
+}
